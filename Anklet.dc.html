@@ -622,6 +622,202 @@ const SEED_ES = () => {
   return { id: 'es300', seedV: 1, name: 'Spanish 300 + At the Table', lang: 'es-ES', sched: {}, newLog: { date: '', n: 0 }, cards: [...parse(ES_PHRASES, 'esp'), ...parse(ES_WORDS, 'esw')] };
 };
 
+const YUE_PHRASES = `唔好意思，我廣東話唔係好好|m4 hou2 ji3 si1, ngo5 gwong2 dung1 waa2 m4 hai6 hou2 hou2|Sorry, my Cantonese isn't very good|
+我仲學緊|ngo5 zung6 hok6 gan2|I'm still learning|
+可唔可以講慢少少？|ho2 m4 ho2 ji5 gong2 maan6 siu2 siu2?|Can you speak a little slower?|
+唔該再講一次|m4 goi1 zoi3 gong2 jat1 ci3|Please say that again|
+我唔明|ngo5 m4 ming4|I don't understand|
+你識唔識講英文？|nei5 sik1 m4 sik1 gong2 jing1 man2?|Do you speak English?|
+你叫咩名？|nei5 giu3 me1 meng2?|What's your name?|
+我叫……|ngo5 giu3 …|My name is…|
+兩位，唔該|loeng5 wai2, m4 goi1|Table for two, please|Say the number of people + *位*: 三位, 四位…
+唔該，畀個餐牌我睇吓|m4 goi1, bei2 go3 caan1 paai2 ngo5 tai2 haa5|Can I see the menu, please?|
+唔該，落單|m4 goi1, lok6 daan1|We'd like to order, please|
+飲咩茶？|jam2 me1 caa4?|What tea would you like?|The first thing you're asked at dim sum.
+普洱，唔該|pou2 lei2, m4 goi1|Pu'er, please|Often said *pou2 nei2*.
+要壺香片|jiu3 wu4 hoeng1 pin2|A pot of jasmine tea|
+有冇推介？|jau5 mou5 teoi1 gaai3?|Any recommendations?|
+呢個係咩嚟㗎？|ni1 go3 hai6 me1 lai4 gaa3?|What is this?|
+我想要呢個|ngo5 soeng2 jiu3 ni1 go3|I'd like this one|
+我食素|ngo5 sik6 sou3|I'm vegetarian|
+唔要辣|m4 jiu3 laat6|Not spicy, please|
+少少辣就得|siu2 siu2 laat6 zau6 dak1|Just a little spicy is fine|
+走冰|zau2 bing1|No ice|
+少甜|siu2 tim4|Less sweet|
+唔該加水|m4 goi1 gaa1 seoi2|More hot water for the teapot, please|At dim sum you can also just tilt the teapot lid open; staff will refill it.
+唔該，畀多對筷子|m4 goi1, bei2 do1 deoi3 faai3 zi2|Another pair of chopsticks, please|
+唔該，要碗白飯|m4 goi1, jiu3 wun2 baak6 faan6|A bowl of white rice, please|
+食飯啦！|sik6 faan6 laa1!|Time to eat!|
+嫲嫲，食飯|maa4 maa4, sik6 faan6|Grandma, please eat|Inviting each elder to eat before you start is good manners: 嫲嫲食飯, 姑媽食飯…
+起筷！|hei2 faai3!|Let's dig in!|Usually said by the host or the eldest at the table.
+慢慢食|maan6 maan6 sik6|Enjoy your meal|Literally "eat slowly".
+你食多啲啦|nei5 sik6 do1 di1 laa1|Eat more!|What relatives say while filling your bowl.
+我自己嚟就得|ngo5 zi6 gei2 lai4 zau6 dak1|I can help myself, thanks|
+好好食！|hou2 hou2 sik6!|So delicious!|
+飽啦|baau2 laa3|I'm full|
+飲勝！|jam2 sing3!|Cheers!|
+食唔晒，可唔可以打包？|sik6 m4 saai3, ho2 m4 ho2 ji5 daa2 baau1?|We can't finish. Can we take it to go?|
+埋單，唔該|maai4 daan1, m4 goi1|The check, please|
+我請！|ngo5 ceng2!|My treat!|Expect a friendly fight over the bill.
+唔使客氣|m4 sai2 haak3 hei3|You're welcome / No need to be polite|
+廁所喺邊度？|ci3 so2 hai2 bin1 dou6?|Where's the restroom?|`;
+
+const YUE_WORDS = `你好|nei5 hou2|hello|
+早晨|zou2 san4|good morning|
+拜拜|baai1 baai3|bye|
+唔該|m4 goi1|please / thanks (for a service)|Use for help, service, or getting someone's attention.
+多謝|do1 ze6|thank you (for a gift or treat)|
+對唔住|deoi3 m4 zyu6|sorry|
+唔緊要|m4 gan2 jiu3|never mind / it's OK|
+係|hai6|yes / to be|
+唔係|m4 hai6|no / not|
+好|hou2|good / very|
+冇問題|mou5 man6 tai4|no problem|
+得|dak1|OK / can do|
+唔得|m4 dak1|not OK / can't|
+我|ngo5|I / me|
+你|nei5|you|
+佢|keoi5|he / she|
+我哋|ngo5 dei6|we / us|
+佢哋|keoi5 dei6|they|
+呢個|ni1 go3|this one|
+嗰個|go2 go3|that one|
+呢度|ni1 dou6|here|
+咩|me1|what|
+邊個|bin1 go3|who|
+邊度|bin1 dou6|where|
+幾時|gei2 si4|when|
+點解|dim2 gaai2|why|
+點樣|dim2 joeng2|how|
+幾多|gei2 do1|how many / how much|
+幾多錢|gei2 do1 cin2|how much (money)?|
+爸爸|baa4 baa1|dad|
+媽媽|maa4 maa1|mom|
+嫲嫲|maa4 maa4|grandma (father's mother)|
+爺爺|je4 je2|grandpa (father's father)|
+婆婆|po4 po2|grandma (mother's mother)|
+公公|gung4 gung1|grandpa (mother's father)|
+姑媽|gu1 maa1|aunt (dad's older sister)|
+姑姐|gu1 ze1|aunt (dad's younger sister)|
+阿伯|aa3 baak3|uncle (dad's older brother)|
+阿叔|aa3 suk1|uncle (dad's younger brother)|
+哥哥|go4 go1|older brother|
+家姐|gaa1 ze1|older sister|
+細佬|sai3 lou2|younger brother|
+細妹|sai3 mui2|younger sister|
+屋企人|uk1 kei2 jan4|family|
+朋友|pang4 jau5|friend|
+飯|faan6|rice / a meal|
+麵|min6|noodles|
+粥|zuk1|congee|
+茶|caa4|tea|
+水|seoi2|water|
+熱水|jit6 seoi2|hot water|
+凍水|dung3 seoi2|cold water|
+咖啡|gaa3 fe1|coffee|
+奶茶|naai5 caa4|milk tea|
+啤酒|be1 zau2|beer|
+雞|gai1|chicken|
+豬肉|zyu1 juk6|pork|
+牛肉|ngau4 juk6|beef|
+魚|jyu2|fish|
+蝦|haa1|shrimp|
+菜|coi3|vegetables / a dish|
+豆腐|dau6 fu6|tofu|
+雞蛋|gai1 daan2|egg|
+點心|dim2 sam1|dim sum|
+蝦餃|haa1 gaau2|shrimp dumpling|
+燒賣|siu1 maai2|siu mai (pork dumpling)|
+叉燒包|caa1 siu1 baau1|BBQ pork bun|
+腸粉|coeng2 fan2|rice noodle roll|
+鳳爪|fung6 zaau2|chicken feet|
+蛋撻|daan6 taat1|egg tart|
+叉燒|caa1 siu1|BBQ pork|
+燒鵝|siu1 ngo2|roast goose|
+糖水|tong4 seoi2|sweet soup (dessert)|
+筷子|faai3 zi2|chopsticks|
+匙羹|ci4 gang1|spoon|
+碗|wun2|bowl|
+杯|bui1|cup / glass|
+餐牌|caan1 paai2|menu|
+餐廳|caan1 teng1|restaurant|
+茶樓|caa4 lau4|dim sum restaurant|
+好食|hou2 sik6|delicious|
+辣|laat6|spicy|
+甜|tim4|sweet|
+鹹|haam4|salty|
+酸|syun1|sour|
+熱|jit6|hot|
+凍|dung3|cold|
+大|daai6|big|
+細|sai3|small|
+多|do1|many / much|
+少|siu2|few / little|
+平|peng4|cheap|
+貴|gwai3|expensive|
+靚|leng3|pretty / good-looking|
+快|faai3|fast|
+慢|maan6|slow|
+攰|gui6|tired|
+肚餓|tou5 ngo6|hungry|
+頸渴|geng2 hot3|thirsty|
+飽|baau2|full (after eating)|
+開心|hoi1 sam1|happy|
+食|sik6|to eat|
+飲|jam2|to drink|
+去|heoi3|to go|
+嚟|lai4|to come|
+睇|tai2|to look / watch|
+聽|teng1|to listen|
+講|gong2|to speak|
+知|zi1|to know (a fact)|
+識|sik1|to know how / know someone|
+鍾意|zung1 ji3|to like|
+想|soeng2|to want to / think|
+要|jiu3|to want / need|
+有|jau5|to have|
+冇|mou5|to not have|
+買|maai5|to buy|
+畀|bei2|to give|
+等|dang2|to wait|
+坐|co5|to sit|
+行|haang4|to walk|
+返屋企|faan1 uk1 kei2|to go home|
+瞓覺|fan3 gaau3|to sleep|
+做嘢|zou6 je5|to work|
+學|hok6|to learn|
+幫|bong1|to help|
+揸車|zaa1 ce1|to drive|
+傾偈|king1 gai2|to chat|
+今日|gam1 jat6|today|
+聽日|ting1 jat6|tomorrow|
+琴日|kam4 jat6|yesterday|
+而家|ji4 gaa1|now|
+等陣|dang2 zan6|in a bit / later|
+朝早|ziu1 zou2|morning|
+晏晝|aan3 zau3|afternoon|
+夜晚|je6 maan5|evening / night|
+屋企|uk1 kei2|home|
+廁所|ci3 so2|restroom|
+超市|ciu1 si5|supermarket|
+街市|gaai1 si5|wet market|
+唐人街|tong4 jan4 gaai1|Chinatown|
+錢|cin2|money|
+蚊|man1|dollar|Colloquial: 十蚊 = ten bucks.
+一|jat1|one|
+兩|loeng5|two (of something)|Use 兩 before a counted noun (兩位, 兩碗); 二 *ji6* when just counting.
+三|saam1|three|
+四|sei3|four|
+五|ng5|five|
+十|sap6|ten|
+廣東話|gwong2 dung1 waa2|Cantonese (language)|
+英文|jing1 man2|English|`;
+
+const SEED_YUE = () => {
+  const parse = (s, p) => s.split('\n').map((l, i) => { const [front, reading, back, note] = l.split('|'); return { id: p + i, front, reading: reading || '', back, note: note || '', image: '', audio: '' }; });
+  return { id: 'yue150', seedV: 1, name: 'Cantonese 150 + At the Table', lang: 'zh-HK', sched: {}, newLog: { date: '', n: 0 }, cards: [...parse(YUE_PHRASES, 'yuep'), ...parse(YUE_WORDS, 'yuew')] };
+};
+
 const SEED = () => ({
   id: 'thai10', seedV: 3, name: 'Thai for Travelers', lang: 'th-TH', sched: {}, newLog: { date: '', n: 0 },
   cards: [
@@ -697,6 +893,10 @@ class Component extends DCLogic {
     if (!localStorage.getItem('anklet.es300') && !decks.some((d) => d.id === 'es300')) {
       decks = [...decks, SEED_ES()];
       try { localStorage.setItem('anklet.es300', '1'); localStorage.setItem(KEY, JSON.stringify(decks)); } catch (e) {}
+    }
+    if (!localStorage.getItem('anklet.yue150') && !decks.some((d) => d.id === 'yue150')) {
+      decks = [...decks, SEED_YUE()];
+      try { localStorage.setItem('anklet.yue150', '1'); localStorage.setItem(KEY, JSON.stringify(decks)); } catch (e) {}
     }
     this.setState({ decks });
     this.tick = setInterval(() => this.setState({ now: Date.now() }), 20000);
@@ -789,7 +989,10 @@ class Component extends DCLogic {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(plain(card.front));
     u.lang = lang || 'th-TH'; u.rate = 0.8;
-    const v = speechSynthesis.getVoices().find((x) => x.lang && x.lang.replace('_', '-').toLowerCase().startsWith(u.lang.slice(0, 2).toLowerCase()));
+    const want = u.lang.toLowerCase(), vs = speechSynthesis.getVoices(), norm = (x) => (x.lang || '').replace('_', '-').toLowerCase();
+    const yue = want === 'zh-hk' || want.startsWith('yue');
+    const v = vs.find((x) => norm(x) === want) || (yue ? vs.find((x) => norm(x).startsWith('yue') || /cantonese|粵|廣東/i.test(x.name)) : null)
+      || (yue ? null : vs.find((x) => norm(x).startsWith(want.slice(0, 2))));
     if (v) u.voice = v;
     speechSynthesis.speak(u);
   }
