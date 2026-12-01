@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daidokoro 台所</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#f3ede1; --paper2:#ebe3d3; --card:#fbf8f1; --ink:#26221d; --ink2:#5b5248; --ink3:#857a6c; --line:#d9cfbd; --line2:#c8bca7;
+  --shu:#b4432b; --shu-ink:#fff8f2; --ai:#2f4560; --matcha:#5f7536; --kin:#a7803a; --warn:#9b3a22;
+  --tray:#3a2a22; --tray2:#4a362c; --bowl:#f7f2e8;
+  --serif:'Shippori Mincho','Hiragino Mincho ProN',Georgia,serif; --sans:'Zen Kaku Gothic New',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --paper:#1c1a17; --paper2:#24211d; --card:#26231f; --ink:#ece4d6; --ink2:#c9bfae; --ink3:#9d9282; --line:#3a352f; --line2:#4a443c;
+  --shu:#e2876c; --shu-ink:#1c1a17; --ai:#9fb6d3; --matcha:#a9bf79; --kin:#d6b26a; --warn:#f0a58d;
+  --tray:#120f0d; --tray2:#2a201a; --bowl:#ece4d6;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--shu)}
+:focus-visible{outline:2px solid var(--shu);outline-offset:2px}
+.app{display:flex;height:100%;min-height:0}
+.side{flex:none;width:208px;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;padding:22px 14px 16px;gap:4px;overflow-y:auto}
+:root[data-theme="dark"] .side{background:#0f0e0c;color:var(--ink)}
+.brand{display:flex;align-items:baseline;gap:10px;padding:0 8px 18px}
+.brand b{font-family:var(--serif);font-size:30px;font-weight:700;letter-spacing:2px;color:var(--shu)}
+.brand span{font-family:var(--mono);font-size:10px;letter-spacing:2px;opacity:.75}
+.nav{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border:0;border-radius:6px;background:transparent;text-align:left;color:inherit;opacity:.82}
+.nav:hover{opacity:1;background:rgba(255,255,255,.07)}
+.nav[aria-current="page"]{opacity:1;background:rgba(255,255,255,.12)}
+.nav .k{font-family:var(--serif);font-size:18px;width:26px;text-align:center;color:var(--shu)}
+.nav .l{font-size:14px;letter-spacing:.3px}
+.side .foot{margin-top:auto;padding:12px 8px 0;font-family:var(--mono);font-size:10px;letter-spacing:1px;opacity:.7;line-height:1.7}
+.side .foot button{background:transparent;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 10px;font-family:var(--mono);font-size:10px;letter-spacing:1px;color:inherit;margin-top:8px}
+.main{flex:1;min-width:0;overflow-y:auto}
+.wrap{max-width:1100px;margin:0 auto;padding:30px 34px 80px}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.hd h1{margin:0;font-family:var(--serif);font-weight:600;font-size:30px;letter-spacing:.5px;line-height:1.2}
+.hd h1 small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:2.5px;color:var(--shu);font-weight:400;margin-bottom:6px}
+.hd p{margin:6px 0 0;color:var(--ink2);max-width:620px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--ink)}
+.btn:hover{border-color:var(--ink3)}
+.btn.pri{background:var(--shu);border-color:var(--shu);color:var(--shu-ink);font-weight:500}
+.btn.sm{padding:4px 10px;font-size:12px}
+.btn.ghost{background:transparent}
+.btn[disabled]{opacity:.45;cursor:default}
+.lbl{font-family:var(--mono);font-size:10px;letter-spacing:1.6px;color:var(--ink3);text-transform:uppercase}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.in{background:var(--paper);border:1px solid var(--line2);border-radius:8px;padding:7px 10px;width:100%;min-width:0}
+textarea.in{resize:vertical;line-height:1.55}
+select.in{padding:6px 8px}
+.muted{color:var(--ink2)} .faint{color:var(--ink3)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;font-size:12px;border:1px solid var(--line2);background:var(--paper)}
+.pill.warn{border-color:var(--warn);color:var(--warn)}
+.pill.ok{border-color:var(--matcha);color:var(--matcha)}
+.sec{margin-top:34px}
+.sec h2{font-family:var(--serif);font-weight:600;font-size:21px;margin:0 0 4px}
+.sec h2 + p{margin:0 0 14px;color:var(--ink2)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+hr.sep{border:0;border-top:1px solid var(--line);margin:22px 0}
+
+/* week / tray */
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.day{padding:14px 14px 12px}
+.day.today{border-color:var(--shu);box-shadow:0 0 0 1px var(--shu) inset}
+.day .dh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:8px}
+.day .dh b{font-family:var(--serif);font-size:18px}
+.day .dh .lbl{color:var(--shu)}
+.tray{position:relative;background:linear-gradient(160deg,var(--tray2),var(--tray));border-radius:10px;padding:12px;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto;gap:8px;box-shadow:inset 0 0 0 3px rgba(0,0,0,.25), inset 0 0 0 4px rgba(255,255,255,.05)}
+.slot{background:var(--bowl);color:#26221d;border-radius:12px;padding:6px 8px 7px;min-height:64px;display:flex;flex-direction:column;gap:3px;position:relative}
+.slot .lbl{color:#857a6c;font-size:9px}
+.slot select{appearance:none;-webkit-appearance:none;border:0;background:transparent;width:100%;font-size:12.5px;line-height:1.3;padding:0;color:#26221d;cursor:pointer;white-space:normal}
+.slot.empty select{color:#9a8f80}
+.slot.rice{border-radius:50% 50% 46% 46%/58% 58% 42% 42%;align-items:center;justify-content:center;text-align:center}
+.slot.soup{border-radius:50%;align-items:center;justify-content:center;text-align:center}
+.slot.soup select,.slot.rice select{text-align:center;text-align-last:center}
+.s-main{grid-column:3;grid-row:1}.s-side1{grid-column:1;grid-row:1}.s-side2{grid-column:2;grid-row:1}
+.s-rice{grid-column:1;grid-row:2}.s-pickle{grid-column:2;grid-row:2}.s-soup{grid-column:3;grid-row:2}
+.balance{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:12px}
+.dots{display:flex;gap:4px}
+.dot{width:12px;height:12px;border-radius:50%;border:1px solid var(--line2)}
+.dot.off{opacity:.18}
+.hint{font-size:12.5px;color:var(--ink2);margin-top:6px;line-height:1.45}
+.hint b{color:var(--warn);font-weight:500}
+.day .acts{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+.serv{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--ink2)}
+.serv button{width:24px;height:24px;border-radius:50%;border:1px solid var(--line2);background:var(--paper);line-height:1;padding:0}
+.done-badge{font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--matcha)}
+
+/* market */
+.trip{padding:0;overflow:hidden}
+.trip .th{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--paper2)}
+.trip .th b{font-family:var(--serif);font-size:17px}
+.item{display:flex;align-items:flex-start;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item input[type=checkbox]{width:18px;height:18px;margin-top:3px;accent-color:var(--shu);flex:none}
+.item .nm{flex:1;min-width:0}
+.item .nm b{font-weight:500}
+.item .q{font-family:var(--mono);font-size:12px;white-space:nowrap;text-align:right}
+.item.got .nm,.item.got .q{opacity:.45;text-decoration:line-through}
+.chip{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--paper2);color:var(--ink2);margin:2px 4px 0 0}
+.prep li{margin:6px 0}
+
+/* pantry */
+table.pt{width:100%;border-collapse:collapse;font-size:13.5px}
+.pt th{text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:1.4px;color:var(--ink3);font-weight:400;padding:8px 8px;border-bottom:1px solid var(--line2);white-space:nowrap}
+.pt td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.pt td.n b{font-weight:500}
+.pt .in{padding:5px 7px}
+.pt input[type=number]{width:90px}
+.pt input[type=date]{width:140px}
+.cat td{background:var(--paper2);font-family:var(--serif);font-weight:600;font-size:14px;padding:9px 8px}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+
+/* recipes */
+.rc{padding:14px 16px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;display:flex;flex-direction:column;gap:4px;color:var(--ink)}
+.rc:hover{border-color:var(--ink3)}
+.rc .ja{font-family:var(--serif);font-size:20px;line-height:1.25}
+.rc .en{font-size:13.5px;color:var(--ink2)}
+.rc .meta{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:26px;align-items:start}
+.ing li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dotted var(--line2)}
+.ing{list-style:none;margin:0;padding:0}
+.ing .amt{font-family:var(--mono);font-size:13px;white-space:nowrap}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding:12px 0 12px 46px;border-bottom:1px solid var(--line);counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;border:1px solid var(--shu);color:var(--shu);font-family:var(--serif);display:grid;place-items:center;font-size:15px}
+.tbtn{margin-left:6px;border:1px solid var(--ai);color:var(--ai);background:transparent;border-radius:999px;font-family:var(--mono);font-size:11px;padding:1px 8px}
+.ed-row{display:grid;grid-template-columns:minmax(0,1fr) 100px 54px 32px;gap:8px;align-items:center;margin-bottom:6px}
+.ed-row .u{font-family:var(--mono);font-size:12px;color:var(--ink3)}
+.x{width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);background:transparent;line-height:1}
+
+/* cook mode */
+.cook{position:fixed;inset:0;z-index:50;background:var(--paper);display:flex;flex-direction:column}
+.cook .ch{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line);gap:12px}
+.cook .cb{flex:1;min-height:0;display:grid;grid-template-columns:280px minmax(0,1fr);overflow:hidden}
+.cook .ci{border-right:1px solid var(--line);padding:18px 20px;overflow-y:auto}
+.cook .cs{padding:40px 48px;overflow-y:auto;display:flex;flex-direction:column;justify-content:center}
+.cook .num{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--shu)}
+.cook .txt{font-family:var(--serif);font-size:clamp(22px,3vw,34px);line-height:1.5;margin:14px 0 26px;max-width:760px}
+.cook .cf{display:flex;justify-content:space-between;padding:14px 22px;border-top:1px solid var(--line);gap:12px}
+.progress{height:3px;background:var(--line)}
+.progress span{display:block;height:100%;background:var(--shu)}
+
+/* timers */
+.timers{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.timer{background:var(--ink);color:var(--paper);border-radius:999px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:13px}
+.timer .t{font-family:var(--mono);font-size:15px;min-width:52px;text-align:right}
+.timer.ring{background:var(--shu);color:var(--shu-ink);animation:ring 1s infinite}
+.timer button{border:0;background:rgba(255,255,255,.18);color:inherit;border-radius:999px;width:26px;height:26px;line-height:1}
+@keyframes ring{50%{transform:scale(1.04)}}
+
+/* way & shun */
+.prose{max-width:720px}
+.prose p{margin:0 0 12px}
+.five{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.five .card{padding:14px 16px}
+.five h3{margin:0 0 8px;font-family:var(--serif);font-size:17px;font-weight:600}
+.five ul{margin:0;padding-left:18px}
+.mtab{display:flex;gap:4px;flex-wrap:wrap}
+.mtab button{border:1px solid var(--line2);background:var(--card);border-radius:8px;padding:5px 10px;font-family:var(--mono);font-size:11px;letter-spacing:1px}
+.mtab button[aria-pressed="true"]{background:var(--shu);border-color:var(--shu);color:var(--shu-ink)}
+.fish{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(220px,1fr) minmax(0,1.2fr);gap:14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.fish:last-child{border-bottom:0}
+.fish.off{opacity:.42}
+.fish b{font-weight:500}
+.fish .ja{font-family:var(--serif);color:var(--ink2);font-size:13.5px;margin-left:6px}
+.bar{display:grid;grid-template-columns:repeat(12,1fr);gap:2px}
+.bar i{height:12px;border-radius:2px;background:var(--line)}
+.bar i.on{background:var(--matcha)}
+.bar i.now{outline:2px solid var(--shu);outline-offset:1px}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;font-family:var(--mono);font-size:9px;color:var(--ink3);text-align:center}
+.rules li{margin:0 0 10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:999px;font-size:13px;z-index:70;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-width:820px){
+  .app{flex-direction:column}
+  .side{width:auto;flex-direction:row;align-items:center;padding:10px 10px;gap:2px;overflow-x:auto;overflow-y:hidden}
+  .brand{padding:0 10px 0 4px}
+  .brand span,.side .foot{display:none}
+  .nav{width:auto;padding:7px 10px;flex:none}
+  .nav .l{font-size:12.5px}
+  .wrap{padding:22px 16px 80px}
+  .detail{grid-template-columns:1fr}
+  .cook .cb{grid-template-columns:1fr}
+  .cook .ci{display:none}
+  .cook .cs{padding:26px 20px}
+  .fish{grid-template-columns:1fr}
+}
+</style>
+<script src="daidokoro-data.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" onload="window.__daiSB&&window.__daiSB()"></script>
+</head>
+<body>
+<div id="app" class="app"></div>
+<div id="timers" class="timers" aria-live="polite"></div>
+<script>
+(function () {
+'use strict';
+const STORES = window.DAI_STORES, SEED_ING = window.DAI_INGREDIENTS, SEED_REC = window.DAI_RECIPES, FISH = window.DAI_FISH;
+const KEY = 'daidokoro.v1';
+const SB_URL = 'https://mwrjsfsmcwiywztkhmoc.supabase.co', SB_KEY = 'sb_publishable_gO8XI50EdR415xXhh5xNsw_yqh_dplw', SB_ROW = 'vq';
+const SLOTS = [['side1', 'Side'], ['side2', 'Side'], ['main', 'Main'], ['rice', 'Rice'], ['pickle', 'Pickles'], ['soup', 'Soup']];
+const COLORS = { white: '#f4f0e6', black: '#2b2622', red: '#b4432b', yellow: '#d9b448', green: '#6b8a3a' };
+const METHODS = { raw: 'Raw', simmered: 'Simmered', grilled: 'Grilled', steamed: 'Steamed', fried: 'Fried', dressed: 'Dressed' };
+const ROLES = { soup: 'Soups', main: 'Mains', side: 'Sides', pickle: 'Pickles', sauce: 'Sauces & dressings', base: 'Basics' };
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const DOW_JA = ['日','月','火','水','木','金','土'];
+
+// ---------- helpers ----------
+const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const pad = (n) => String(n).padStart(2, '0');
+const iso = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const parseISO = (s) => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, (m || 1) - 1, d || 1); };
+const addDays = (s, n) => { const d = parseISO(s); d.setDate(d.getDate() + n); return iso(d); };
+const diffDays = (a, b) => Math.round((parseISO(b) - parseISO(a)) / 864e5);
+const todayISO = () => iso(new Date());
+const mondayOf = (s) => { const d = parseISO(s); const k = (d.getDay() + 6) % 7; d.setDate(d.getDate() - k); return iso(d); };
+const nice = (s) => { const d = parseISO(s); return DOW[d.getDay()] + ' ' + MON[d.getMonth()] + ' ' + d.getDate(); };
+const uid = () => Math.random().toString(36).slice(2, 9);
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const FRAC = [[0.25, '¼'], [0.5, '½'], [0.75, '¾'], [1 / 3, '⅓'], [2 / 3, '⅔']];
+
+function fmtAmt(amt, unit, opts) {
+  opts = opts || {};
+  if (!isFinite(amt)) return '';
+  if (unit === 'ea') {
+    const whole = Math.floor(amt + 1e-9), rest = amt - whole;
+    let f = '';
+    if (rest > 0.04) { let best = FRAC[0]; for (const p of FRAC) if (Math.abs(p[0] - rest) < Math.abs(best[0] - rest)) best = p; f = best[1]; }
+    return (whole ? whole : (f ? '' : '0')) + f;
+  }
+  if (unit === 'ml' && !opts.noSpoon && amt > 0 && amt < 50) {
+    const spoon = (v, name) => { const w = Math.floor(v + 1e-9), r = v - w; if (r < 0.05) return w ? w + ' ' + name : null; for (const p of FRAC) if (Math.abs(p[0] - r) < 0.05) return (w || '') + p[1] + ' ' + name; return null; };
+    if (amt >= 7.5) { const s = spoon(amt / 15, 'tbsp'); if (s) return s; }
+    const s2 = spoon(amt / 5, 'tsp'); if (s2) return s2;
+  }
+  const r = amt >= 100 ? Math.round(amt / 5) * 5 : amt >= 10 ? Math.round(amt) : Math.round(amt * 10) / 10;
+  return r.toLocaleString() + ' ' + unit;
+}
+function fmtNum(n) { const w = Math.floor(n), r = n - w; return (w || (r ? '' : '0')) + (r ? '½' : ''); }
+
+// ---------- state ----------
+const DEFAULT = () => ({
+  v: 1, updated: 0,
+  ing: {}, rec: {}, delRec: [], delIng: [],
+  pantry: {},
+  plan: {},
+  got: {},
+  rules: [],
+  settings: { serv: 1, costcoLast: '', costcoEvery: 14, fishStore: 'auto', theme: 'light' }
+});
+let S = DEFAULT();
+try { const raw = JSON.parse(localStorage.getItem(KEY) || 'null'); if (raw && raw.v) S = Object.assign(DEFAULT(), raw, { settings: Object.assign(DEFAULT().settings, raw.settings || {}) }); } catch (e) {}
+const UI = { view: 'week', week: mondayOf(todayISO()), recipe: null, serv: null, edit: null, cook: null, month: new Date().getMonth() + 1, toast: '', sync: 'local', user: null };
+try { const v = sessionStorage.getItem('daidokoro.view'); if (v) UI.view = v; } catch (e) {}
+
+function save(opts) {
+  S.updated = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Couldn’t save in this browser.'); }
+  if (!(opts && opts.local)) queuePush();
+}
+const cat = () => { const del = S.delIng || [], out = {}; for (const k in SEED_ING) if (!del.includes(k)) out[k] = Object.assign({}, SEED_ING[k], S.ing[k] || {}); for (const k in S.ing) if (!SEED_ING[k] && !del.includes(k)) out[k] = S.ing[k]; return out; };
+const recipes = () => { const out = {}; for (const k in SEED_REC) if (!S.delRec.includes(k)) out[k] = S.rec[k] || SEED_REC[k]; for (const k in S.rec) if (!SEED_REC[k]) out[k] = S.rec[k]; return out; };
+
+// ---------- planning math ----------
+function weekDays() { return Array.from({ length: 7 }, (_, i) => addDays(UI.week, i)); }
+function trayFor(d) { return S.plan[d] || null; }
+
+function compute() {
+  const C = cat(), R = recipes(), days = weekDays();
+  const uses = [];              // { ing, amt, di, src }
+  const batchUses = {};         // rid -> [{ di, f }]
+  function add(rid, f, di, src, depth) {
+    const r = R[rid]; if (!r || depth > 5 || f <= 0) return;
+    if (r.batch) { (batchUses[rid] = batchUses[rid] || []).push({ di, f }); return; }
+    for (const [ing, amt] of r.ing || []) uses.push({ ing, amt: amt * f, di, src: r.name, rid });
+    for (const u of r.uses || []) add(u.r, u.x * f, di, r.name, depth + 1);
+  }
+  days.forEach((d, di) => {
+    const t = trayFor(d); if (!t) return;
+    const serv = t.serv || S.settings.serv || 1;
+    for (const [slot] of SLOTS) {
+      let rid = t[slot];
+      if (slot === 'rice') { const m = R[t.main]; if (!t.main && !t.soup && !t.side1 && !t.side2) continue; if (m && m.oneBowl) continue; if (rid === 'none') continue; rid = 'rice'; }
+      if (!rid || !R[rid]) continue;
+      add(rid, serv / (R[rid].serves || 1), di, '', 0);
+    }
+  });
+  // Batches: group uses by how long the batch keeps, then make each group once.
+  const batches = [];
+  for (const rid in batchUses) {
+    const r = R[rid], keeps = r.keeps || 3, list = batchUses[rid].sort((a, b) => a.di - b.di);
+    let g = null;
+    for (const u of list) {
+      if (!g || u.di - g.start >= keeps) { g = { rid, start: u.di, f: 0, days: [] }; batches.push(g); }
+      g.f += u.f; if (!g.days.includes(u.di)) g.days.push(u.di);
+    }
+  }
+  for (const b of batches) {
+    const r = R[b.rid];
+    b.make = Math.max(0.5, Math.ceil(b.f * 2 - 1e-9) / 2);
+    b.prep = b.start - (r.aheadDays || 0);
+    for (const [ing, amt] of r.ing || []) uses.push({ ing, amt: amt * b.make, di: Math.max(b.prep, -1), src: r.name, rid: b.rid, batch: true });
+    for (const u of r.uses || []) { const rr = R[u.r]; if (rr) for (const [ing, amt] of rr.ing || []) uses.push({ ing, amt: amt * u.x * b.make, di: Math.max(b.prep, -1), src: r.name, rid: b.rid, batch: true }); }
+  }
+  // Dashi batches (it keeps about 3 days once made)
+  const dashiDays = {};
+  uses.filter((u) => u.ing === 'dashi').forEach((u) => { dashiDays[u.di] = (dashiDays[u.di] || 0) + u.amt; });
+  const dashiMakes = []; let dg = null;
+  Object.keys(dashiDays).map(Number).sort((a, b) => a - b).forEach((di) => {
+    if (!dg || di - dg.start >= 3) { dg = { start: di, ml: 0 }; dashiMakes.push(dg); }
+    dg.ml += dashiDays[di];
+  });
+
+  // Market: subtract pantry, then plan trips by shelf life.
+  const byIng = {};
+  for (const u of uses) (byIng[u.ing] = byIng[u.ing] || []).push(u);
+  const trips = {}; // key store|day -> { store, di, items: {ing: {...}} }
+  const notes = [];
+  const costcoDue = costcoDueIndex();
+  const leftover = {};
+  // Things already checked off this week were bought for this plan: don't count them as spare stock.
+  const gotAdj = {};
+  for (const k in S.got) { if (!S.got[k] || k.indexOf(UI.week + '|') !== 0) continue; const ing = k.split('|')[3]; gotAdj[ing] = (gotAdj[ing] || 0) + (+S.got[k] || 0); }
+  for (const ing in byIng) {
+    const c = C[ing]; if (!c) continue;
+    const list = byIng[ing].sort((a, b) => a.di - b.di);
+    // pantry stock that is still good on each day
+    const p = S.pantry[ing] || {};
+    let stock = Math.max(0, (+p.qty || 0) - (gotAdj[ing] || 0));
+    const expIdx = (p.bought && c.keeps < 60) ? diffDays(UI.week, addDays(p.bought, c.keeps)) : 9999;
+    const remaining = [];
+    for (const u of list) {
+      let need = u.amt;
+      if (stock > 0 && u.di < expIdx) { const take = Math.min(stock, need); stock -= take; need -= take; }
+      if (need > 1e-6) remaining.push({ di: u.di, amt: need, src: u.src });
+    }
+    if (stock > 0 && expIdx < 9999 && expIdx < 7) leftover[ing] = { amt: stock, why: 'in pantry, use by ' + nice(addDays(UI.week, expIdx - 1)) };
+    if (!remaining.length) continue;
+    const keeps = Math.max(1, c.keeps || 1);
+    const groups = [];
+    for (const u of remaining) {
+      let g = groups.find((x) => x.di <= Math.max(u.di, 0) && Math.max(u.di, 0) - x.di < keeps);
+      if (!g) {
+        // Reuse an existing trip day for the same store when it still fits the shelf life.
+        const store0 = c.store;
+        const cand = Object.values(trips).filter((t) => t.store === store0 && t.di <= Math.max(u.di, 0) && Math.max(u.di, 0) - t.di < keeps).sort((a, b) => b.di - a.di)[0];
+        g = { di: cand ? cand.di : (keeps >= 14 ? 0 : Math.max(u.di, 0)), amt: 0, src: [], days: [] };
+        groups.push(g);
+      }
+      g.amt += u.amt; if (!g.src.includes(u.src)) g.src.push(u.src); if (!g.days.includes(u.di)) g.days.push(u.di);
+    }
+    for (const g of groups) {
+      let store = c.store, why = '';
+      if (store === 'costco' && costcoDue > g.di) { store = c.fallback || 'lazy'; why = 'Costco isn’t due until ' + nice(addDays(UI.week, costcoDue)) + '.'; }
+      if (store === 'dock') {
+        const fs = S.settings.fishStore;
+        if (fs && fs !== 'auto') store = fs;
+        else if (parseISO(addDays(UI.week, g.di)).getDay() !== 6) { store = c.fallback || 'nijiya'; why = 'Tuna Harbor runs Saturdays only.'; }
+      }
+      const key = store + '|' + g.di;
+      const t = trips[key] = trips[key] || { store, di: g.di, items: [] };
+      const size = (c.pack && c.pack.size) || 1;
+      const packs = Math.ceil(g.amt / size - 1e-9);
+      const buy = packs * size;
+      const left = buy - g.amt;
+      t.items.push({ ing, need: g.amt, packs, buy, left, src: g.src, days: g.days, why, byWeight: c.pack && /weight/.test(c.pack.label || '') });
+      if (left > 0.001 && !(c.pack && /weight/.test(c.pack.label || ''))) {
+        const lastUse = Math.max.apply(null, g.days);
+        const goodUntil = g.di + keeps;
+        if (keeps < 60) leftover[ing] = { amt: (leftover[ing] ? leftover[ing].amt : 0) + left, why: 'extra from the pack, good until about ' + nice(addDays(UI.week, Math.min(goodUntil, 30) - 1)), perish: keeps <= 14, lastUse };
+      }
+    }
+  }
+  const tripList = Object.values(trips).sort((a, b) => a.di - b.di || a.store.localeCompare(b.store));
+  // Shared ingredients across different dishes
+  const shared = [];
+  for (const ing in byIng) {
+    const names = [...new Set(byIng[ing].map((u) => u.src))];
+    const c = C[ing];
+    if (names.length > 1 && c && c.keeps <= 14) shared.push({ ing, names });
+  }
+  return { uses, batches, dashiMakes, trips: tripList, leftover, shared, costcoDue };
+}
+
+function costcoDueIndex() {
+  const s = S.settings; if (!s.costcoLast) return 0;
+  const next = addDays(s.costcoLast, +s.costcoEvery || 14);
+  return Math.max(0, diffDays(UI.week, next));
+}
+
+function balance(t) {
+  const R = recipes();
+  const ids = ['side1', 'side2', 'main', 'pickle', 'soup'].map((k) => t && t[k]).filter((x) => x && R[x]);
+  const rs = ids.map((id) => R[id]);
+  const main = t && R[t.main];
+  if (main && !main.oneBowl) rs.push(R.rice);
+  const colors = new Set(); rs.forEach((r) => (r.colors || []).forEach((c) => colors.add(c)));
+  const methods = {}; rs.filter((r) => r.role !== 'pickle').forEach((r) => { methods[r.method] = (methods[r.method] || 0) + 1; });
+  const hints = [];
+  const cooked = ['side1', 'side2', 'main'].map((k) => t && R[t[k]]).filter(Boolean);
+  const mcount = {}; cooked.forEach((r) => { mcount[r.method] = (mcount[r.method] || 0) + 1; });
+  for (const m in mcount) if (mcount[m] >= 2) hints.push('<b>' + mcount[m] + ' ' + METHODS[m].toLowerCase() + ' dishes.</b> Try a ' + ['raw', 'grilled', 'steamed', 'dressed', 'simmered'].filter((x) => x !== m && !mcount[x]).slice(0, 2).join(' or ') + ' side instead.');
+  if (ids.length >= 3) { const miss = Object.keys(COLORS).filter((c) => !colors.has(c)); if (miss.includes('green')) hints.push('No green yet — spinach or cucumber would brighten it.'); }
+  if (main && main.oneBowl) hints.push('One-bowl meal: the rice is in the bowl. Soup and pickles round it out.');
+  if (t && !t.soup && ids.length) hints.push('No soup — ichijū sansai starts with one.');
+  return { colors, methods, hints };
+}
+
+// ---------- rendering ----------
+const app = document.getElementById('app');
+function render() {
+  document.documentElement.setAttribute('data-theme', S.settings.theme === 'dark' ? 'dark' : 'light');
+  const nav = [['week', '献', 'Week'], ['market', '買', 'Market'], ['pantry', '蔵', 'Pantry'], ['recipes', '料', 'Recipes'], ['way', '道', 'The Way'], ['shun', '旬', 'Shun'], ['settings', '設', 'Settings']];
+  app.innerHTML =
+    '<nav class="side" aria-label="Sections"><div class="brand"><b>台所</b><span>DAIDOKORO</span></div>' +
+    nav.map(([id, k, l]) => '<button class="nav" data-act="view" data-v="' + id + '"' + (UI.view === id ? ' aria-current="page"' : '') + '><span class="k" aria-hidden="true">' + k + '</span><span class="l">' + l + '</span></button>').join('') +
+    '<div class="foot">' + esc(syncLine()) + '<br><button data-act="theme">' + (S.settings.theme === 'dark' ? '☀ LIGHT' : '☾ DARK') + '</button></div></nav>' +
+    '<main class="main" id="main"><div class="wrap">' + view() + '</div></main>' +
+    (UI.cook ? cookView() : '') +
+    (UI.toast ? '<div class="toast" role="status">' + esc(UI.toast) + '</div>' : '');
+}
+function syncLine() {
+  if (UI.sync === 'synced') return 'Synced · ' + (UI.user || 'signed in');
+  if (UI.sync === 'saving') return 'Saving…';
+  if (UI.sync === 'error') return 'Sync error — saved here';
+  if (UI.sync === 'signedout') return 'Saved in this browser · sign in to sync';
+  return 'Saved in this browser';
+}
+function view() {
+  switch (UI.view) {
+    case 'market': return marketView();
+    case 'pantry': return pantryView();
+    case 'recipes': return UI.edit ? editView() : UI.recipe ? recipeView() : recipesView();
+    case 'way': return wayView();
+    case 'shun': return shunView();
+    case 'settings': return settingsView();
+    default: return weekView();
+  }
+}
+
+function recipeOptions(role, cur) {
+  const R = recipes();
+  const roles = role === 'main' ? ['main', 'side'] : role === 'side' ? ['side', 'main'] : [role];
+  let html = '<option value="">—</option>';
+  for (const ro of roles) {
+    const ids = Object.keys(R).filter((k) => R[k].role === ro);
+    if (!ids.length) continue;
+    html += '<optgroup label="' + esc(ROLES[ro]) + '">' + ids.map((k) => '<option value="' + k + '"' + (k === cur ? ' selected' : '') + '>' + esc(R[k].name) + '</option>').join('') + '</optgroup>';
+  }
+  return html;
+}
+
+function weekView() {
+  const days = weekDays(), R = recipes(), today = todayISO();
+  const wEnd = addDays(UI.week, 6);
+  let html = '<div class="hd"><div><h1><small>献立 · THE WEEK</small>' + esc(nice(UI.week)) + ' – ' + esc(nice(wEnd)) + '</h1>' +
+    '<p>One soup and three dishes, with rice and pickles. Pick each slot and the balance notes below the tray will nudge the variety of colors and cooking methods.</p></div>' +
+    '<div class="row"><button class="btn" data-act="week" data-d="-7" aria-label="Previous week">←</button><button class="btn" data-act="week" data-d="0">This week</button><button class="btn" data-act="week" data-d="7" aria-label="Next week">→</button>' +
+    '<button class="btn pri" data-act="autoplan">Suggest a week</button></div></div>';
+  html += '<div class="days">' + days.map((d) => {
+    const t = trayFor(d) || {}, dd = parseISO(d);
+    const main = R[t.main];
+    const riceLabel = main && main.oneBowl ? 'In the bowl' : (t.main || t.side1 || t.side2 || t.soup) ? 'Steamed rice' : '—';
+    const b = balance(t);
+    const slot = (k, label, role, cls) => {
+      if (k === 'rice') return '<div class="slot rice s-rice"><span class="lbl">' + label + '</span><span style="font-size:12.5px">' + riceLabel + '</span></div>';
+      return '<label class="slot ' + cls + ' s-' + k + (t[k] ? '' : ' empty') + '"><span class="lbl">' + label + '</span><select data-act="slot" data-d="' + d + '" data-k="' + k + '" aria-label="' + label + ' for ' + esc(nice(d)) + '">' + recipeOptions(role, t[k]) + '</select></label>';
+    };
+    const filled = !!(t.main || t.soup || t.side1 || t.side2);
+    return '<section class="card day' + (d === today ? ' today' : '') + '"><div class="dh"><b>' + DOW[dd.getDay()] + ' <span class="faint" style="font-size:14px">' + MON[dd.getMonth()] + ' ' + dd.getDate() + '</span></b><span class="lbl">' + DOW_JA[dd.getDay()] + '曜日' + (d === today ? ' · TODAY' : '') + '</span></div>' +
+      '<div class="tray">' + slot('side1', 'Side', 'side', '') + slot('side2', 'Side', 'side', '') + slot('main', 'Main', 'main', '') + slot('rice', 'Rice', '', '') + slot('pickle', 'Pickles', 'pickle', '') + slot('soup', 'Soup', 'soup', 'soup') + '</div>' +
+      (filled ? '<div class="balance"><span class="dots" title="Five colors">' + Object.keys(COLORS).map((c) => '<span class="dot' + (b.colors.has(c) ? '' : ' off') + '" style="background:' + COLORS[c] + '" title="' + c + '"></span>').join('') + '</span>' +
+        '<span class="faint">' + Object.keys(b.methods).map((m) => METHODS[m]).join(' · ') + '</span></div>' + b.hints.map((h) => '<div class="hint">' + h + '</div>').join('') : '<div class="hint faint">Empty tray.</div>') +
+      '<div class="acts"><span class="serv"><button data-act="serv" data-d="' + d + '" data-n="-1" aria-label="Fewer servings">−</button><span>' + (t.serv || S.settings.serv) + ' serving' + ((t.serv || S.settings.serv) === 1 ? '' : 's') + '</span><button data-act="serv" data-d="' + d + '" data-n="1" aria-label="More servings">+</button></span>' +
+      (filled ? (t.cooked ? '<span class="done-badge">✓ COOKED</span> <button class="btn sm ghost" data-act="uncook" data-d="' + d + '">Undo</button>' : '<button class="btn sm" data-act="cooked" data-d="' + d + '" title="Takes this day’s ingredients out of the pantry">Mark cooked</button>') : '') +
+      '</div></section>';
+  }).join('') + '</div>';
+  return html;
+}
+
+function marketView() {
+  const C = cat(), R = recipes(), m = compute();
+  const any = m.trips.length;
+  let html = '<div class="hd"><div><h1><small>買い物 · MARKET</small>What to buy, and when</h1>' +
+    '<p>Built from this week’s trays minus what’s in the pantry, rounded to how things are sold, and split into trips by how long each thing keeps.</p></div>' +
+    '<div class="row"><button class="btn" data-act="week" data-d="-7" aria-label="Previous week">←</button><span class="muted">' + esc(nice(UI.week)) + ' week</span><button class="btn" data-act="week" data-d="7" aria-label="Next week">→</button>' +
+    (any ? '<button class="btn pri" data-act="sendgroc">Send to private-site groceries</button>' : '') + '</div></div>';
+  if (!any) return html + '<div class="card" style="padding:22px">Nothing to buy yet. Fill some trays on the Week page, or everything you need is already in the pantry.</div>';
+
+  // Prep list
+  const prep = [];
+  m.batches.forEach((b) => { const r = R[b.rid]; prep.push({ di: b.prep, txt: 'Make ' + (b.make === 1 ? 'a batch' : b.make + '× batch') + ' of <b>' + esc(r.name) + '</b> <span class="faint">(' + esc(r.ja) + ')</span> — for ' + b.days.map((x) => DOW[parseISO(addDays(UI.week, x)).getDay()]).join(', ') + (r.aheadDays ? '. Needs a day to cure.' : '') }); });
+  m.dashiMakes.forEach((g) => { const packs = Math.ceil(g.ml / 400 - 1e-9); prep.push({ di: g.start - (g.start > 0 ? 0 : 0), txt: 'Make <b>' + fmtAmt(g.ml, 'ml', { noSpoon: true }) + ' dashi</b> (' + packs + ' pack' + (packs === 1 ? '' : 's') + ') — keeps about 3 days' }); });
+  prep.sort((a, b) => a.di - b.di);
+  html += '<section class="card" style="padding:16px 20px"><div class="lbl" style="color:var(--shu)">仕込み · Prep ahead</div><ul class="prep" style="margin:8px 0 0;padding-left:18px">' +
+    prep.map((p) => '<li><span class="lbl" style="margin-right:8px">' + (p.di < 0 ? 'Sun before' : DOW[parseISO(addDays(UI.week, p.di)).getDay()]) + '</span>' + p.txt + '</li>').join('') + '</ul></section>';
+
+  // Trips
+  html += '<div class="sec"><h2>Trips</h2><p>Check things off as you buy them. They go straight into the pantry.</p><div class="grid g2">';
+  html += m.trips.map((t) => {
+    const st = STORES[t.store] || { name: t.store };
+    const day = addDays(UI.week, Math.max(0, t.di));
+    return '<section class="card trip"><div class="th"><div><b>' + esc(st.name) + '</b><div class="faint" style="font-size:12px">' + esc(st.note || '') + '</div></div><span class="lbl">' + (t.di <= 0 ? 'By ' : '') + esc(nice(day)) + '</span></div>' +
+      t.items.sort((a, b) => (C[a.ing].cat || '').localeCompare(C[b.ing].cat || '')).map((it) => {
+        const c = C[it.ing], k = UI.week + '|' + t.store + '|' + t.di + '|' + it.ing, got = !!S.got[k];
+        const qty = it.byWeight ? fmtAmt(it.need, c.unit, { noSpoon: true }) : it.packs + ' × ' + esc(c.pack ? c.pack.label : c.unit);
+        const alt = c.alt ? ' <span class="faint">≈ ' + Math.ceil(it.need / c.alt.per - 1e-9) + ' ' + c.alt.unit + 's needed</span>' : '';
+        return '<label class="item' + (got ? ' got' : '') + '"><input type="checkbox" data-act="got" data-k="' + esc(k) + '" data-ing="' + it.ing + '" data-buy="' + it.buy + '" data-day="' + day + '"' + (got ? ' checked' : '') + '>' +
+          '<span class="nm"><b>' + esc(c.name) + '</b> <span class="faint" style="font-family:var(--serif)">' + esc(c.ja || '') + '</span><br><span class="faint" style="font-size:12px">need ' + fmtAmt(it.need, c.unit, { noSpoon: true }) + alt + ' · ' + it.src.map((s) => '<span class="chip">' + esc(s) + '</span>').join('') + '</span>' +
+          (it.why ? '<br><span style="font-size:12px;color:var(--ai)">' + esc(it.why) + '</span>' : '') + '</span>' +
+          '<span class="q">' + qty + '</span></label>';
+      }).join('') + '</section>';
+  }).join('') + '</div></div>';
+
+  // Leftovers + shared
+  const lo = Object.keys(m.leftover).filter((k) => C[k] && m.leftover[k].amt > 0.01 && (C[k].keeps || 99) <= 21);
+  const inPlan = new Set(); weekDays().forEach((d) => { const t = trayFor(d); if (t) ['side1', 'side2', 'main', 'pickle', 'soup'].forEach((s) => t[s] && inPlan.add(t[s])); });
+  if (lo.length || m.shared.length) {
+    html += '<div class="sec"><h2>Use it all</h2><p>Fresh things you’ll have extra of, and what to make with them.</p><div class="grid g2">';
+    if (lo.length) html += '<section class="card" style="padding:16px 18px"><div class="lbl">Leftover after this week</div><ul style="margin:8px 0 0;padding-left:18px">' + lo.map((k) => {
+      const c = C[k], ideas = Object.keys(R).filter((id) => !inPlan.has(id) && R[id].role !== 'base' && ((R[id].ing || []).some((x) => x[0] === k) || (R[id].leftovers && ['onion', 'carrot', 'potato', 'chicken', 'beef'].includes(k))));
+      return '<li style="margin:6px 0"><b>' + fmtAmt(m.leftover[k].amt, c.unit, { noSpoon: true }) + ' ' + esc(c.name.toLowerCase()) + '</b> <span class="faint">— ' + esc(m.leftover[k].why) + '</span>' + (ideas.length ? '<br>' + ideas.slice(0, 4).map((id) => '<button class="chip" style="border:0;cursor:pointer" data-act="open" data-r="' + id + '">' + esc(R[id].name) + '</button>').join('') : '') + '</li>';
+    }).join('') + '</ul></section>';
+    if (m.shared.length) html += '<section class="card" style="padding:16px 18px"><div class="lbl">Shared this week</div><ul style="margin:8px 0 0;padding-left:18px">' + m.shared.map((s) => '<li style="margin:6px 0"><b>' + esc(C[s.ing].name) + '</b> feeds ' + s.names.map(esc).join(', ') + '</li>').join('') + '</ul></section>';
+    html += '</div></div>';
+  }
+  return html;
+}
+
+function pantryView() {
+  const C = cat(), today = todayISO();
+  const cats = {}; Object.keys(C).forEach((k) => { (cats[C[k].cat || 'Other'] = cats[C[k].cat || 'Other'] || []).push(k); });
+  const order = ['Meat & fish', 'Produce', 'Fridge', 'Staples', 'Seasonings', 'Other'];
+  let html = '<div class="hd"><div><h1><small>食品庫 · PANTRY</small>What’s in the kitchen</h1><p>Amounts here are subtracted from the market list. Fresh things count only until they go off. Change the store or how something is sold and the market list follows.</p></div>' +
+    '<div class="row">' + ((S.delIng || []).length ? '<button class="btn ghost" data-act="restoreing">Restore ' + S.delIng.length + ' removed</button>' : '') + '<button class="btn" data-act="newing">Add an ingredient</button></div></div>';
+  html += '<div class="tblwrap"><table class="pt"><thead><tr><th>Item</th><th>Have</th><th>Bought</th><th>Status</th><th>Store</th><th>Sold as</th><th>Keeps (days)</th><th><span class="sr">Remove</span></th></tr></thead><tbody>';
+  for (const cg of order.concat(Object.keys(cats).filter((x) => !order.includes(x)))) {
+    if (!cats[cg]) continue;
+    html += '<tr class="cat"><td colspan="8">' + esc(cg) + '</td></tr>';
+    for (const k of cats[cg].sort((a, b) => C[a].name.localeCompare(C[b].name))) {
+      const c = C[k], p = S.pantry[k] || {};
+      let status = '<span class="faint">—</span>';
+      if (+p.qty > 0) {
+        if (p.bought && c.keeps < 60) {
+          const left = c.keeps - diffDays(p.bought, today);
+          status = left < 0 ? '<span class="pill warn">past its best</span>' : left <= 1 ? '<span class="pill warn">use today</span>' : '<span class="pill ok">' + left + ' days left</span>';
+        } else status = '<span class="pill ok">in stock</span>';
+      }
+      const alt = c.alt && +p.qty ? ' <span class="faint" style="font-size:11.5px">≈ ' + Math.floor(+p.qty / c.alt.per) + ' ' + c.alt.unit + 's</span>' : '';
+      html += '<tr><td class="n"><b>' + esc(c.name) + '</b> <span class="faint" style="font-family:var(--serif)">' + esc(c.ja || '') + '</span></td>' +
+        '<td><span class="row" style="gap:6px;flex-wrap:nowrap"><input class="in" type="number" min="0" step="any" value="' + (p.qty != null ? esc(p.qty) : '') + '" data-act="pq" data-ing="' + k + '" aria-label="Amount of ' + esc(c.name) + '"><span class="faint" style="font-family:var(--mono);font-size:12px">' + c.unit + '</span></span>' + alt + '</td>' +
+        '<td><input class="in" type="date" value="' + esc(p.bought || '') + '" data-act="pb" data-ing="' + k + '" aria-label="Bought date for ' + esc(c.name) + '"></td>' +
+        '<td>' + status + '</td>' +
+        '<td><select class="in" data-act="istore" data-ing="' + k + '" aria-label="Store for ' + esc(c.name) + '">' + Object.keys(STORES).map((s) => '<option value="' + s + '"' + (s === c.store ? ' selected' : '') + '>' + esc(STORES[s].name) + '</option>').join('') + '</select></td>' +
+        '<td><span class="row" style="gap:6px;flex-wrap:nowrap"><input class="in" type="number" min="0" step="any" style="width:80px" value="' + esc(c.pack ? c.pack.size : 1) + '" data-act="ipack" data-ing="' + k + '" aria-label="Pack size for ' + esc(c.name) + '"><input class="in" style="width:150px" value="' + esc(c.pack ? c.pack.label : '') + '" data-act="ilabel" data-ing="' + k + '" aria-label="Pack name for ' + esc(c.name) + '"></span></td>' +
+        '<td><input class="in" type="number" min="1" step="1" style="width:74px" value="' + esc(c.keeps) + '" data-act="ikeeps" data-ing="' + k + '" aria-label="Days ' + esc(c.name) + ' keeps"></td>' +
+        '<td>' + (UI.confirm === 'ing:' + k ? '<button class="btn sm" style="color:var(--warn);border-color:var(--warn)" data-act="deling" data-ing="' + k + '">Tap again to remove</button>' : '<button class="x" data-act="deling" data-ing="' + k + '" aria-label="Remove ' + esc(c.name) + '">\u00d7</button>') + '</td></tr>';
+    }
+  }
+  html += '</tbody></table></div>';
+  if (UI.newIng) {
+    const n = UI.newIng;
+    html += '<section class="card sec" style="padding:18px 20px"><h2 style="margin-top:0">New ingredient</h2><div class="grid g3">' +
+      '<label><span class="lbl">Name</span><input class="in" data-act="ni" data-f="name" value="' + esc(n.name) + '"></label>' +
+      '<label><span class="lbl">Japanese (optional)</span><input class="in" data-act="ni" data-f="ja" value="' + esc(n.ja) + '"></label>' +
+      '<label><span class="lbl">Unit</span><select class="in" data-act="ni" data-f="unit">' + ['g', 'ml', 'ea'].map((u) => '<option' + (u === n.unit ? ' selected' : '') + '>' + u + '</option>').join('') + '</select></label>' +
+      '<label><span class="lbl">Store</span><select class="in" data-act="ni" data-f="store">' + Object.keys(STORES).map((s) => '<option value="' + s + '"' + (s === n.store ? ' selected' : '') + '>' + esc(STORES[s].name) + '</option>').join('') + '</select></label>' +
+      '<label><span class="lbl">Sold in (amount)</span><input class="in" type="number" data-act="ni" data-f="size" value="' + esc(n.size) + '"></label>' +
+      '<label><span class="lbl">Sold as (label)</span><input class="in" data-act="ni" data-f="label" value="' + esc(n.label) + '"></label>' +
+      '<label><span class="lbl">Keeps (days)</span><input class="in" type="number" data-act="ni" data-f="keeps" value="' + esc(n.keeps) + '"></label>' +
+      '<label><span class="lbl">Section</span><select class="in" data-act="ni" data-f="cat">' + order.map((o) => '<option' + (o === n.cat ? ' selected' : '') + '>' + o + '</option>').join('') + '</select></label>' +
+      '</div><div class="row" style="margin-top:14px"><button class="btn pri" data-act="saveing">Add</button><button class="btn ghost" data-act="cancelnew">Cancel</button></div></section>';
+  }
+  return html;
+}
+
+function recipesView() {
+  const R = recipes();
+  let html = '<div class="hd"><div><h1><small>料理 · RECIPES</small>The repertoire</h1><p>Drafted home versions. Open one to cook step by step, scale it, or correct it to match your notes.</p></div><div class="row">' + (S.delRec.length ? '<button class="btn ghost" data-act="restorerec">Restore ' + S.delRec.length + ' removed</button>' : '') + '<button class="btn" data-act="newrec">New recipe</button></div></div>';
+  for (const role of ['main', 'side', 'soup', 'pickle', 'sauce', 'base']) {
+    const ids = Object.keys(R).filter((k) => R[k].role === role);
+    if (!ids.length) continue;
+    html += '<div class="sec"><h2>' + esc(ROLES[role]) + '</h2><div class="grid g3" style="margin-top:10px">' + ids.map((k) => {
+      const r = R[k];
+      return '<button class="rc" data-act="open" data-r="' + k + '"><span class="ja">' + esc(r.ja || '') + '</span><span class="en">' + esc(r.name) + '</span><span class="meta"><span class="pill">' + esc(METHODS[r.method] || r.method || '') + '</span>' + (r.batch ? '<span class="pill">make ahead · ' + r.keeps + ' days</span>' : '<span class="pill">serves ' + r.serves + '</span>') + (S.rec[k] && SEED_REC[k] ? '<span class="pill ok">edited</span>' : '') + '</span></button>';
+    }).join('') + '</div></div>';
+  }
+  return html;
+}
+
+function scaled(r, serv) {
+  const C = cat(), R = recipes(), f = serv / (r.serves || 1);
+  const rows = (r.ing || []).map(([k, a]) => ({ k, name: C[k] ? C[k].name : k, amt: fmtAmt(a * f, C[k] ? C[k].unit : 'g') }));
+  const subs = (r.uses || []).map((u) => {
+    const s = R[u.r];
+    const amt = !s ? '' : s.batch ? fmtBatch(u.x * f) : (s.ing || []).map(([k, a]) => fmtAmt(a * u.x * f, C[k] ? C[k].unit : 'g', { noSpoon: true }) + ' ' + (C[k] ? C[k].name.toLowerCase() : k)).join(', ');
+    return { r: u.r, name: s ? s.name : u.r, amt };
+  });
+  return { rows, subs };
+}
+const fmtBatch = (x) => (Math.round(x * 4) / 4 === 1 ? '1 batch' : fmtAmt(x, 'ea') + ' batch');
+function stepParts(s) { const m = /\[(\d+(?:\.\d+)?)\s*(min|m|sec|s|h)\]/i.exec(s); let sec = 0; if (m) { const n = +m[1], u = m[2].toLowerCase(); sec = u === 'h' ? n * 3600 : u.startsWith('s') ? n : n * 60; } return { text: s.replace(/\s*\[[^\]]*\]\s*/g, ' ').trim(), sec, label: m ? m[1] + ' ' + (m[2].toLowerCase().startsWith('s') ? 'sec' : m[2].toLowerCase() === 'h' ? 'h' : 'min') : '' }; }
+
+function recipeView() {
+  const R = recipes(), r = R[UI.recipe];
+  if (!r) { UI.recipe = null; return recipesView(); }
+  const serv = UI.serv || r.serves;
+  const sc = scaled(r, serv);
+  const days = weekDays();
+  let html = '<div class="hd"><div><button class="btn sm ghost" data-act="back">← All recipes</button><h1 style="margin-top:12px"><small>' + esc((ROLES[r.role] || '').toUpperCase()) + '</small><span style="font-size:36px">' + esc(r.ja || '') + '</span><br>' + esc(r.name) + '</h1></div>' +
+    '<div class="row"><button class="btn pri" data-act="cook" data-r="' + UI.recipe + '">Cook step by step</button><button class="btn" data-act="edit" data-r="' + UI.recipe + '">Edit</button>' +
+    '<button class="btn ghost" style="color:var(--warn)' + (UI.confirm === 'rec:' + UI.recipe ? ';border-color:var(--warn)' : '') + '" data-act="rmrec" data-r="' + UI.recipe + '">' + (UI.confirm === 'rec:' + UI.recipe ? 'Tap again to remove' : 'Remove') + '</button></div></div>';
+  html += '<div class="detail"><section class="card" style="padding:18px 20px"><div class="row" style="justify-content:space-between"><span class="lbl">Ingredients</span><span class="serv"><button data-act="rserv" data-n="-1" aria-label="Fewer servings">−</button><span>' + (r.batch ? serv + ' × base' : serv + ' serving' + (serv === 1 ? '' : 's')) + '</span><button data-act="rserv" data-n="1" aria-label="More servings">+</button></span></div>' +
+    '<ul class="ing" style="margin-top:8px">' + sc.rows.map((x) => '<li><span>' + esc(x.name) + '</span><span class="amt">' + esc(x.amt) + '</span></li>').join('') +
+    sc.subs.map((x) => '<li><button class="chip" style="border:0;cursor:pointer;font-size:13px" data-act="open" data-r="' + x.r + '">' + esc(x.name) + ' →</button><span class="amt">' + esc(x.amt) + '</span></li>').join('') + '</ul>' +
+    (r.yieldNote ? '<p class="faint" style="font-size:13px">' + esc(r.yieldNote) + '</p>' : '') +
+    (r.batch ? '<p class="faint" style="font-size:13px">Make ahead. Keeps about ' + r.keeps + ' days in the fridge.</p>' : '') +
+    '<hr class="sep"><span class="lbl">Put it on a tray</span><div class="row" style="margin-top:8px"><select class="in" style="width:auto" id="addday">' + days.map((d) => '<option value="' + d + '">' + esc(nice(d)) + '</option>').join('') + '</select>' +
+    '<button class="btn sm" data-act="addtray" data-r="' + UI.recipe + '">Add</button></div></section>' +
+    '<section><ol class="steps">' + r.steps.map((s) => { const p = stepParts(s); return '<li>' + esc(p.text) + (p.sec ? '<button class="tbtn" data-act="timer" data-sec="' + p.sec + '" data-name="' + esc(r.name) + '">⏱ ' + p.label + '</button>' : '') + '</li>'; }).join('') + '</ol>' +
+    (r.note ? '<p class="muted" style="margin-top:16px;font-size:14px">' + esc(r.note) + '</p>' : '') + '</section></div>';
+  return html;
+}
+
+function editView() {
+  const e = UI.edit, C = cat(), R = recipes();
+  const ingOpts = (cur) => Object.keys(C).sort((a, b) => C[a].name.localeCompare(C[b].name)).map((k) => '<option value="' + k + '"' + (k === cur ? ' selected' : '') + '>' + esc(C[k].name) + '</option>').join('');
+  const recOpts = (cur) => Object.keys(R).filter((k) => k !== e.id && (R[k].batch || R[k].role === 'base')).map((k) => '<option value="' + k + '"' + (k === cur ? ' selected' : '') + '>' + esc(R[k].name) + '</option>').join('');
+  let html = '<div class="hd"><div><button class="btn sm ghost" data-act="canceledit">← Back</button><h1 style="margin-top:12px"><small>EDIT RECIPE</small>' + esc(e.name || 'New recipe') + '</h1></div></div>';
+  html += '<div class="detail"><section class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:12px">' +
+    '<label><span class="lbl">Name</span><input class="in" data-act="ef" data-f="name" value="' + esc(e.name) + '"></label>' +
+    '<label><span class="lbl">Japanese</span><input class="in" data-act="ef" data-f="ja" value="' + esc(e.ja) + '"></label>' +
+    '<div class="row" style="flex-wrap:nowrap"><label style="flex:1"><span class="lbl">Role</span><select class="in" data-act="ef" data-f="role">' + Object.keys(ROLES).map((k) => '<option value="' + k + '"' + (k === e.role ? ' selected' : '') + '>' + esc(ROLES[k]) + '</option>').join('') + '</select></label>' +
+    '<label style="flex:1"><span class="lbl">Method</span><select class="in" data-act="ef" data-f="method">' + Object.keys(METHODS).map((k) => '<option value="' + k + '"' + (k === e.method ? ' selected' : '') + '>' + METHODS[k] + '</option>').join('') + '</select></label></div>' +
+    '<div class="row" style="flex-wrap:nowrap"><label style="flex:1"><span class="lbl">Serves</span><input class="in" type="number" min="1" data-act="ef" data-f="serves" value="' + esc(e.serves) + '"></label>' +
+    '<label style="flex:1"><span class="lbl">Make ahead? keeps (days)</span><input class="in" type="number" min="0" data-act="ef" data-f="keeps" value="' + esc(e.batch ? e.keeps : '') + '" placeholder="no"></label></div>' +
+    '<fieldset style="border:0;padding:0;margin:0"><legend class="lbl">Colors on the tray</legend><div class="row" style="margin-top:6px">' + Object.keys(COLORS).map((c) => '<label class="pill"><input type="checkbox" data-act="ecolor" value="' + c + '"' + ((e.colors || []).includes(c) ? ' checked' : '') + '><span class="dot" style="background:' + COLORS[c] + '"></span>' + c + '</label>').join('') + '</div></fieldset>' +
+    '<label class="pill" style="align-self:flex-start"><input type="checkbox" data-act="ef" data-f="oneBowl"' + (e.oneBowl ? ' checked' : '') + '> One-bowl meal (rice in the bowl)</label>' +
+    '<div><span class="lbl">Ingredients (for the servings above)</span><div style="margin-top:8px">' + e.ing.map((row, i) => '<div class="ed-row"><select class="in" data-act="eing" data-i="' + i + '" aria-label="Ingredient">' + ingOpts(row[0]) + '</select><input class="in" type="number" step="any" min="0" data-act="eamt" data-i="' + i + '" value="' + esc(row[1]) + '" aria-label="Amount"><span class="u">' + esc(C[row[0]] ? C[row[0]].unit : '') + '</span><button class="x" data-act="edel" data-i="' + i + '" aria-label="Remove ingredient">×</button></div>').join('') +
+    '<button class="btn sm" data-act="eadd">+ Ingredient</button></div></div>' +
+    '<div><span class="lbl">Draws on (sauces, rice…)</span><div style="margin-top:8px">' + (e.uses || []).map((u, i) => '<div class="ed-row"><select class="in" data-act="euse" data-i="' + i + '" aria-label="Sub-recipe">' + recOpts(u.r) + '</select><input class="in" type="number" step="any" min="0" data-act="eusex" data-i="' + i + '" value="' + esc(u.x) + '" aria-label="How much"><span class="u">×</span><button class="x" data-act="eusedel" data-i="' + i + '" aria-label="Remove">×</button></div>').join('') +
+    '<button class="btn sm" data-act="euseadd">+ Sauce or base</button><p class="faint" style="font-size:12px;margin:6px 0 0">For a sauce, 0.5 means half a batch. For rice, 1 means one batch (two bowls).</p></div></div>' +
+    '</section><section class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:12px">' +
+    '<label><span class="lbl">Steps — one per line. Add a timer with [8 min] or [30 sec].</span><textarea class="in" rows="14" data-act="ef" data-f="stepsText">' + esc(e.stepsText) + '</textarea></label>' +
+    '<label><span class="lbl">Note</span><textarea class="in" rows="3" data-act="ef" data-f="note">' + esc(e.note) + '</textarea></label>' +
+    '<div class="row"><button class="btn pri" data-act="saverec">Save</button><button class="btn ghost" data-act="canceledit">Cancel</button>' +
+    (SEED_REC[e.id] && S.rec[e.id] ? '<button class="btn ghost" data-act="resetrec">Reset to the original draft</button>' : '') +
+    (SEED_REC[e.id] || S.rec[e.id] ? '<button class="btn ghost" data-act="rmrec" data-r="' + e.id + '" style="color:var(--warn)">' + (UI.confirm === 'rec:' + e.id ? 'Tap again to remove' : 'Remove recipe') + '</button>' : '') + '</div></section></div>';
+  return html;
+}
+
+function cookView() {
+  const R = recipes(), r = R[UI.cook.r]; if (!r) return '';
+  const i = UI.cook.i, n = r.steps.length, p = stepParts(r.steps[i]);
+  const sc = scaled(r, UI.serv || r.serves);
+  return '<div class="cook" role="dialog" aria-modal="true" aria-label="Cooking ' + esc(r.name) + '"><div class="ch"><div><span class="lbl" style="color:var(--shu)">COOKING</span><div style="font-family:var(--serif);font-size:22px">' + esc(r.ja || '') + ' · ' + esc(r.name) + '</div></div><button class="btn" data-act="cookx">Done</button></div>' +
+    '<div class="progress"><span style="width:' + ((i + 1) / n * 100) + '%"></span></div>' +
+    '<div class="cb"><aside class="ci"><span class="lbl">Ingredients</span><ul class="ing" style="margin-top:8px">' + sc.rows.map((x) => '<li><span>' + esc(x.name) + '</span><span class="amt">' + esc(x.amt) + '</span></li>').join('') + sc.subs.map((x) => '<li><span>' + esc(x.name) + '</span><span class="amt">' + esc(x.amt) + '</span></li>').join('') + '</ul></aside>' +
+    '<section class="cs"><div class="num">STEP ' + (i + 1) + ' OF ' + n + '</div><div class="txt">' + esc(p.text) + '</div>' +
+    (p.sec ? '<div><button class="btn pri" data-act="timer" data-sec="' + p.sec + '" data-name="' + esc(r.name) + ' · step ' + (i + 1) + '">⏱ Start ' + p.label + ' timer</button></div>' : '') + '</section></div>' +
+    '<div class="cf"><button class="btn" data-act="step" data-n="-1"' + (i === 0 ? ' disabled' : '') + '>← Back</button>' + (i < n - 1 ? '<button class="btn pri" data-act="step" data-n="1">Next →</button>' : '<button class="btn pri" data-act="cookx">Finished</button>') + '</div></div>';
+}
+
+function wayView() {
+  let html = '<div class="hd"><div><h1><small>心得 · THE WAY</small>Principles of the Japanese table</h1><p>The structure behind every tray, plus room for the rules you take from Tsuji’s book, in your own words.</p></div></div>';
+  html += '<section class="sec prose"><h2>一汁三菜 · Ichijū sansai</h2><p>&ldquo;One soup, three dishes.&rdquo; The everyday Japanese meal is built from rice, a soup, and three dishes: one main and two smaller sides, with pickles alongside. Rice is the meal’s center; the dishes accompany it.</p>' +
+    '<p>On the tray, rice sits at the front left and soup at the front right. The main dish goes at the back right, the sides at the back left and center. Each dish uses a different method, so no two taste alike.</p></section>';
+  html += '<section class="sec"><h2>The fives</h2><p>A common way to check a meal’s balance. The Week page’s dots and notes use the first two.</p><div class="five">' +
+    '<div class="card"><h3>五色 Five colors</h3><ul><li>White</li><li>Black</li><li>Red</li><li>Yellow</li><li>Green</li></ul></div>' +
+    '<div class="card"><h3>五法 Five methods</h3><ul><li>Raw (cut)</li><li>Simmered</li><li>Grilled</li><li>Steamed</li><li>Fried</li></ul></div>' +
+    '<div class="card"><h3>五味 Five tastes</h3><ul><li>Sweet</li><li>Sour</li><li>Salty</li><li>Bitter</li><li>Savory (umami)</li></ul></div>' +
+    '<div class="card"><h3>旬 Shun</h3><p style="margin:0">Cook what is at its peak. A season’s food is at its cheapest, tastiest and most nourishing. See the Shun page for San Diego’s catch.</p></div></div></section>';
+  html += '<section class="sec"><h2>From Tsuji’s book</h2><p>Your notes on the simple rules from <i>Japanese Cooking: A Simple Art</i>, in your own words, with page numbers.</p>' +
+    '<div class="card" style="padding:16px 20px">' + (S.rules.length ? '<ol class="rules" style="margin:0 0 12px;padding-left:20px">' + S.rules.map((r, i) => '<li><span>' + esc(r.text) + '</span>' + (r.page ? ' <span class="faint">p. ' + esc(r.page) + '</span>' : '') + ' <button class="btn sm ghost" data-act="delrule" data-i="' + i + '" aria-label="Remove rule">×</button></li>').join('') + '</ol>' : '<p class="faint" style="margin:0 0 12px">No rules yet. Add the first one as you read.</p>') +
+    '<div class="row" style="flex-wrap:nowrap"><input class="in" id="ruletext" placeholder="A rule, in your words"><input class="in" id="rulepage" placeholder="Page" style="width:90px"><button class="btn pri" data-act="addrule">Add</button></div></div></section>';
+  return html;
+}
+
+function shunView() {
+  const m = UI.month, cur = new Date().getMonth() + 1, R = recipes();
+  const list = FISH.slice().sort((a, b) => (b.months.includes(m) - a.months.includes(m)));
+  let html = '<div class="hd"><div><h1><small>旬 · SHUN</small>San Diego’s catch by month</h1><p>What local boats bring in, and how to cook it with what’s already in your repertoire.</p></div></div>';
+  html += '<div class="mtab" role="group" aria-label="Month">' + MON.map((n, i) => '<button data-act="month" data-m="' + (i + 1) + '" aria-pressed="' + (i + 1 === m) + '">' + n + (i + 1 === cur ? ' •' : '') + '</button>').join('') + '</div>';
+  html += '<div class="card" style="margin-top:16px;overflow:hidden"><div class="fish" style="background:var(--paper2);padding:8px 16px"><span class="lbl">Fish</span><div class="months">' + MON.map((n) => '<span>' + n[0] + '</span>').join('') + '</div><span class="lbl">Cook it as</span></div>' +
+    list.map((f) => {
+      const on = f.months.includes(m);
+      const how = f.how.map((h) => R[h] ? '<button class="chip" style="border:0;cursor:pointer" data-act="open" data-r="' + h + '">' + esc(R[h].name) + '</button>' : '<span class="chip">' + esc(h) + '</span>').join('');
+      return '<div class="fish' + (on ? '' : ' off') + '"><div><b>' + esc(f.name) + '</b><span class="ja">' + esc(f.ja) + '</span><div class="faint" style="font-size:12.5px">' + esc(f.note) + '</div></div><div class="bar" aria-label="In season: ' + f.months.map((x) => MON[x - 1]).join(', ') + '">' + MON.map((_, i) => '<i class="' + (f.months.includes(i + 1) ? 'on' : '') + (i + 1 === m ? ' now' : '') + '"></i>').join('') + '</div><div>' + how + '</div></div>';
+    }).join('') + '</div>';
+  html += '<section class="sec prose"><h2>Where to buy</h2><p><b>Tuna Harbor Dockside Market</b> — local fishermen sell straight off the boats on Saturdays, 8 am to 2 pm (or until sold out), at 849 West Harbor Drive by Seaport Village. The market list sends fish there when you cook on a Saturday, and to Nijiya or Lazy Acres on other days.</p>' +
+    '<p class="faint" style="font-size:13.5px">For raw eating, buy fish sold for sashimi or ask the fisherman how it was handled. Wild fish not sold for raw use should be frozen first: FDA guidance is −20 °C (−4 °F) for 7 days.</p>' +
+    '<p class="faint" style="font-size:12.5px">Seasons are approximate and shift year to year. Sources: ' + window.DAI_FISH_SOURCES.map(([t, u]) => '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + '</a>').join(' · ') + '.</p></section>';
+  return html;
+}
+
+function settingsView() {
+  const s = S.settings;
+  const due = s.costcoLast ? nice(addDays(s.costcoLast, +s.costcoEvery || 14)) : 'now';
+  let html = '<div class="hd"><div><h1><small>設定 · SETTINGS</small>How you shop and cook</h1></div></div>';
+  html += '<div class="grid g2"><section class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:12px">' +
+    '<label><span class="lbl">Default servings per tray</span><input class="in" type="number" min="1" data-act="set" data-f="serv" value="' + esc(s.serv) + '"></label>' +
+    '<label><span class="lbl">Last Costco run</span><input class="in" type="date" data-act="set" data-f="costcoLast" value="' + esc(s.costcoLast) + '"></label>' +
+    '<label><span class="lbl">Costco every (days)</span><input class="in" type="number" min="1" data-act="set" data-f="costcoEvery" value="' + esc(s.costcoEvery) + '"></label>' +
+    '<p class="faint" style="margin:0;font-size:13px">Next Costco run: ' + esc(due) + '. Costco items needed before then move to Lazy Acres or Nijiya.</p>' +
+    '<label><span class="lbl">Buy fish at</span><select class="in" data-act="set" data-f="fishStore"><option value="auto"' + (s.fishStore === 'auto' ? ' selected' : '') + '>Tuna Harbor on Saturdays, otherwise the usual store</option>' + ['nijiya', 'lazy', 'dock'].map((k) => '<option value="' + k + '"' + (s.fishStore === k ? ' selected' : '') + '>Always ' + esc(STORES[k].name) + '</option>').join('') + '</select></label>' +
+    '</section><section class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:12px"><span class="lbl">Sync</span>' +
+    (UI.user ? '<p style="margin:0">Signed in as <b>' + esc(UI.user) + '</b>. Your kitchen syncs across devices, and Send to groceries adds to your private-site list.</p><div class="row"><button class="btn" data-act="signout">Sign out</button></div>'
+      : '<p style="margin:0" class="muted">Sign in with your private-site login to sync across devices and send lists to your groceries. Already signed in on the site in this browser? Daidokoro picks that up automatically.</p>' +
+        '<label><span class="lbl">Email</span><input class="in" id="em" type="email" autocomplete="username"></label><label><span class="lbl">Password</span><input class="in" id="pw" type="password" autocomplete="current-password"></label><div class="row"><button class="btn pri" data-act="signin">Sign in</button><span class="faint" id="authmsg"></span></div>') +
+    '<hr class="sep" style="margin:6px 0"><span class="lbl">Backup</span><div class="row"><button class="btn" data-act="export">Download a backup</button><label class="btn" style="position:relative">Restore from a backup<input type="file" accept="application/json" data-act="import" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label></div>' +
+    '</section></div>';
+  return html;
+}
+
+// ---------- auto plan ----------
+function autoplan() {
+  const R = recipes(), days = weekDays();
+  const mains = ['oyakodon', 'shioyaki', 'gyudon', 'sashimi', 'soba', 'dashimaki', 'curry'].filter((k) => R[k]);
+  const sides = Object.keys(R).filter((k) => R[k].role === 'side');
+  const satIdx = days.findIndex((d) => parseISO(d).getDay() === 6);
+  const order = mains.slice();
+  // Fish on Saturday so it can come from the dock.
+  if (satIdx >= 0 && order.includes('sashimi')) { order.splice(order.indexOf('sashimi'), 1); order.splice(satIdx, 0, 'sashimi'); }
+  let lastSides = [];
+  days.forEach((d, i) => {
+    if (S.plan[d] && (S.plan[d].main || S.plan[d].side1)) return; // keep what's already planned
+    const main = order[i % order.length];
+    const mr = R[main];
+    const used = new Set([mr.method]);
+    const pick = [];
+    const cand = sides.filter((k) => k !== main && !lastSides.includes(k));
+    for (let pass = 0; pass < 2 && pick.length < 2; pass++) {
+      for (const k of cand) {
+        if (pick.length >= 2 || pick.includes(k)) continue;
+        if (pass === 0 && used.has(R[k].method)) continue;
+        pick.push(k); used.add(R[k].method);
+      }
+    }
+    const t = { soup: 'misoshiru', main, side1: mr.oneBowl ? '' : (pick[0] || ''), side2: mr.oneBowl ? (pick[0] || '') : (pick[1] || ''), pickle: 'shiozuke', serv: (S.plan[d] && S.plan[d].serv) || S.settings.serv };
+    if (main === 'dashimaki') { t.side1 = pick.find((k) => k !== 'dashimaki') || ''; }
+    S.plan[d] = t; lastSides = [t.side1, t.side2];
+  });
+  save(); toast('Filled the empty days. Change any slot to taste.');
+}
+
+// ---------- pantry updates ----------
+function addPantry(ing, amt, date) {
+  const p = S.pantry[ing] = S.pantry[ing] || {};
+  p.qty = Math.max(0, (+p.qty || 0) + amt);
+  if (amt > 0 && date) p.bought = date;
+  if (p.qty < 0.001) { p.qty = 0; }
+}
+function dayUses(di) { return compute().uses.filter((u) => u.di === di || (u.batch && u.di === di)); }
+
+// ---------- timers ----------
+const timers = [];
+function startTimer(sec, name) { timers.push({ id: uid(), name, end: Date.now() + sec * 1000, sec, rung: false }); drawTimers(); }
+function drawTimers() {
+  const el = document.getElementById('timers');
+  el.innerHTML = timers.map((t) => { const left = Math.max(0, Math.round((t.end - Date.now()) / 1000)); return '<div class="timer' + (left === 0 ? ' ring' : '') + '"><span>' + esc(t.name) + '</span><span class="t">' + (left === 0 ? 'Done' : Math.floor(left / 60) + ':' + pad(left % 60)) + '</span><button data-act="tx" data-id="' + t.id + '" aria-label="Dismiss timer">×</button></div>'; }).join('');
+}
+setInterval(() => {
+  if (!timers.length) return;
+  timers.forEach((t) => { if (!t.rung && Date.now() >= t.end) { t.rung = true; chime(); } });
+  drawTimers();
+}, 1000);
+function chime() {
+  try { const a = new (window.AudioContext || window.webkitAudioContext)(); [0, 0.35, 0.7].forEach((d) => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(0.0001, a.currentTime + d); g.gain.exponentialRampToValueAtTime(0.25, a.currentTime + d + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + d + 0.3); o.start(a.currentTime + d); o.stop(a.currentTime + d + 0.32); }); } catch (e) {}
+  try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {}
+}
+let wake = null;
+async function keepAwake(on) { try { if (on && 'wakeLock' in navigator) wake = await navigator.wakeLock.request('screen'); else if (!on && wake) { await wake.release(); wake = null; } } catch (e) {} }
+
+function armed(key) { if (UI.confirm === key) { UI.confirm = null; return true; } UI.confirm = key; clearTimeout(armed.t); armed.t = setTimeout(() => { if (UI.confirm === key) { UI.confirm = null; render(); } }, 4000); render(); return false; }
+function usedBy(kind, id) { const R = recipes(); return Object.keys(R).filter((k) => k !== id && (kind === 'ing' ? (R[k].ing || []).some((x) => x[0] === id) : (R[k].uses || []).some((u) => u.r === id))).map((k) => R[k].name); }
+function removeRecipe(id) {
+  const users = usedBy('rec', id);
+  if (users.length) { toast('Used by ' + users.join(', ') + '. Take it out of those first.'); return false; }
+  if (SEED_REC[id]) { if (!S.delRec.includes(id)) S.delRec.push(id); } delete S.rec[id];
+  Object.values(S.plan).forEach((t) => SLOTS.forEach(([k]) => { if (t[k] === id) t[k] = ''; }));
+  UI.edit = null; UI.recipe = null; save(); toast('Recipe removed.'); return true;
+}
+function toast(msg) { UI.toast = msg; render(); clearTimeout(toast.t); toast.t = setTimeout(() => { UI.toast = ''; render(); }, 2800); }
+
+// ---------- events ----------
+document.addEventListener('click', (ev) => {
+  const el = ev.target.closest('[data-act]'); if (!el) return;
+  const a = el.dataset.act, d = el.dataset;
+  if (el.tagName === 'SELECT' || (el.tagName === 'INPUT' && el.type !== 'button')) return;
+  switch (a) {
+    case 'view': UI.view = d.v; UI.recipe = null; UI.edit = null; try { sessionStorage.setItem('daidokoro.view', d.v); } catch (e) {} render(); document.getElementById('main').scrollTop = 0; break;
+    case 'theme': S.settings.theme = S.settings.theme === 'dark' ? 'light' : 'dark'; save({ local: false }); render(); break;
+    case 'week': UI.week = +d.d === 0 ? mondayOf(todayISO()) : addDays(UI.week, +d.d); render(); break;
+    case 'autoplan': autoplan(); break;
+    case 'serv': { const t = S.plan[d.d] = S.plan[d.d] || {}; t.serv = Math.max(1, (t.serv || S.settings.serv) + +d.n); save(); render(); break; }
+    case 'cooked': case 'uncook': {
+      const di = weekDays().indexOf(d.d); const sign = a === 'cooked' ? -1 : 1;
+      const us = compute().uses.filter((u) => u.di === di || (di === 0 && u.di < 0));
+      us.forEach((u) => addPantry(u.ing, sign * u.amt));
+      S.plan[d.d].cooked = a === 'cooked'; save(); toast(a === 'cooked' ? 'Taken out of the pantry. Itadakimasu.' : 'Put back in the pantry.'); break;
+    }
+    case 'open': UI.view = 'recipes'; UI.recipe = d.r; UI.serv = null; UI.edit = null; render(); document.getElementById('main').scrollTop = 0; break;
+    case 'back': UI.recipe = null; render(); break;
+    case 'rserv': { const r = recipes()[UI.recipe]; UI.serv = Math.max(1, (UI.serv || r.serves) + +d.n); render(); break; }
+    case 'addtray': {
+      const day = document.getElementById('addday').value, r = recipes()[d.r];
+      const t = S.plan[day] = S.plan[day] || {};
+      const slot = r.role === 'soup' ? 'soup' : r.role === 'pickle' ? 'pickle' : r.role === 'main' ? 'main' : (!t.side1 ? 'side1' : !t.side2 ? 'side2' : 'side1');
+      if (r.role === 'sauce' || r.role === 'base') { toast('Sauces and basics come in through the dishes that use them.'); break; }
+      t[slot] = d.r; save(); toast('Added to ' + nice(day) + '.'); break;
+    }
+    case 'cook': UI.cook = { r: d.r, i: 0 }; keepAwake(true); render(); break;
+    case 'cookx': UI.cook = null; keepAwake(false); render(); break;
+    case 'step': UI.cook.i = Math.min(Math.max(0, UI.cook.i + +d.n), recipes()[UI.cook.r].steps.length - 1); render(); break;
+    case 'timer': startTimer(+d.sec, d.name); break;
+    case 'tx': { const i = timers.findIndex((t) => t.id === d.id); if (i >= 0) timers.splice(i, 1); drawTimers(); break; }
+    case 'edit': { const r = recipes()[d.r]; UI.edit = Object.assign(clone(r), { id: d.r, stepsText: (r.steps || []).join('\n'), uses: clone(r.uses || []) }); render(); break; }
+    case 'newrec': UI.edit = { id: 'r' + uid(), name: '', ja: '', role: 'side', method: 'simmered', serves: 2, colors: [], ing: [], uses: [], stepsText: '', note: '' }; UI.recipe = null; render(); break;
+    case 'canceledit': UI.edit = null; render(); break;
+    case 'eadd': UI.edit.ing.push(['soy', 0]); render(); break;
+    case 'edel': UI.edit.ing.splice(+d.i, 1); render(); break;
+    case 'euseadd': UI.edit.uses.push({ r: 'rice', x: 1 }); render(); break;
+    case 'eusedel': UI.edit.uses.splice(+d.i, 1); render(); break;
+    case 'saverec': {
+      const e = UI.edit;
+      if (!e.name.trim()) { toast('Give it a name first.'); break; }
+      const keeps = +e.keeps || 0;
+      const r = { name: e.name.trim(), ja: (e.ja || '').trim(), role: e.role, method: e.method, colors: e.colors || [], serves: Math.max(1, +e.serves || 1), oneBowl: !!e.oneBowl,
+        batch: keeps > 0, keeps: keeps || undefined, aheadDays: e.aheadDays, leftovers: e.leftovers, yieldNote: e.yieldNote,
+        ing: e.ing.filter((x) => x[0] && +x[1] > 0).map((x) => [x[0], +x[1]]), uses: (e.uses || []).filter((u) => u.r && +u.x > 0).map((u) => ({ r: u.r, x: +u.x })),
+        steps: e.stepsText.split('\n').map((s) => s.trim()).filter(Boolean), note: (e.note || '').trim() };
+      S.rec[e.id] = r; S.delRec = S.delRec.filter((x) => x !== e.id); UI.edit = null; UI.recipe = e.id; save(); toast('Saved.'); break;
+    }
+    case 'resetrec': delete S.rec[UI.edit.id]; UI.recipe = UI.edit.id; UI.edit = null; save(); toast('Back to the original draft.'); break;
+    case 'rmrec': if (armed('rec:' + d.r)) removeRecipe(d.r); break;
+    case 'restorerec': S.delRec = []; save(); toast('Removed recipes are back.'); break;
+    case 'deling': {
+      const users = usedBy('ing', d.ing);
+      if (users.length) { UI.confirm = null; toast('Used in ' + users.join(', ') + '. Take it out of those recipes first.'); break; }
+      if (!armed('ing:' + d.ing)) break;
+      if (SEED_ING[d.ing]) { S.delIng = S.delIng || []; if (!S.delIng.includes(d.ing)) S.delIng.push(d.ing); } else delete S.ing[d.ing];
+      delete S.pantry[d.ing]; save(); toast('Ingredient removed.'); break;
+    }
+    case 'restoreing': S.delIng = []; save(); toast('Removed ingredients are back.'); break;
+    case 'delrec': { const id = UI.edit.id; delete S.rec[id]; Object.values(S.plan).forEach((t) => SLOTS.forEach(([k]) => { if (t[k] === id) t[k] = ''; })); UI.edit = null; UI.recipe = null; save(); toast('Recipe deleted.'); break; }
+    case 'newing': UI.newIng = { name: '', ja: '', unit: 'g', store: 'lazy', size: 100, label: '', keeps: 7, cat: 'Produce' }; render(); break;
+    case 'cancelnew': UI.newIng = null; render(); break;
+    case 'saveing': {
+      const n = UI.newIng; if (!n.name.trim()) { toast('Name it first.'); break; }
+      const id = 'i' + uid();
+      S.ing[id] = { name: n.name.trim(), ja: n.ja.trim(), unit: n.unit, store: n.store, pack: { size: +n.size || 1, label: n.label || (n.size + ' ' + n.unit) }, keeps: +n.keeps || 7, cat: n.cat };
+      UI.newIng = null; save(); toast('Added.'); break;
+    }
+    case 'addrule': { const t = document.getElementById('ruletext').value.trim(), p = document.getElementById('rulepage').value.trim(); if (!t) break; S.rules.push({ text: t, page: p }); save(); render(); break; }
+    case 'delrule': S.rules.splice(+d.i, 1); save(); render(); break;
+    case 'month': UI.month = +d.m; render(); break;
+    case 'sendgroc': sendGroceries(); break;
+    case 'signin': signIn(); break;
+    case 'signout': signOut(); break;
+    case 'export': {
+      const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+      const u = URL.createObjectURL(blob), aEl = document.createElement('a'); aEl.href = u; aEl.download = 'daidokoro-backup-' + todayISO() + '.json'; document.body.appendChild(aEl); aEl.click(); aEl.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); break;
+    }
+  }
+});
+document.addEventListener('change', (ev) => {
+  const el = ev.target, d = el.dataset, a = d.act; if (!a) return;
+  const C = cat();
+  const setIng = (k, patch) => { S.ing[k] = Object.assign({}, S.ing[k] || {}, patch); };
+  switch (a) {
+    case 'slot': { const t = S.plan[d.d] = S.plan[d.d] || {}; t[d.k] = el.value; if (!t.serv) t.serv = S.settings.serv; save(); render(); break; }
+    case 'got': {
+      if (el.checked) S.got[d.k] = +d.buy || 1; else delete S.got[d.k];
+      addPantry(d.ing, (el.checked ? 1 : -1) * +d.buy, el.checked ? todayISO() : null);
+      save(); render(); break;
+    }
+    case 'pq': { const p = S.pantry[d.ing] = S.pantry[d.ing] || {}; p.qty = el.value === '' ? 0 : Math.max(0, +el.value); if (p.qty > 0 && !p.bought && C[d.ing].keeps < 60) p.bought = todayISO(); save(); render(); break; }
+    case 'pb': { const p = S.pantry[d.ing] = S.pantry[d.ing] || {}; p.bought = el.value; save(); render(); break; }
+    case 'istore': setIng(d.ing, { store: el.value }); save(); render(); break;
+    case 'ipack': setIng(d.ing, { pack: Object.assign({}, C[d.ing].pack || {}, { size: Math.max(0.001, +el.value || 1) }) }); save(); break;
+    case 'ilabel': setIng(d.ing, { pack: Object.assign({}, C[d.ing].pack || {}, { label: el.value }) }); save(); break;
+    case 'ikeeps': setIng(d.ing, { keeps: Math.max(1, +el.value || 1) }); save(); render(); break;
+    case 'set': { const v = el.type === 'number' ? Math.max(1, +el.value || 1) : el.value; S.settings[d.f] = v; save(); render(); break; }
+    case 'eing': UI.edit.ing[+d.i][0] = el.value; render(); break;
+    case 'euse': UI.edit.uses[+d.i].r = el.value; break;
+    case 'ecolor': { const c = UI.edit.colors = UI.edit.colors || []; if (el.checked) { if (!c.includes(el.value)) c.push(el.value); } else c.splice(c.indexOf(el.value), 1); break; }
+    case 'ef': if (el.type === 'checkbox') UI.edit[d.f] = el.checked; else if (d.f === 'keeps') { UI.edit.keeps = +el.value || 0; UI.edit.batch = (+el.value || 0) > 0; } else UI.edit[d.f] = el.value; break;
+    case 'ni': UI.newIng[d.f] = el.value; break;
+    case 'import': {
+      const f = el.files && el.files[0]; if (!f) break;
+      f.text().then((txt) => { try { const o = JSON.parse(txt); if (!o || !o.v) throw 0; S = Object.assign(DEFAULT(), o, { settings: Object.assign(DEFAULT().settings, o.settings || {}) }); save(); toast('Restored.'); } catch (e) { toast('That file isn’t a Daidokoro backup.'); } });
+      break;
+    }
+  }
+});
+document.addEventListener('input', (ev) => {
+  const el = ev.target, d = el.dataset, a = d.act; if (!a || !UI.edit && a !== 'ni') return;
+  if (a === 'ef' && el.type !== 'checkbox' && el.tagName !== 'SELECT') UI.edit[d.f] = el.value;
+  if (a === 'eamt') UI.edit.ing[+d.i][1] = el.value;
+  if (a === 'eusex') UI.edit.uses[+d.i].x = el.value;
+  if (a === 'ni') UI.newIng[d.f] = el.value;
+});
+document.addEventListener('keydown', (ev) => {
+  if (!UI.cook) return;
+  if (ev.key === 'ArrowRight') { UI.cook.i = Math.min(UI.cook.i + 1, recipes()[UI.cook.r].steps.length - 1); render(); }
+  if (ev.key === 'ArrowLeft') { UI.cook.i = Math.max(0, UI.cook.i - 1); render(); }
+  if (ev.key === 'Escape') { UI.cook = null; keepAwake(false); render(); }
+});
+
+// ---------- sync (Supabase, same login as the private site) ----------
+let sb = null, pushT = null;
+function client() {
+  if (sb) return sb;
+  try { if (window.supabase && window.supabase.createClient) sb = window.supabase.createClient(SB_URL, SB_KEY); } catch (e) {}
+  return sb;
+}
+async function initSync() {
+  const c = client(); if (!c) return;
+  try {
+    const { data } = await c.auth.getSession();
+    const sess = data && data.session;
+    if (!sess) { UI.sync = 'signedout'; render(); return; }
+    UI.user = sess.user && sess.user.email; await pull();
+  } catch (e) { UI.sync = 'error'; render(); }
+}
+async function pull() {
+  const c = client(); if (!c) return;
+  const { data, error } = await c.from('daidokoro').select('data,updated_at').eq('id', SB_ROW).maybeSingle();
+  if (error) { console.warn('[daidokoro] load failed', error.message); UI.sync = 'error'; render(); return; }
+  const remoteTs = data ? +new Date(data.updated_at) : 0;
+  if (data && data.data && remoteTs > (S.updated || 0)) {
+    S = Object.assign(DEFAULT(), data.data, { settings: Object.assign(DEFAULT().settings, data.data.settings || {}) });
+    S.updated = remoteTs;
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    UI.sync = 'synced'; render();
+  } else { UI.sync = 'synced'; render(); if (!data || (S.updated || 0) > remoteTs) push(); }
+}
+function queuePush() { if (!UI.user) return; clearTimeout(pushT); UI.sync = 'saving'; pushT = setTimeout(push, 900); }
+async function push() {
+  const c = client(); if (!c || !UI.user) return;
+  try {
+    const { error } = await c.from('daidokoro').upsert({ id: SB_ROW, data: S, updated_at: new Date(S.updated || Date.now()).toISOString() });
+    UI.sync = error ? 'error' : 'synced'; if (error) console.warn('[daidokoro] save failed', error.message);
+  } catch (e) { UI.sync = 'error'; }
+  render();
+}
+async function signIn() {
+  const c = client(), msg = document.getElementById('authmsg');
+  if (!c) { msg.textContent = 'Can’t reach the server from here.'; return; }
+  const email = document.getElementById('em').value.trim(), password = document.getElementById('pw').value;
+  if (!email || !password) { msg.textContent = 'Enter your email and password.'; return; }
+  msg.textContent = 'Signing in…';
+  const { data, error } = await c.auth.signInWithPassword({ email, password });
+  if (error) { msg.textContent = /invalid/i.test(error.message) ? 'Incorrect email or password.' : error.message; return; }
+  UI.user = data.user && data.user.email; await pull(); toast('Signed in.');
+}
+async function signOut() { const c = client(); try { await c.auth.signOut(); } catch (e) {} UI.user = null; UI.sync = 'signedout'; render(); }
+async function sendGroceries() {
+  const c = client();
+  if (!c || !UI.user) { toast('Sign in (Settings) to send to your private-site groceries.'); return; }
+  const C = cat(), m = compute();
+  const items = [];
+  m.trips.forEach((t) => t.items.forEach((it) => {
+    const k = UI.week + '|' + t.store + '|' + t.di + '|' + it.ing; if (S.got[k]) return;
+    const cc = C[it.ing];
+    items.push({ item: cc.name, qty: it.byWeight ? fmtAmt(it.need, cc.unit, { noSpoon: true }) : it.packs + ' × ' + (cc.pack ? cc.pack.label : cc.unit), store: (STORES[t.store] || {}).name || t.store, notes: 'Daidokoro · by ' + nice(addDays(UI.week, Math.max(0, t.di))) });
+  }));
+  if (!items.length) { toast('Everything is already checked off.'); return; }
+  try {
+    const { data, error } = await c.from('dashboard').select('groceries').eq('id', SB_ROW).single();
+    if (error) throw error;
+    const cur = Array.isArray(data.groceries) ? data.groceries : [];
+    const have = new Set(cur.filter((g) => !g.done).map((g) => (g.item + '|' + g.store).toLowerCase()));
+    const add = items.filter((g) => !have.has((g.item + '|' + g.store).toLowerCase())).map((g) => Object.assign({ id: uid(), done: false }, g));
+    const { error: e2 } = await c.from('dashboard').update({ groceries: cur.concat(add), updated_at: new Date().toISOString() }).eq('id', SB_ROW);
+    if (e2) throw e2;
+    toast(add.length ? 'Sent ' + add.length + ' item' + (add.length === 1 ? '' : 's') + ' to your groceries.' : 'They’re already on your list.');
+  } catch (e) { toast('Couldn’t send: ' + (e.message || e)); }
+}
+window.__daiSB = initSync;
+if (window.supabase) initSync();
+
+render();
+})();
+</script>
+</body>
+</html>

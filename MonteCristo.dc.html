@@ -10,9 +10,9 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style>body{margin:0} a{color:#9c4a32} a:hover{color:#6e2f1f} [data-mc] ::selection{background:#e8c9b8}</style>
+<style>body{margin:0} [data-mc]{--mc-bg:#1c1a17;--mc-ink:#ebe3d5;--mc-sub:#c9bfaf;--mc-sub2:#d3c9b9;--mc-muted:#a39886;--mc-faint:#8b8172;--mc-line:#3a352f;--mc-panel:#26231f;--mc-panel2:#2a2622;--mc-accent:#e39a80;--mc-accent-hover:#f2b8a3;--mc-sel:#5b3a2d;--mc-on-accent:#1c1a17} [data-mc][data-theme="light"]{--mc-bg:#f5f1e9;--mc-ink:#2f2a26;--mc-sub:#5a5146;--mc-sub2:#4a4238;--mc-muted:#8a7f70;--mc-faint:#b9ad9b;--mc-line:#d8cfbf;--mc-panel:#efe9dd;--mc-panel2:#ece5d8;--mc-accent:#9c4a32;--mc-accent-hover:#6e2f1f;--mc-sel:#e8c9b8;--mc-on-accent:#fff} [data-mc] a{color:var(--mc-accent)} [data-mc] a:hover{color:var(--mc-accent-hover)} [data-mc] ::selection{background:var(--mc-sel)} [data-mc] main{color-scheme:dark} [data-mc][data-theme="light"] main{color-scheme:light}</style>
 </helmet>
-<div data-mc="1" style="position:absolute;inset:0;display:flex;background:#f5f1e9;color:#2f2a26;font-family:'EB Garamond',Georgia,serif;overflow:hidden;user-select:text;-webkit-user-select:text">
+<div data-mc="1" data-theme="{{ mcTheme }}" style="position:absolute;inset:0;display:flex;background:var(--mc-bg,#f5f1e9);color:var(--mc-ink,#2f2a26);font-family:'EB Garamond',Georgia,serif;overflow:hidden;user-select:text;-webkit-user-select:text">
 
   <aside style="flex:none;width:236px;display:flex;flex-direction:column;background:#1d2a31;color:#ece4d4;overflow-y:auto">
     <div style="padding:22px 20px 18px;border-bottom:1px solid rgba(236,228,212,.12)">
@@ -70,116 +70,119 @@
       </sc-for>
     </nav>
 
-    <div style="padding:14px 20px 18px;font-size:14px;font-style:italic;color:#8f9c99">Wait and hope.</div>
+    <div style="padding:14px 20px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <span style="font-size:14px;font-style:italic;color:#8f9c99">Wait and hope.</span>
+      <button onClick="{{ toggleMcTheme }}" aria-label="{{ mcThemeAria }}" title="{{ mcThemeAria }}" style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:1.2px;padding:5px 9px;border:1px solid rgba(236,228,212,.25);border-radius:999px;background:transparent;color:#ece4d4;cursor:pointer">{{ mcThemeLabel }}</button>
+    </div>
   </aside>
 
   <main ref="{{ scrollRef }}" style="flex:1;min-width:0;overflow-y:auto">
     <div style="max-width:700px;margin:0 auto;padding:44px 48px 64px">
 
       <sc-if value="{{ isOffice }}" hint-placeholder-val="{{ false }}">
-        <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:#8a7f70">{{ todayKicker }}</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:var(--mc-muted,#8a7f70)">{{ todayKicker }}</div>
         <h1 style="margin:10px 0 0;font-size:42px;font-weight:500;line-height:1.05;letter-spacing:-.3px">The Daily Office</h1>
-        <p style="margin:14px 0 0;font-size:18px;line-height:1.6;color:#4a4238;text-wrap:pretty">Seven small observances, kept every day at whatever hours the watch bill leaves you. A monk keeps his hours in any weather. So will you. Check them off as you go; the record stays on this machine.</p>
+        <p style="margin:14px 0 0;font-size:18px;line-height:1.6;color:var(--mc-sub2,#4a4238);text-wrap:pretty">Seven small observances, kept every day at whatever hours the watch bill leaves you. A monk keeps his hours in any weather. So will you. Check them off as you go; the record stays on this machine.</p>
 
-        <div style="margin-top:28px;border-top:1px solid #d8cfbf">
+        <div style="margin-top:28px;border-top:1px solid var(--mc-line,#d8cfbf)">
           <sc-for list="{{ officeItems }}" as="o" hint-placeholder-count="7">
-            <button data-office="{{ o.id }}" onClick="{{ toggleOffice }}" style="display:flex;align-items:flex-start;gap:16px;width:100%;padding:14px 4px;border:none;border-bottom:1px solid #d8cfbf;background:transparent;cursor:pointer;text-align:left;font-family:inherit;color:inherit" style-hover="background:#efe9dd">
+            <button data-office="{{ o.id }}" onClick="{{ toggleOffice }}" style="display:flex;align-items:flex-start;gap:16px;width:100%;padding:14px 4px;border:none;border-bottom:1px solid var(--mc-line,#d8cfbf);background:transparent;cursor:pointer;text-align:left;font-family:inherit;color:inherit" style-hover="background:var(--mc-panel,#efe9dd)">
               <span style="{{ o.box }}">{{ o.tick }}</span>
               <span style="flex:1;min-width:0">
                 <span style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
                   <span style="{{ o.nameStyle }}">{{ o.name }}</span>
-                  <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.6px;color:#8a7f70">{{ o.time }}</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.6px;color:var(--mc-muted,#8a7f70)">{{ o.time }}</span>
                 </span>
-                <span style="display:block;margin-top:3px;font-size:15.5px;line-height:1.45;color:#5a5146">{{ o.desc }}</span>
+                <span style="display:block;margin-top:3px;font-size:15.5px;line-height:1.45;color:var(--mc-sub,#5a5146)">{{ o.desc }}</span>
               </span>
             </button>
           </sc-for>
         </div>
 
-        <div style="margin-top:26px;padding:20px 22px;background:#ece5d8;border-radius:3px">
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.6px;color:#8a7f70">THIS WEEK'S MAXIM · FOR THE MEMORY</div>
-          <div style="margin-top:8px;font-size:20px;font-style:italic;line-height:1.45;color:#2f2a26;text-wrap:pretty">{{ weekMaxim }}</div>
-          <div style="margin-top:6px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#8a7f70">{{ weekMaximBy }}</div>
+        <div style="margin-top:26px;padding:20px 22px;background:var(--mc-panel2,#ece5d8);border-radius:3px">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.6px;color:var(--mc-muted,#8a7f70)">THIS WEEK'S MAXIM · FOR THE MEMORY</div>
+          <div style="margin-top:8px;font-size:20px;font-style:italic;line-height:1.45;color:var(--mc-ink,#2f2a26);text-wrap:pretty">{{ weekMaxim }}</div>
+          <div style="margin-top:6px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--mc-muted,#8a7f70)">{{ weekMaximBy }}</div>
         </div>
 
         <div style="margin-top:34px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap">
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:#8a7f70">THE FIFTY-SIX DAYS</div>
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.6px;color:#5a5146">{{ streakLabel }}</div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:var(--mc-muted,#8a7f70)">THE FIFTY-SIX DAYS</div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.6px;color:var(--mc-sub,#5a5146)">{{ streakLabel }}</div>
         </div>
         <div style="margin-top:12px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:320px">
           <sc-for list="{{ grid }}" as="g" hint-placeholder-count="56">
             <span title="{{ g.label }}" style="{{ g.style }}"></span>
           </sc-for>
         </div>
-        <div style="margin-top:10px;font-size:14px;font-style:italic;color:#8a7f70">One row per lesson. A day fills in as you keep its hours.</div>
+        <div style="margin-top:10px;font-size:14px;font-style:italic;color:var(--mc-muted,#8a7f70)">One row per lesson. A day fills in as you keep its hours.</div>
       </sc-if>
 
       <sc-if value="{{ isLesson }}" hint-placeholder-val="{{ true }}">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:#8a7f70">{{ L.kicker }}</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:var(--mc-muted,#8a7f70)">{{ L.kicker }}</span>
           <sc-if value="{{ L.isNow }}" hint-placeholder-val="{{ false }}">
-            <span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:1.4px;color:#fff;background:#9c4a32;padding:3px 7px;border-radius:2px">THIS WEEK</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:1.4px;color:var(--mc-on-accent,#fff);background:var(--mc-accent,#9c4a32);padding:3px 7px;border-radius:2px">THIS WEEK</span>
           </sc-if>
         </div>
         <h1 style="margin:10px 0 0;font-size:44px;font-weight:500;line-height:1.05;letter-spacing:-.3px;text-wrap:balance">{{ L.title }}</h1>
-        <div style="margin-top:6px;font-size:20px;font-style:italic;color:#9c4a32">{{ L.subject }}</div>
+        <div style="margin-top:6px;font-size:20px;font-style:italic;color:var(--mc-accent,#9c4a32)">{{ L.subject }}</div>
 
-        <div style="margin-top:22px;padding-top:16px;border-top:1px solid #d8cfbf;display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.4px;color:#8a7f70;padding-top:4px">IN THE CHÂTEAU</span>
-          <span style="font-size:16px;line-height:1.55;color:#5a5146;text-wrap:pretty">{{ L.parallel }}</span>
+        <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--mc-line,#d8cfbf);display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.4px;color:var(--mc-muted,#8a7f70);padding-top:4px">IN THE CHÂTEAU</span>
+          <span style="font-size:16px;line-height:1.55;color:var(--mc-sub,#5a5146);text-wrap:pretty">{{ L.parallel }}</span>
         </div>
 
-        <figure style="margin:30px 0 0;padding:4px 0 4px 24px;border-left:2px solid #2f2a26">
-          <blockquote style="margin:0;font-size:23px;font-style:italic;line-height:1.4;color:#2f2a26;text-wrap:pretty">{{ L.maxim }}</blockquote>
-          <figcaption style="margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.4px;color:#8a7f70">{{ L.maximBy }}</figcaption>
+        <figure style="margin:30px 0 0;padding:4px 0 4px 24px;border-left:2px solid var(--mc-ink,#2f2a26)">
+          <blockquote style="margin:0;font-size:23px;font-style:italic;line-height:1.4;color:var(--mc-ink,#2f2a26);text-wrap:pretty">{{ L.maxim }}</blockquote>
+          <figcaption style="margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.4px;color:var(--mc-muted,#8a7f70)">{{ L.maximBy }}</figcaption>
         </figure>
 
-        <div style="margin-top:36px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:#8a7f70">FROM THE ABBÉ</div>
+        <div style="margin-top:36px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:var(--mc-muted,#8a7f70)">FROM THE ABBÉ</div>
         <div style="margin-top:10px;display:flex;flex-direction:column;gap:14px">
           <sc-for list="{{ L.paras }}" as="para" hint-placeholder-count="4">
-            <p style="margin:0;font-size:18.5px;line-height:1.62;color:#2f2a26;text-wrap:pretty;hyphens:auto">{{ para }}</p>
+            <p style="margin:0;font-size:18.5px;line-height:1.62;color:var(--mc-ink,#2f2a26);text-wrap:pretty;hyphens:auto">{{ para }}</p>
           </sc-for>
         </div>
 
         <div style="margin-top:38px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px">
           <div>
-            <div style="padding-bottom:8px;border-bottom:1px solid #2f2a26;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:#2f2a26">READING</div>
+            <div style="padding-bottom:8px;border-bottom:1px solid var(--mc-ink,#2f2a26);font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:var(--mc-ink,#2f2a26)">READING</div>
             <sc-for list="{{ L.reading }}" as="r" hint-placeholder-count="2">
-              <div style="padding:12px 0;border-bottom:1px solid #d8cfbf">
+              <div style="padding:12px 0;border-bottom:1px solid var(--mc-line,#d8cfbf)">
                 <div style="font-size:17px;font-weight:500;line-height:1.3">{{ r.t }}</div>
-                <div style="margin-top:3px;font-size:15px;line-height:1.45;color:#5a5146;text-wrap:pretty">{{ r.d }}</div>
+                <div style="margin-top:3px;font-size:15px;line-height:1.45;color:var(--mc-sub,#5a5146);text-wrap:pretty">{{ r.d }}</div>
               </div>
             </sc-for>
           </div>
           <div>
-            <div style="padding-bottom:8px;border-bottom:1px solid #2f2a26;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:#2f2a26">{{ L.practiceHead }}</div>
+            <div style="padding-bottom:8px;border-bottom:1px solid var(--mc-ink,#2f2a26);font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:var(--mc-ink,#2f2a26)">{{ L.practiceHead }}</div>
             <sc-for list="{{ L.practice }}" as="pr" hint-placeholder-count="2">
-              <div style="padding:12px 0;border-bottom:1px solid #d8cfbf;font-size:16px;line-height:1.45;color:#2f2a26;text-wrap:pretty">{{ pr }}</div>
+              <div style="padding:12px 0;border-bottom:1px solid var(--mc-line,#d8cfbf);font-size:16px;line-height:1.45;color:var(--mc-ink,#2f2a26);text-wrap:pretty">{{ pr }}</div>
             </sc-for>
           </div>
         </div>
 
-        <div style="margin-top:40px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid #2f2a26">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:#2f2a26">{{ L.hwHead }}</span>
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#5a5146">{{ L.hwCount }}</span>
+        <div style="margin-top:40px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid var(--mc-ink,#2f2a26)">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:var(--mc-ink,#2f2a26)">{{ L.hwHead }}</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--mc-sub,#5a5146)">{{ L.hwCount }}</span>
         </div>
         <sc-for list="{{ L.hw }}" as="h" hint-placeholder-count="3">
-          <button data-hw="{{ h.key }}" onClick="{{ toggleHw }}" style="display:flex;align-items:flex-start;gap:16px;width:100%;padding:16px 4px;border:none;border-bottom:1px solid #d8cfbf;background:transparent;cursor:pointer;text-align:left;font-family:inherit;color:inherit" style-hover="background:#efe9dd">
+          <button data-hw="{{ h.key }}" onClick="{{ toggleHw }}" style="display:flex;align-items:flex-start;gap:16px;width:100%;padding:16px 4px;border:none;border-bottom:1px solid var(--mc-line,#d8cfbf);background:transparent;cursor:pointer;text-align:left;font-family:inherit;color:inherit" style-hover="background:var(--mc-panel,#efe9dd)">
             <span style="{{ h.box }}">{{ h.tick }}</span>
             <span style="flex:1;min-width:0">
               <span style="{{ h.titleStyle }}">{{ h.t }}</span>
-              <span style="display:block;margin-top:3px;font-size:15.5px;line-height:1.45;color:#5a5146;text-wrap:pretty">{{ h.d }}</span>
+              <span style="display:block;margin-top:3px;font-size:15.5px;line-height:1.45;color:var(--mc-sub,#5a5146);text-wrap:pretty">{{ h.d }}</span>
             </span>
           </button>
         </sc-for>
 
         <div style="margin-top:36px;display:flex;justify-content:space-between;gap:12px">
           <sc-if value="{{ L.hasPrev }}" hint-placeholder-val="{{ false }}">
-            <button data-view="{{ L.prevId }}" onClick="{{ go }}" style="padding:10px 0;border:none;background:transparent;cursor:pointer;font-family:inherit;font-size:16px;color:#5a5146;text-align:left" style-hover="color:#9c4a32">← {{ L.prevTitle }}</button>
+            <button data-view="{{ L.prevId }}" onClick="{{ go }}" style="padding:10px 0;border:none;background:transparent;cursor:pointer;font-family:inherit;font-size:16px;color:var(--mc-sub,#5a5146);text-align:left" style-hover="color:var(--mc-accent,#9c4a32)">← {{ L.prevTitle }}</button>
           </sc-if>
           <span style="flex:1"></span>
           <sc-if value="{{ L.hasNext }}" hint-placeholder-val="{{ false }}">
-            <button data-view="{{ L.nextId }}" onClick="{{ go }}" style="padding:10px 0;border:none;background:transparent;cursor:pointer;font-family:inherit;font-size:16px;color:#5a5146;text-align:right" style-hover="color:#9c4a32">{{ L.nextTitle }} →</button>
+            <button data-view="{{ L.nextId }}" onClick="{{ go }}" style="padding:10px 0;border:none;background:transparent;cursor:pointer;font-family:inherit;font-size:16px;color:var(--mc-sub,#5a5146);text-align:right" style-hover="color:var(--mc-accent,#9c4a32)">{{ L.nextTitle }} →</button>
           </sc-if>
         </div>
       </sc-if>
@@ -190,7 +193,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1000,&quot;height&quot;:720},&quot;arrivalDate&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2026-11-24&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Voyage&quot;}}">
 class Component extends DCLogic {
-  state = { view: null, hw: {}, office: {} };
+  state = { view: null, hw: {}, office: {}, theme: 'dark' };
   KEY = 'montecarlo.faria.v1';
   scrollRef = React.createRef();
   DAY = 86400000;
@@ -524,13 +527,15 @@ class Component extends DCLogic {
   componentDidMount() {
     try {
       const d = JSON.parse(localStorage.getItem(this.KEY) || '{}');
-      this.setState({ hw: d.hw || {}, office: d.office || {}, view: d.view != null ? d.view : null });
+      this.setState({ hw: d.hw || {}, office: d.office || {}, view: d.view != null ? d.view : null, theme: d.theme === 'light' ? 'light' : 'dark' });
     } catch (e) {}
   }
 
+  toggleMcTheme = () => this.persist({ theme: this.state.theme === 'light' ? 'dark' : 'light' });
+
   persist(patch) {
     this.setState(patch, () => {
-      try { localStorage.setItem(this.KEY, JSON.stringify({ hw: this.state.hw, office: this.state.office, view: this.state.view })); } catch (e) {}
+      try { localStorage.setItem(this.KEY, JSON.stringify({ hw: this.state.hw, office: this.state.office, view: this.state.view, theme: this.state.theme })); } catch (e) {}
     });
   }
 
@@ -572,8 +577,8 @@ class Component extends DCLogic {
   };
 
   box(on) {
-    return 'flex:none;width:20px;height:20px;margin-top:3px;display:grid;place-items:center;border:1.5px solid ' + (on ? '#9c4a32' : '#2f2a26')
-      + ';border-radius:2px;background:' + (on ? '#9c4a32' : 'transparent') + ';color:#fff;font-size:13px;line-height:1;font-family:system-ui,sans-serif';
+    return 'flex:none;width:20px;height:20px;margin-top:3px;display:grid;place-items:center;border:1.5px solid ' + (on ? 'var(--mc-accent,#9c4a32)' : 'var(--mc-ink,#2f2a26)')
+      + ';border-radius:2px;background:' + (on ? 'var(--mc-accent,#9c4a32)' : 'transparent') + ';color:var(--mc-on-accent,#fff);font-size:13px;line-height:1;font-family:system-ui,sans-serif';
   }
 
   renderVals() {
@@ -608,7 +613,7 @@ class Component extends DCLogic {
     const officeItems = this.OFFICE.map((o) => {
       const on = !!todayMap[o.id];
       return { ...o, box: this.box(on), tick: on ? '\u2713' : '',
-        nameStyle: 'font-size:19px;font-weight:500;color:' + (on ? '#8a7f70' : '#2f2a26') + ';text-decoration:' + (on ? 'line-through' : 'none') + ';text-decoration-color:#b9ad9b' };
+        nameStyle: 'font-size:19px;font-weight:500;color:' + (on ? 'var(--mc-muted,#8a7f70)' : 'var(--mc-ink,#2f2a26)') + ';text-decoration:' + (on ? 'line-through' : 'none') + ';text-decoration-color:var(--mc-faint,#b9ad9b)' };
     });
 
     const frac = (d) => { const m = s.office[this.key(d)] || {}; return this.OFFICE.filter((o) => m[o.id]).length / this.OFFICE.length; };
@@ -616,11 +621,11 @@ class Component extends DCLogic {
     for (let i = 0; i < 56; i++) {
       const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
       const f = frac(d), isToday = this.key(d) === tk, future = d > today;
-      const bg = f === 0 ? 'transparent' : 'color-mix(in oklab, #9c4a32 ' + Math.round(25 + f * 75) + '%, #f5f1e9)';
+      const bg = f === 0 ? 'transparent' : 'color-mix(in oklab, var(--mc-accent,#9c4a32) ' + Math.round(25 + f * 75) + '%, var(--mc-bg,#f5f1e9))';
       grid.push({
         label: this.fmt(d) + (f ? ' \u00b7 ' + Math.round(f * 7) + ' of 7' : ''),
-        style: 'display:block;aspect-ratio:1;border-radius:50%;background:' + bg + ';border:1px solid ' + (isToday ? '#2f2a26' : future ? '#d8cfbf' : '#b9ad9b')
-          + (isToday ? ';box-shadow:0 0 0 2px #f5f1e9,0 0 0 3px #2f2a26' : '')
+        style: 'display:block;aspect-ratio:1;border-radius:50%;background:' + bg + ';border:1px solid ' + (isToday ? 'var(--mc-ink,#2f2a26)' : future ? 'var(--mc-line,#d8cfbf)' : 'var(--mc-faint,#b9ad9b)')
+          + (isToday ? ';box-shadow:0 0 0 2px var(--mc-bg,#f5f1e9),0 0 0 3px var(--mc-ink,#2f2a26)' : '')
       });
     }
     let streak = 0, d = new Date(today);
@@ -644,7 +649,7 @@ class Component extends DCLogic {
       const hw = l.hw.map((h, j) => {
         const k = idx + '-' + j, on = !!s.hw[k];
         return { ...h, key: k, box: this.box(on), tick: on ? '\u2713' : '',
-          titleStyle: 'display:block;font-size:19px;font-weight:500;line-height:1.3;color:' + (on ? '#8a7f70' : '#2f2a26') + ';text-decoration:' + (on ? 'line-through' : 'none') + ';text-decoration-color:#b9ad9b' };
+          titleStyle: 'display:block;font-size:19px;font-weight:500;line-height:1.3;color:' + (on ? 'var(--mc-muted,#8a7f70)' : 'var(--mc-ink,#2f2a26)') + ';text-decoration:' + (on ? 'line-through' : 'none') + ';text-decoration-color:var(--mc-faint,#b9ad9b)' };
       });
       L = { ...l, kicker: kick, isNow: idx === cur, hw, hwHead: 'HOMEWORK \u00b7 DUE THE SEVENTH DAY',
         hwCount: hw.filter((h) => s.hw[h.key]).length + ' OF ' + hw.length,
@@ -657,7 +662,7 @@ class Component extends DCLogic {
       const hw = p.hw.map((h, j) => {
         const k = 'P' + pIdx + '-' + j, on = !!s.hw[k];
         return { ...h, key: k, box: this.box(on), tick: on ? '\u2713' : '',
-          titleStyle: 'display:block;font-size:19px;font-weight:500;line-height:1.3;color:' + (on ? '#8a7f70' : '#2f2a26') + ';text-decoration:' + (on ? 'line-through' : 'none') + ';text-decoration-color:#b9ad9b' };
+          titleStyle: 'display:block;font-size:19px;font-weight:500;line-height:1.3;color:' + (on ? 'var(--mc-muted,#8a7f70)' : 'var(--mc-ink,#2f2a26)') + ';text-decoration:' + (on ? 'line-through' : 'none') + ';text-decoration-color:var(--mc-faint,#b9ad9b)' };
       });
       L = { ...p, kicker: 'PORT CALL ' + (pIdx + 1) + ' OF 3 \u00b7 ' + p.place.toUpperCase(), isNow: false, hw,
         hwHead: 'SHORE ASSIGNMENT \u00b7 DUE AT SEA AND ANCHOR',
@@ -667,6 +672,8 @@ class Component extends DCLogic {
     }
 
     return {
+      mcTheme: this.state.theme === 'light' ? 'light' : 'dark', toggleMcTheme: this.toggleMcTheme,
+      mcThemeLabel: this.state.theme === 'light' ? '☾ DARK' : '☀ LIGHT', mcThemeAria: this.state.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode',
       scrollRef: this.scrollRef, go: this.go, toggleHw: this.toggleHw, toggleOffice: this.toggleOffice,
       daysLeft, daysLeftLabel: daysLeft === 0 ? 'Home port' : daysLeft === 1 ? 'day to home port' : 'days to home port',
       voyageBar: 'height:100%;width:' + (pct * 100).toFixed(1) + '%;background:#d9a08a',
