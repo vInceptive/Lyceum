@@ -12,13 +12,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>body{margin:0} [data-mc]{--mc-bg:#1c1a17;--mc-ink:#ebe3d5;--mc-sub:#c9bfaf;--mc-sub2:#d3c9b9;--mc-muted:#a39886;--mc-faint:#8b8172;--mc-line:#3a352f;--mc-panel:#26231f;--mc-panel2:#2a2622;--mc-accent:#e39a80;--mc-accent-hover:#f2b8a3;--mc-sel:#5b3a2d;--mc-on-accent:#1c1a17} [data-mc][data-theme="light"]{--mc-bg:#f5f1e9;--mc-ink:#2f2a26;--mc-sub:#5a5146;--mc-sub2:#4a4238;--mc-muted:#8a7f70;--mc-faint:#b9ad9b;--mc-line:#d8cfbf;--mc-panel:#efe9dd;--mc-panel2:#ece5d8;--mc-accent:#9c4a32;--mc-accent-hover:#6e2f1f;--mc-sel:#e8c9b8;--mc-on-accent:#fff} [data-mc] a{color:var(--mc-accent)} [data-mc] a:hover{color:var(--mc-accent-hover)} [data-mc] ::selection{background:var(--mc-sel)} [data-mc] main{color-scheme:dark} [data-mc][data-theme="light"] main{color-scheme:light}</style>
 </helmet>
-<div data-mc="1" data-theme="{{ mcTheme }}" style="position:absolute;inset:0;display:flex;background:var(--mc-bg,#f5f1e9);color:var(--mc-ink,#2f2a26);font-family:'EB Garamond',Georgia,serif;overflow:hidden;user-select:text;-webkit-user-select:text">
+<div data-mc="1" data-theme="{{ mcTheme }}" style="{{ mcRootStyle }}">
 
   <aside style="flex:none;width:236px;display:flex;flex-direction:column;background:#1d2a31;color:#ece4d4;overflow-y:auto">
     <div style="padding:22px 20px 18px;border-bottom:1px solid rgba(236,228,212,.12)">
-      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;color:#a7b3b0">MONTE CRISTO</div>
-      <div style="font-size:24px;line-height:1.1;margin-top:6px">The Faria Method</div>
-      <div style="font-size:14px;font-style:italic;color:#b9c2bf;margin-top:4px">A course for Number 34</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;color:#a7b3b0">MONTE CRISTO · IN PORT</div>
+      <div style="font-size:24px;line-height:1.1;margin-top:6px">The Count’s Year</div>
+      <div style="font-size:14px;font-style:italic;color:#b9c2bf;margin-top:4px">From the yards to the shore</div>
     </div>
 
     <div style="padding:18px 20px;border-bottom:1px solid rgba(236,228,212,.12)">
@@ -36,10 +36,10 @@
     </div>
 
     <div style="padding:16px 20px;border-bottom:1px solid rgba(236,228,212,.12)">
-      <div style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:1.6px;color:#a7b3b0">RANK</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:1.6px;color:#a7b3b0">NAME</div>
       <div style="font-size:19px;line-height:1.2;margin-top:5px">{{ rankName }}</div>
       <div style="display:flex;gap:4px;margin-top:10px">
-        <sc-for list="{{ rankPips }}" as="p" hint-placeholder-count="8">
+        <sc-for list="{{ rankPips }}" as="p" hint-placeholder-count="10">
           <span style="{{ p.style }}"></span>
         </sc-for>
       </div>
@@ -49,21 +49,23 @@
     <nav style="flex:1;display:flex;flex-direction:column;gap:1px;padding:10px 8px">
       <button data-view="office" onClick="{{ go }}" style="{{ officeNav }}">
         <span style="flex:none;width:30px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.5px;opacity:.7">✦</span>
-        <span style="flex:1;min-width:0">The Daily Office</span>
+        <span style="flex:1;min-width:0">The Weekly Office</span>
         <span style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:10px;opacity:.75">{{ officeCount }}</span>
       </button>
-      <div style="height:1px;margin:8px 10px;background:rgba(236,228,212,.12)"></div>
+      <button data-view="three" onClick="{{ go }}" style="{{ threeNav }}">
+        <span style="flex:none;width:30px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.5px;opacity:.7">III</span>
+        <span style="flex:1;min-width:0">The Three</span>
+        <span style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:10px;opacity:.75">{{ threeCount }}</span>
+      </button>
+      <button data-view="dates" onClick="{{ go }}" style="{{ datesNav }}">
+        <span style="flex:none;width:30px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.5px;opacity:.7">⚑</span>
+        <span style="flex:1;min-width:0">The Deadlines</span>
+        <span style="{{ datesMarkStyle }}">{{ datesMark }}</span>
+      </button>
+      <div style="margin:14px 10px 4px;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:1.6px;color:#8f9c99">THE CHAPTERS</div>
       <sc-for list="{{ nav }}" as="n" hint-placeholder-count="10">
         <button data-view="{{ n.id }}" onClick="{{ go }}" style="{{ n.style }}">
-          <span style="flex:none;width:30px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.5px;opacity:.7">{{ n.num }}</span>
-          <span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ n.title }}</span>
-          <span style="{{ n.markStyle }}">{{ n.mark }}</span>
-        </button>
-      </sc-for>
-      <div style="margin:14px 10px 4px;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:1.6px;color:#8f9c99">PORT CALLS</div>
-      <sc-for list="{{ portNav }}" as="n" hint-placeholder-count="3">
-        <button data-view="{{ n.id }}" onClick="{{ go }}" style="{{ n.style }}">
-          <span style="flex:none;width:30px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.5px;opacity:.7">{{ n.num }}</span>
+          <span style="flex:none;width:44px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.5px;opacity:.7">{{ n.num }}</span>
           <span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ n.title }}</span>
           <span style="{{ n.markStyle }}">{{ n.mark }}</span>
         </button>
@@ -77,77 +79,211 @@
   </aside>
 
   <main ref="{{ scrollRef }}" style="flex:1;min-width:0;overflow-y:auto">
-    <div style="max-width:700px;margin:0 auto;padding:44px 48px 64px">
+    <div style="max-width:720px;margin:0 auto;padding:44px 48px 64px">
 
+      <!-- ================= THE WEEKLY OFFICE ================= -->
       <sc-if value="{{ isOffice }}" hint-placeholder-val="{{ false }}">
-        <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:var(--mc-muted,#8a7f70)">{{ todayKicker }}</div>
-        <h1 style="margin:10px 0 0;font-size:42px;font-weight:500;line-height:1.05;letter-spacing:-.3px">The Daily Office</h1>
-        <p style="margin:14px 0 0;font-size:18px;line-height:1.6;color:var(--mc-sub2,#4a4238);text-wrap:pretty">Seven small observances, kept every day at whatever hours the watch bill leaves you. A monk keeps his hours in any weather. So will you. Check them off as you go; the record stays on this machine.</p>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:var(--mc-muted,#8a7f70)">{{ weekKicker }}</div>
+        <h1 style="margin:10px 0 0;font-size:42px;font-weight:500;line-height:1.05;letter-spacing:-.3px">The Weekly Office</h1>
+        <p style="margin:14px 0 0;font-size:18px;line-height:1.6;color:var(--mc-sub2,#4a4238);text-wrap:pretty">Eight observances a week, kept on whatever days suit you. Miss a day and nothing breaks: the week is the unit. Set it up at the Council on Sunday, then tap each one as you keep it.</p>
 
-        <div style="margin-top:28px;border-top:1px solid var(--mc-line,#d8cfbf)">
-          <sc-for list="{{ officeItems }}" as="o" hint-placeholder-count="7">
-            <button data-office="{{ o.id }}" onClick="{{ toggleOffice }}" style="display:flex;align-items:flex-start;gap:16px;width:100%;padding:14px 4px;border:none;border-bottom:1px solid var(--mc-line,#d8cfbf);background:transparent;cursor:pointer;text-align:left;font-family:inherit;color:inherit" style-hover="background:var(--mc-panel,#efe9dd)">
+        <div style="margin-top:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <button onClick="{{ prevWeek }}" aria-label="Previous week" style="padding:6px 12px;border:1px solid var(--mc-line,#d8cfbf);border-radius:999px;background:transparent;color:var(--mc-ink,#2f2a26);cursor:pointer;font-family:inherit;font-size:15px">←</button>
+          <span style="font-size:16px;color:var(--mc-sub,#5a5146)">{{ weekRange }}</span>
+          <button onClick="{{ nextWeek }}" aria-label="Next week" style="padding:6px 12px;border:1px solid var(--mc-line,#d8cfbf);border-radius:999px;background:transparent;color:var(--mc-ink,#2f2a26);cursor:pointer;font-family:inherit;font-size:15px">→</button>
+          <sc-if value="{{ notThisWeek }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ thisWeek }}" style="padding:6px 12px;border:1px solid var(--mc-line,#d8cfbf);border-radius:999px;background:transparent;color:var(--mc-accent,#9c4a32);cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1px">THIS WEEK</button>
+          </sc-if>
+        </div>
+
+        <div style="margin-top:18px;border-top:1px solid var(--mc-line,#d8cfbf)">
+          <sc-for list="{{ officeItems }}" as="o" hint-placeholder-count="8">
+            <div style="display:flex;align-items:flex-start;gap:16px;padding:14px 4px;border-bottom:1px solid var(--mc-line,#d8cfbf)">
               <span style="{{ o.box }}">{{ o.tick }}</span>
               <span style="flex:1;min-width:0">
                 <span style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
                   <span style="{{ o.nameStyle }}">{{ o.name }}</span>
-                  <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.6px;color:var(--mc-muted,#8a7f70)">{{ o.time }}</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.6px;color:var(--mc-muted,#8a7f70)">{{ o.tag }}</span>
                 </span>
-                <span style="display:block;margin-top:3px;font-size:15.5px;line-height:1.45;color:var(--mc-sub,#5a5146)">{{ o.desc }}</span>
+                <span style="display:block;margin-top:3px;font-size:15.5px;line-height:1.45;color:var(--mc-sub,#5a5146);text-wrap:pretty">{{ o.desc }}</span>
               </span>
-            </button>
+              <span style="flex:none;display:flex;align-items:center;gap:6px">
+                <button onClick="{{ o.minus }}" aria-label="{{ o.minusLabel }}" style="width:30px;height:30px;border-radius:50%;border:1px solid var(--mc-line,#d8cfbf);background:transparent;color:var(--mc-ink,#2f2a26);cursor:pointer;font-size:16px;line-height:1">−</button>
+                <span style="min-width:44px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--mc-ink,#2f2a26)">{{ o.count }}</span>
+                <button onClick="{{ o.plus }}" aria-label="{{ o.plusLabel }}" style="width:30px;height:30px;border-radius:50%;border:1px solid var(--mc-accent,#9c4a32);background:transparent;color:var(--mc-accent,#9c4a32);cursor:pointer;font-size:16px;line-height:1">+</button>
+              </span>
+            </div>
           </sc-for>
+
+          <div style="display:flex;align-items:flex-start;gap:16px;padding:14px 4px;border-bottom:1px solid var(--mc-line,#d8cfbf)">
+            <span style="{{ screenBox }}">{{ screenTick }}</span>
+            <span style="flex:1;min-width:0">
+              <span style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
+                <span style="{{ screenNameStyle }}">The Screen Ledger</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.6px;color:var(--mc-muted,#8a7f70)">GLUTTONY · {{ screenBudgetLabel }}</span>
+              </span>
+              <span style="display:block;margin-top:3px;font-size:15.5px;line-height:1.45;color:var(--mc-sub,#5a5146);text-wrap:pretty">Hours of games and YouTube this week. Kept if you stay within your budget. Check your phone’s screen-time report at the Council.</span>
+              <span style="display:block;height:6px;margin-top:10px;background:var(--mc-panel2,#ece5d8);border-radius:3px;overflow:hidden"><span style="{{ screenBar }}"></span></span>
+            </span>
+            <label style="flex:none;display:flex;align-items:center;gap:6px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--mc-muted,#8a7f70)">
+              <input type="number" min="0" step="0.5" value="{{ screenHours }}" onChange="{{ setScreens }}" aria-label="Hours of games and YouTube this week" style="width:64px;padding:6px 8px;border:1px solid var(--mc-line,#d8cfbf);border-radius:3px;background:transparent;color:var(--mc-ink,#2f2a26);font-family:inherit;font-size:13px">
+              HRS
+            </label>
+          </div>
         </div>
 
-        <div style="margin-top:26px;padding:20px 22px;background:var(--mc-panel2,#ece5d8);border-radius:3px">
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.6px;color:var(--mc-muted,#8a7f70)">THIS WEEK'S MAXIM · FOR THE MEMORY</div>
-          <div style="margin-top:8px;font-size:20px;font-style:italic;line-height:1.45;color:var(--mc-ink,#2f2a26);text-wrap:pretty">{{ weekMaxim }}</div>
-          <div style="margin-top:6px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--mc-muted,#8a7f70)">{{ weekMaximBy }}</div>
+        <sc-if value="{{ hasSoon }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:30px;padding-bottom:8px;border-bottom:1px solid var(--mc-ink,#2f2a26);font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:var(--mc-ink,#2f2a26)">COMING UP · NEXT THREE WEEKS</div>
+          <sc-for list="{{ soon }}" as="s" hint-placeholder-count="3">
+            <button data-view="{{ s.view }}" onClick="{{ go }}" style="display:flex;align-items:baseline;gap:14px;width:100%;padding:12px 4px;border:none;border-bottom:1px solid var(--mc-line,#d8cfbf);background:transparent;cursor:pointer;text-align:left;font-family:inherit;color:var(--mc-ink,#2f2a26)">
+              <span style="{{ s.whenStyle }}">{{ s.when }}</span>
+              <span style="flex:1;min-width:0;font-size:16.5px;line-height:1.4">{{ s.t }}</span>
+              <span style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.8px;color:var(--mc-muted,#8a7f70)">{{ s.where }}</span>
+            </button>
+          </sc-for>
+        </sc-if>
+
+        <div style="margin-top:28px;padding:20px 22px;background:var(--mc-panel2,#ece5d8);border-radius:3px">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.6px;color:var(--mc-muted,#8a7f70)">THIS MONTH’S MAXIM · FOR THE MEMORY</div>
+          <div style="margin-top:8px;font-size:20px;font-style:italic;line-height:1.45;color:var(--mc-ink,#2f2a26);text-wrap:pretty">{{ monthMaxim }}</div>
+          <div style="margin-top:6px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--mc-muted,#8a7f70)">{{ monthMaximBy }}</div>
         </div>
 
         <div style="margin-top:34px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap">
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:var(--mc-muted,#8a7f70)">THE FIFTY-SIX DAYS</div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:var(--mc-muted,#8a7f70)">THE WEEKS TO THE SHORE</div>
           <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.6px;color:var(--mc-sub,#5a5146)">{{ streakLabel }}</div>
         </div>
-        <div style="margin-top:12px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:320px">
-          <sc-for list="{{ grid }}" as="g" hint-placeholder-count="56">
+        <div style="margin-top:12px;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px;max-width:460px">
+          <sc-for list="{{ grid }}" as="g" hint-placeholder-count="48">
             <span title="{{ g.label }}" style="{{ g.style }}"></span>
           </sc-for>
         </div>
-        <div style="margin-top:10px;font-size:14px;font-style:italic;color:var(--mc-muted,#8a7f70)">One row per lesson. A day fills in as you keep its hours.</div>
+        <div style="margin-top:10px;font-size:14px;font-style:italic;color:var(--mc-muted,#8a7f70)">One dot per week, from December to your separation date. A week fills in as you keep its Office.</div>
       </sc-if>
 
-      <sc-if value="{{ isLesson }}" hint-placeholder-val="{{ true }}">
+      <!-- ================= THE THREE ================= -->
+      <sc-if value="{{ isThree }}" hint-placeholder-val="{{ false }}">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:var(--mc-muted,#8a7f70)">{{ threeKicker }}</div>
+        <h1 style="margin:10px 0 0;font-size:42px;font-weight:500;line-height:1.05;letter-spacing:-.3px">The Three</h1>
+        <p style="margin:14px 0 0;font-size:18px;line-height:1.6;color:var(--mc-sub2,#4a4238);text-wrap:pretty">The Count had three enemies and dealt with each in a different way. Yours are loneliness, fear and gluttony. You won’t beat them with willpower in the moment. Decide now what you will do when each one shows up, then do that. Log each encounter honestly: the count matters less than seeing the pattern.</p>
+
+        <sc-for list="{{ demons }}" as="d" hint-placeholder-count="3">
+          <section style="margin-top:34px;padding-top:18px;border-top:2px solid var(--mc-ink,#2f2a26)">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap">
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:var(--mc-accent,#9c4a32)">{{ d.enemy }}</div>
+                <h2 style="margin:6px 0 0;font-size:32px;font-weight:500;line-height:1.1">{{ d.name }}</h2>
+              </div>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.8px;color:var(--mc-sub,#5a5146)">{{ d.tally }}</span>
+            </div>
+            <p style="margin:12px 0 0;font-size:16px;line-height:1.55;font-style:italic;color:var(--mc-sub,#5a5146);text-wrap:pretty">{{ d.parallel }}</p>
+
+            <div style="margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px">
+              <div>
+                <div style="padding-bottom:8px;border-bottom:1px solid var(--mc-ink,#2f2a26);font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px">HOW IT SHOWS UP</div>
+                <sc-for list="{{ d.signs }}" as="x" hint-placeholder-count="3">
+                  <div style="padding:10px 0;border-bottom:1px solid var(--mc-line,#d8cfbf);font-size:16px;line-height:1.45;text-wrap:pretty">{{ x }}</div>
+                </sc-for>
+              </div>
+              <div>
+                <div style="padding-bottom:8px;border-bottom:1px solid var(--mc-ink,#2f2a26);font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px">WHEN IT STRIKES</div>
+                <sc-for list="{{ d.plan }}" as="x" hint-placeholder-count="3">
+                  <div style="padding:10px 0;border-bottom:1px solid var(--mc-line,#d8cfbf);font-size:16px;line-height:1.45;text-wrap:pretty">{{ x }}</div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+              <button onClick="{{ d.held }}" style="padding:9px 16px;border:1px solid var(--mc-accent,#9c4a32);border-radius:999px;background:var(--mc-accent,#9c4a32);color:var(--mc-on-accent,#fff);cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1px">I HELD THE LINE</button>
+              <button onClick="{{ d.struck }}" style="padding:9px 16px;border:1px solid var(--mc-line,#d8cfbf);border-radius:999px;background:transparent;color:var(--mc-ink,#2f2a26);cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1px">IT GOT ME</button>
+              <sc-if value="{{ d.canUndo }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ d.undo }}" style="padding:9px 12px;border:none;background:transparent;color:var(--mc-muted,#8a7f70);cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1px">UNDO</button>
+              </sc-if>
+            </div>
+          </section>
+        </sc-for>
+
+        <section style="margin-top:40px;padding:20px 22px;background:var(--mc-panel2,#ece5d8);border-radius:3px">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.6px;color:var(--mc-muted,#8a7f70)">THE RULES OF THE TABLE · AGAINST THE SCREEN</div>
+          <div style="margin-top:6px;font-size:15.5px;line-height:1.5;color:var(--mc-sub,#5a5146)">Distraction is gluttony of the eyes. Make the easy thing hard. Add your own rules and drop any that don’t fit.</div>
+          <sc-for list="{{ rules }}" as="r" hint-placeholder-count="5">
+            <div style="display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--mc-line,#d8cfbf)">
+              <span style="flex:1;min-width:0;font-size:16.5px;line-height:1.45;color:var(--mc-ink,#2f2a26);text-wrap:pretty">{{ r.t }}</span>
+              <button onClick="{{ r.remove }}" aria-label="{{ r.removeLabel }}" style="flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--mc-line,#d8cfbf);background:transparent;color:var(--mc-muted,#8a7f70);cursor:pointer;line-height:1">×</button>
+            </div>
+          </sc-for>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <input value="{{ ruleDraft }}" onChange="{{ setRuleDraft }}" onKeyDown="{{ ruleKey }}" placeholder="Add a rule" aria-label="New rule" style="flex:1;min-width:0;padding:8px 10px;border:1px solid var(--mc-line,#d8cfbf);border-radius:3px;background:transparent;color:var(--mc-ink,#2f2a26);font-family:inherit;font-size:16px">
+            <button onClick="{{ addRule }}" style="flex:none;padding:8px 14px;border:1px solid var(--mc-accent,#9c4a32);border-radius:3px;background:transparent;color:var(--mc-accent,#9c4a32);cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1px">ADD</button>
+          </div>
+        </section>
+      </sc-if>
+
+      <!-- ================= THE DEADLINES ================= -->
+      <sc-if value="{{ isDates }}" hint-placeholder-val="{{ false }}">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:var(--mc-muted,#8a7f70)">COUNTED FROM YOUR SEPARATION DATE</div>
+        <h1 style="margin:10px 0 0;font-size:42px;font-weight:500;line-height:1.05;letter-spacing:-.3px">The Deadlines</h1>
+        <p style="margin:14px 0 0;font-size:18px;line-height:1.6;color:var(--mc-sub2,#4a4238);text-wrap:pretty">The dates that don’t move. Every one is worked out from your separation date, so set it exactly and they will follow. Confirm each with your transition counselor: your command’s rules win.</p>
+
+        <label style="margin-top:20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.4px;color:var(--mc-muted,#8a7f70)">SEPARATION DATE</span>
+          <input type="date" value="{{ sepDate }}" onChange="{{ setSep }}" style="padding:7px 10px;border:1px solid var(--mc-line,#d8cfbf);border-radius:3px;background:transparent;color:var(--mc-ink,#2f2a26);font-family:inherit;font-size:16px;color-scheme:inherit">
+          <span style="font-size:14px;font-style:italic;color:var(--mc-muted,#8a7f70)">{{ sepNote }}</span>
+        </label>
+
+        <div style="margin-top:22px;border-top:1px solid var(--mc-ink,#2f2a26)">
+          <sc-for list="{{ deadlines }}" as="x" hint-placeholder-count="8">
+            <div style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 4px;border-bottom:1px solid var(--mc-line,#d8cfbf)">
+              <div>
+                <div style="font-size:17px;font-variant-numeric:lining-nums">{{ x.date }}</div>
+                <div style="{{ x.statusStyle }}">{{ x.status }}</div>
+              </div>
+              <div>
+                <div style="font-size:17.5px;font-weight:500;line-height:1.3">{{ x.t }}</div>
+                <div style="margin-top:3px;font-size:15.5px;line-height:1.45;color:var(--mc-sub,#5a5146);text-wrap:pretty">{{ x.d }}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="margin-top:16px;font-size:13.5px;line-height:1.6;color:var(--mc-muted,#8a7f70)">Sources: VA, Pre-discharge claim (va.gov); Military OneSource, Transition Assistance Program; Navy Medicine, Refractive Surgery Guidance; DoD SkillBridge.</div>
+      </sc-if>
+
+      <!-- ================= A CHAPTER ================= -->
+      <sc-if value="{{ isChapter }}" hint-placeholder-val="{{ true }}">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:var(--mc-muted,#8a7f70)">{{ L.kicker }}</span>
-          <sc-if value="{{ L.isNow }}" hint-placeholder-val="{{ false }}">
-            <span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:1.4px;color:var(--mc-on-accent,#fff);background:var(--mc-accent,#9c4a32);padding:3px 7px;border-radius:2px">THIS WEEK</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:var(--mc-muted,#8a7f70)">{{ C.kicker }}</span>
+          <sc-if value="{{ C.isNow }}" hint-placeholder-val="{{ false }}">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:1.4px;color:var(--mc-on-accent,#fff);background:var(--mc-accent,#9c4a32);padding:3px 7px;border-radius:2px">NOW</span>
           </sc-if>
         </div>
-        <h1 style="margin:10px 0 0;font-size:44px;font-weight:500;line-height:1.05;letter-spacing:-.3px;text-wrap:balance">{{ L.title }}</h1>
-        <div style="margin-top:6px;font-size:20px;font-style:italic;color:var(--mc-accent,#9c4a32)">{{ L.subject }}</div>
+        <h1 style="margin:10px 0 0;font-size:44px;font-weight:500;line-height:1.05;letter-spacing:-.3px;text-wrap:balance">{{ C.title }}</h1>
+        <div style="margin-top:6px;font-size:20px;font-style:italic;color:var(--mc-accent,#9c4a32)">{{ C.subject }}</div>
 
         <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--mc-line,#d8cfbf);display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.4px;color:var(--mc-muted,#8a7f70);padding-top:4px">IN THE CHÂTEAU</span>
-          <span style="font-size:16px;line-height:1.55;color:var(--mc-sub,#5a5146);text-wrap:pretty">{{ L.parallel }}</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.4px;color:var(--mc-muted,#8a7f70);padding-top:4px">IN THE NOVEL</span>
+          <span style="font-size:16px;line-height:1.55;color:var(--mc-sub,#5a5146);text-wrap:pretty">{{ C.parallel }}</span>
         </div>
 
-        <figure style="margin:30px 0 0;padding:4px 0 4px 24px;border-left:2px solid var(--mc-ink,#2f2a26)">
-          <blockquote style="margin:0;font-size:23px;font-style:italic;line-height:1.4;color:var(--mc-ink,#2f2a26);text-wrap:pretty">{{ L.maxim }}</blockquote>
-          <figcaption style="margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.4px;color:var(--mc-muted,#8a7f70)">{{ L.maximBy }}</figcaption>
+        <figure style="margin:26px 0 0;padding:4px 0 4px 24px;border-left:2px solid var(--mc-ink,#2f2a26)">
+          <blockquote style="margin:0;font-size:22px;font-style:italic;line-height:1.4;color:var(--mc-ink,#2f2a26);text-wrap:pretty">{{ C.maxim }}</blockquote>
+          <figcaption style="margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.4px;color:var(--mc-muted,#8a7f70)">{{ C.maximBy }}</figcaption>
         </figure>
 
-        <div style="margin-top:36px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:var(--mc-muted,#8a7f70)">FROM THE ABBÉ</div>
-        <div style="margin-top:10px;display:flex;flex-direction:column;gap:14px">
-          <sc-for list="{{ L.paras }}" as="para" hint-placeholder-count="4">
+        <div style="margin-top:30px;display:flex;flex-direction:column;gap:14px">
+          <sc-for list="{{ C.paras }}" as="para" hint-placeholder-count="2">
             <p style="margin:0;font-size:18.5px;line-height:1.62;color:var(--mc-ink,#2f2a26);text-wrap:pretty;hyphens:auto">{{ para }}</p>
           </sc-for>
         </div>
 
-        <div style="margin-top:38px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px">
+        <div style="margin-top:26px;padding:16px 20px;background:var(--mc-panel2,#ece5d8);border-radius:3px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.4px;color:var(--mc-accent,#9c4a32);padding-top:4px">DEMON WATCH</span>
+          <span style="font-size:16px;line-height:1.55;color:var(--mc-ink,#2f2a26);text-wrap:pretty">{{ C.watch }}</span>
+        </div>
+
+        <div style="margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px">
           <div>
             <div style="padding-bottom:8px;border-bottom:1px solid var(--mc-ink,#2f2a26);font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:var(--mc-ink,#2f2a26)">READING</div>
-            <sc-for list="{{ L.reading }}" as="r" hint-placeholder-count="2">
+            <sc-for list="{{ C.reading }}" as="r" hint-placeholder-count="2">
               <div style="padding:12px 0;border-bottom:1px solid var(--mc-line,#d8cfbf)">
                 <div style="font-size:17px;font-weight:500;line-height:1.3">{{ r.t }}</div>
                 <div style="margin-top:3px;font-size:15px;line-height:1.45;color:var(--mc-sub,#5a5146);text-wrap:pretty">{{ r.d }}</div>
@@ -155,34 +291,47 @@
             </sc-for>
           </div>
           <div>
-            <div style="padding-bottom:8px;border-bottom:1px solid var(--mc-ink,#2f2a26);font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:var(--mc-ink,#2f2a26)">{{ L.practiceHead }}</div>
-            <sc-for list="{{ L.practice }}" as="pr" hint-placeholder-count="2">
-              <div style="padding:12px 0;border-bottom:1px solid var(--mc-line,#d8cfbf);font-size:16px;line-height:1.45;color:var(--mc-ink,#2f2a26);text-wrap:pretty">{{ pr }}</div>
+            <div style="padding-bottom:8px;border-bottom:1px solid var(--mc-ink,#2f2a26);font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:var(--mc-ink,#2f2a26)">AT THE CINEMA</div>
+            <sc-for list="{{ C.films }}" as="f" hint-placeholder-count="2">
+              <div style="padding:12px 0;border-bottom:1px solid var(--mc-line,#d8cfbf)">
+                <div style="font-size:17px;font-weight:500;line-height:1.3">{{ f.t }}</div>
+                <div style="margin-top:3px;font-size:15px;line-height:1.45;color:var(--mc-sub,#5a5146);text-wrap:pretty">{{ f.d }}</div>
+              </div>
             </sc-for>
           </div>
         </div>
 
-        <div style="margin-top:40px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid var(--mc-ink,#2f2a26)">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:var(--mc-ink,#2f2a26)">{{ L.hwHead }}</span>
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--mc-sub,#5a5146)">{{ L.hwCount }}</span>
+        <div style="margin-top:34px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid var(--mc-ink,#2f2a26)">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:var(--mc-ink,#2f2a26)">THE ORDERS</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--mc-sub,#5a5146)">{{ C.count }}</span>
         </div>
-        <sc-for list="{{ L.hw }}" as="h" hint-placeholder-count="3">
-          <button data-hw="{{ h.key }}" onClick="{{ toggleHw }}" style="display:flex;align-items:flex-start;gap:16px;width:100%;padding:16px 4px;border:none;border-bottom:1px solid var(--mc-line,#d8cfbf);background:transparent;cursor:pointer;text-align:left;font-family:inherit;color:inherit" style-hover="background:var(--mc-panel,#efe9dd)">
-            <span style="{{ h.box }}">{{ h.tick }}</span>
+        <sc-for list="{{ C.tasks }}" as="h" hint-placeholder-count="5">
+          <div style="display:flex;align-items:flex-start;gap:16px;padding:15px 4px;border-bottom:1px solid var(--mc-line,#d8cfbf)">
+            <button onClick="{{ h.toggle }}" aria-label="{{ h.aria }}" aria-pressed="{{ h.on }}" style="{{ h.box }}">{{ h.tick }}</button>
             <span style="flex:1;min-width:0">
-              <span style="{{ h.titleStyle }}">{{ h.t }}</span>
+              <span style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
+                <span style="{{ h.titleStyle }}">{{ h.t }}</span>
+                <span style="{{ h.dueStyle }}">{{ h.due }}</span>
+              </span>
               <span style="display:block;margin-top:3px;font-size:15.5px;line-height:1.45;color:var(--mc-sub,#5a5146);text-wrap:pretty">{{ h.d }}</span>
             </span>
-          </button>
+            <sc-if value="{{ h.mine }}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{ h.remove }}" aria-label="{{ h.removeLabel }}" style="flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--mc-line,#d8cfbf);background:transparent;color:var(--mc-muted,#8a7f70);cursor:pointer;line-height:1">×</button>
+            </sc-if>
+          </div>
         </sc-for>
+        <div style="display:flex;gap:8px;margin-top:14px">
+          <input value="{{ taskDraft }}" onChange="{{ setTaskDraft }}" onKeyDown="{{ taskKey }}" placeholder="Add your own order for this chapter" aria-label="New order" style="flex:1;min-width:0;padding:8px 10px;border:1px solid var(--mc-line,#d8cfbf);border-radius:3px;background:transparent;color:var(--mc-ink,#2f2a26);font-family:inherit;font-size:16px">
+          <button onClick="{{ addTask }}" style="flex:none;padding:8px 14px;border:1px solid var(--mc-accent,#9c4a32);border-radius:3px;background:transparent;color:var(--mc-accent,#9c4a32);cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1px">ADD</button>
+        </div>
 
         <div style="margin-top:36px;display:flex;justify-content:space-between;gap:12px">
-          <sc-if value="{{ L.hasPrev }}" hint-placeholder-val="{{ false }}">
-            <button data-view="{{ L.prevId }}" onClick="{{ go }}" style="padding:10px 0;border:none;background:transparent;cursor:pointer;font-family:inherit;font-size:16px;color:var(--mc-sub,#5a5146);text-align:left" style-hover="color:var(--mc-accent,#9c4a32)">← {{ L.prevTitle }}</button>
+          <sc-if value="{{ C.hasPrev }}" hint-placeholder-val="{{ false }}">
+            <button data-view="{{ C.prevId }}" onClick="{{ go }}" style="padding:10px 0;border:none;background:transparent;cursor:pointer;font-family:inherit;font-size:16px;color:var(--mc-sub,#5a5146);text-align:left">← {{ C.prevTitle }}</button>
           </sc-if>
           <span style="flex:1"></span>
-          <sc-if value="{{ L.hasNext }}" hint-placeholder-val="{{ false }}">
-            <button data-view="{{ L.nextId }}" onClick="{{ go }}" style="padding:10px 0;border:none;background:transparent;cursor:pointer;font-family:inherit;font-size:16px;color:var(--mc-sub,#5a5146);text-align:right" style-hover="color:var(--mc-accent,#9c4a32)">{{ L.nextTitle }} →</button>
+          <sc-if value="{{ C.hasNext }}" hint-placeholder-val="{{ false }}">
+            <button data-view="{{ C.nextId }}" onClick="{{ go }}" style="padding:10px 0;border:none;background:transparent;cursor:pointer;font-family:inherit;font-size:16px;color:var(--mc-sub,#5a5146);text-align:right">{{ C.nextTitle }} →</button>
           </sc-if>
         </div>
       </sc-if>
@@ -190,502 +339,525 @@
     </div>
   </main>
 </div>
+
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1000,&quot;height&quot;:720},&quot;arrivalDate&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2026-11-24&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Voyage&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1000, &quot;height&quot;: 720}, &quot;sepDate&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Transition&quot;}}">
 class Component extends DCLogic {
-  state = { view: null, hw: {}, office: {}, theme: 'dark' };
-  KEY = 'montecarlo.faria.v1';
+  state = { view: null, theme: 'dark', weeks: {}, tasks: {}, custom: {}, log: {}, rules: null, sepDate: '', budget: 7, wk: 0, taskDraft: '', ruleDraft: '' };
+  KEY = 'montecristo.port.v1';
   scrollRef = React.createRef();
   DAY = 86400000;
-
-  NUMS = ['Prologue', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'Epilogue'];
+  START = '2026-11-30';
+  LIGHT = '--mc-bg:#f5f1e9;--mc-ink:#2f2a26;--mc-sub:#5a5146;--mc-sub2:#4a4238;--mc-muted:#8a7f70;--mc-faint:#b9ad9b;--mc-line:#d8cfbf;--mc-panel:#efe9dd;--mc-panel2:#ece5d8;--mc-accent:#9c4a32;--mc-accent-hover:#6e2f1f;--mc-sel:#e8c9b8;--mc-on-accent:#fff;';
+  DARK = '--mc-bg:#1c1a17;--mc-ink:#ebe3d5;--mc-sub:#c9bfaf;--mc-sub2:#d3c9b9;--mc-muted:#a39886;--mc-faint:#8b8172;--mc-line:#3a352f;--mc-panel:#26231f;--mc-panel2:#2a2622;--mc-accent:#e39a80;--mc-accent-hover:#f2b8a3;--mc-sel:#5b3a2d;--mc-on-accent:#1c1a17;';
+  ROOT = "position:absolute;inset:0;display:flex;background:var(--mc-bg,#f5f1e9);color:var(--mc-ink,#2f2a26);font-family:'EB Garamond',Georgia,serif;overflow:hidden;user-select:text;-webkit-user-select:text";
+  ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
   RANKS = [
-    { name: 'Number 34', note: 'A prisoner of the Château d\u2019If.' },
-    { name: 'Sinbad the Sailor', note: 'Out of the sack and onto a smuggler\u2019s deck.' },
-    { name: 'Abb\u00e9 Busoni', note: 'The priest who hears confessions and learns everything.' },
-    { name: 'Lord Wilmore', note: 'The Englishman with money and patience.' },
-    { name: 'The Count of Monte Cristo', note: 'All eight lessons complete. Go ashore.' }
+    { name: 'Sinbad the Sailor', note: 'The traveler with a hidden grotto.' },
+    { name: 'Abbé Busoni', note: 'The priest who hears everything.' },
+    { name: 'Lord Wilmore', note: 'The patient Englishman with money and time.' },
+    { name: 'The Count of Monte Cristo', note: 'Known in every salon in Paris.' },
+    { name: 'Edmond Dantès', note: 'All ten chapters done. You go by your own name now.' }
   ];
 
   OFFICE = [
-    { id: 'matins', name: 'Matins', time: 'ON WAKING \u00b7 5 MIN', desc: 'One line in the notebook: what happened yesterday, what you will do today.' },
-    { id: 'tunnel', name: 'The Tunnel', time: '30 MIN', desc: 'Train the body. Log what you did and one number.' },
-    { id: 'lesson', name: 'The Lesson', time: '45 MIN', desc: 'The week\u2019s subject: language, money, writing or craft.' },
-    { id: 'memory', name: 'The Memory', time: '2 MIN', desc: 'Recite this week\u2019s maxim without looking.' },
-    { id: 'ledger', name: 'The Ledger', time: '2 MIN', desc: 'Every dollar in or out, written down.' },
-    { id: 'vespers', name: 'Vespers', time: '20 PAGES', desc: 'Twenty pages of the week\u2019s prescribed reading.' },
-    { id: 'examen', name: 'Examen', time: 'BEFORE SLEEP', desc: 'One thing done well today. One thing to fix tomorrow.' }
+    { id: 'council', name: 'The Council', tag: 'SUNDAY · 30 MIN', target: 1, desc: 'Plan the week. Check the Deadlines and this chapter’s orders, choose the Ordeal, and write one line on how last week went.' },
+    { id: 'tunnel', name: 'The Tunnel', tag: 'BODY · 3×', target: 3, desc: 'Train for thirty minutes or more: gym, run, ruck, swim.' },
+    { id: 'table', name: 'The Table', tag: 'GLUTTONY · 5×', target: 5, desc: 'A meal you cooked at home, planned in Daidokoro, eaten at a table and not in front of a screen.' },
+    { id: 'letters', name: 'The Letters', tag: 'LONELINESS · 2×', target: 2, desc: 'A real call or a long message to family or a friend. A voice, not a like.' },
+    { id: 'salon', name: 'The Salon', tag: 'LONELINESS · 1×', target: 1, desc: 'Be among people on purpose: a class, a club, a game night, dinner with friends.' },
+    { id: 'ordeal', name: 'The Ordeal', tag: 'FEAR · 1×', target: 1, desc: 'The one task you’ve been avoiding: the call, the form, the application. Chosen at the Council, done before Friday.' },
+    { id: 'lamp', name: 'The Lamp', tag: 'MIND · 3×', target: 3, desc: 'Ninety minutes of focused work on your future: the resume, a test-engineering skill, a course, a book.' },
+    { id: 'ledger', name: 'The Ledger', tag: 'MONEY · 1×', target: 1, desc: 'Review the week’s spending against your budget. One line on anything you regret.' }
   ];
 
-  LESSONS = [
-    { title: 'Number 27 Knocks', subject: 'Orientation',
-      parallel: 'Dant\u00e8s hears scratching in the wall of his cell. It is an old priest who has spent years digging toward the sea, miscalculated, and come out in a stranger\u2019s room.',
-      maxim: 'To learn is not to know; there are the learners and the learned. Memory makes the one, philosophy the other.', maximBy: 'ABB\u00c9 FARIA',
-      paras: [
-        'You will forgive an old man for coming through the wall. I miscalculated my tunnel by some fifteen feet and it brought me to you instead of to the sea. I have since decided the error was the best thing I ever dug.',
-        'Edmond Dant\u00e8s entered the Ch\u00e2teau d\u2019If a sailor of nineteen who could read, write, and not much else. He left it fourteen years later speaking several languages, versed in mathematics, history, chemistry and philosophy, and knowing where a fortune lay. You have ten months behind you and eight weeks ahead. We will not attempt everything. We will attempt the few things that compound, and we will do them daily.',
-        'In the Ch\u00e2teau I owned no books, so I kept the ones I needed in my head. I once had some five thousand volumes and found that a hundred and fifty, well chosen, contain the whole of human knowledge. Thucydides, Xenophon, Plutarch, Livy, Tacitus, Dante, Montaigne, Shakespeare, Spinoza, Machiavelli. You will read some of these, and some books written since, that I would have added. The course has eight lessons, one a week, each with its prescribed reading. Each carries homework. I do not grade it. It is graded by the man who walks down the brow at home port, and he will know whether it was done.',
-        'Three port calls fall inside the course: Diego Garcia, Phuket and Guam. Each has its own shore assignment, kept alongside whatever lesson you are in that week. Before the first lesson begins, get your materials aboard while you still have a signal. Then read the five rules and begin.'
-      ],
-      reading: [
-        { t: 'The Abb\u00e9\u2019s shelf', d: 'Sixteen books across eight lessons. Two a week: one I would have assigned in 1815, one I would have added since. Most are free or cheap as e-books.' },
-        { t: 'A notebook', d: 'Hard-bound and pocket-sized. It becomes your commonplace book and holds every piece of written homework.' }
-      ],
-      practiceHead: 'THE FIVE RULES',
-      practice: [
-        'The Office is kept every day, especially the bad ones.',
-        'Nothing here needs the internet. Download what you need while you have connectivity.',
-        'Homework is due on the seventh day. Late is permitted. Skipped is not.',
-        'Liberty is not a holiday from the Office.',
-        'Revenge is not on the syllabus.'
-      ],
-      hw: [
-        { t: 'Get the shelf and the notebook aboard', d: 'Paper or e-reader. The notebook must survive salt air.' },
-        { t: 'Download the course while you have a signal', d: 'Every book on the shelf, a language course and a flashcard app, all usable offline.' },
-        { t: 'Choose your language for Lesson III', d: 'Write it on the first page of the notebook, with the reason.' }
-      ] },
-
-    { title: 'The Deposition', subject: 'Self-examination',
-      parallel: 'Faria has Dant\u00e8s tell his story once, slowly and in order. In a single evening he names the three men who put him in the Ch\u00e2teau, from facts Dant\u00e8s had carried for years without arranging.',
-      maxim: 'If you wish to discover the author of a crime, seek first the person to whom the crime could be of use.', maximBy: 'ABB\u00c9 FARIA',
-      paras: [
-        'Before I taught Edmond a single verb, I asked him to tell me what had happened to him. He had been in his cell for years and had never once told it in order. When he did, the answer was already inside it.',
-        'Your year at sea has its own story, and you have not yet told it straight. This week you will. Not the version for your family or the one for your evaluation. The one with the days you wasted and the days you were proud of, written by hand, in order.',
-        'Then we find the three. Danglars was envy. Fernand was appetite for what another man had. Villefort was self-interest dressed as duty. You probably have no enemies in the novel\u2019s sense. You do have habits and influences that did this work on you before you left, and they are waiting on the pier. Name them now, while they are far away and easier to look at.',
-        'Last, we measure. A man who does not know where he stands cannot tell whether he has moved.'
-      ],
-      reading: [
-        { t: 'Essays \u2014 Michel de Montaigne', d: 'M. A. Screech translation. Begin with \u201cOf Solitude\u201d and \u201cOf Experience.\u201d The first man to make a study of himself, which is what the Deposition asks of you.' },
-        { t: 'Meditations \u2014 Marcus Aurelius', d: 'Gregory Hays translation. An emperor\u2019s private notebook, never meant to be read. Keep yours the same way.' }
-      ],
-      practiceHead: 'PRACTICE THIS WEEK',
-      practice: [
-        'Matins begins: one line in the notebook every morning.',
-        'Keep the full Office by the fourth day.'
-      ],
-      hw: [
-        { t: 'Write the Deposition', d: 'Two pages, by hand, in order. The deployment from the day you left.' },
-        { t: 'Name your Danglars, Fernand and Villefort', d: 'Three habits, appetites or influences that cost you most in the year before you sailed. One sentence each on how it operated.' },
-        { t: 'Take the baseline', d: 'Weight, push-ups in two minutes, a timed run or row, resting heart rate, savings balance, pages read last month. Date it. You take it again at the end.' }
-      ] },
-
-    { title: 'The Tunnel', subject: 'Body and routine',
-      parallel: 'Faria digs for years with a chisel made from the frame of his bed. He works a little every night and hides the rubble by morning.',
-      maxim: 'Hold every hour in your grasp. Lay hold of to-day\u2019s task, and you will not need to depend so much upon to-morrow\u2019s.', maximBy: 'SENECA, LETTER I',
-      paras: [
-        'I dug fifty feet through stone with tools I had to invent. It was not strength. It was a fixed hour each night and a place to hide the dirt. A tunnel is only a routine kept long enough.',
-        'You already live inside a routine more rigid than mine: the watch bill, the drills, the chow line. The mistake is to believe it belongs to the Navy. The hours between belong to you. This week you write the Office into them, with times, the way you would write a watch.',
-        'Train the body every day. Not heroically. The Count had to cut himself out of a sack in the sea at night and swim for an island, and that was paid for by years of small work in a cell. Choose training you can do in the space you have, and never miss twice.',
-        'And give something up. I gave up the hope of being released by others. You may start smaller: a game, a feed, a habit you have been feeding out of boredom. Surrender it until home port.'
-      ],
-      reading: [
-        { t: 'Letters from a Stoic \u2014 Seneca', d: 'Robin Campbell\u2019s Penguin translation. One letter a night, the way I dug: a little, every time.' },
-        { t: 'Endurance \u2014 Alfred Lansing', d: 'Shackleton\u2019s men on the ice for nearly two years, kept alive by routine as much as by courage. A sailor\u2019s book.' }
-      ],
-      practiceHead: 'PRACTICE THIS WEEK',
-      practice: [
-        'The Tunnel: thirty minutes of training every day, logged.',
-        'Lights out at a fixed time whenever the watch allows.'
-      ],
-      hw: [
-        { t: 'Write the Office into your schedule', d: 'Every practice with a time, fitted around your watches. Keep it where you sleep.' },
-        { t: 'Fourteen consecutive days of training, logged', d: 'Date, what you did, one number that got better.' },
-        { t: 'Surrender one thing until home port', d: 'Write it in the notebook with today\u2019s date.' }
-      ] },
-
-    { title: 'Tongues', subject: 'Language and memory',
-      parallel: 'Faria teaches Dant\u00e8s Italian, Spanish, English, German and modern Greek. Dant\u00e8s has a prodigious memory and learns them in the dark.',
-      maxim: 'To learn is not to know; there are the learners and the learned. Memory makes the one, philosophy the other.', maximBy: 'ABB\u00c9 FARIA',
-      paras: [
-        'The Count\u2019s fortune opened doors. His languages let him walk through them. He could be an Englishman in Rome, an Italian priest in Paris, a Maltese sailor in Marseille, and nobody thought to doubt him.',
-        'You will not learn five languages in a week, and neither did Edmond. Choose one and give it forty-five minutes a day: flashcards in the morning, reading aloud at night. By the end of this lesson you should be able to order a meal and apologize for your accent.',
-        'Your own tongue needs training too. Most men speak in filler. The Count spoke in finished sentences. Practice telling the story of your year in three minutes, aloud, until you can do it without a single \u201clike\u201d or \u201cbasically.\u201d',
-        'For memory, use the oldest method there is. Walk through your ship in your mind and leave a vivid image in each space. The reading list goes in the passageways. You will be surprised what stays.'
-      ],
-      reading: [
-        { t: 'Henry V \u2014 William Shakespeare', d: 'Read it aloud, especially the speeches before Harfleur and Agincourt. The Count could hold a room because he had listened to men who could.' },
-        { t: 'Moonwalking with Einstein \u2014 Joshua Foer', d: 'How an ordinary memory becomes an extraordinary one. It is how I carried my library into the Ch\u00e2teau. Read it before you build the palace.' }
-      ],
-      practiceHead: 'PRACTICE THIS WEEK',
-      practice: [
-        'The Lesson: forty-five minutes in your chosen language.',
-        'The Memory: recite the week\u2019s maxim at Matins.'
-      ],
-      hw: [
-        { t: 'Learn 300 words', d: 'Tested cold from flashcards, ninety percent or better.' },
-        { t: 'Build the memory palace', d: 'Store the full course reading list along a route through your ship. Recite it without notes to a shipmate.' },
-        { t: 'The three-minute account', d: 'Tell the story of your deployment aloud, recorded or to a witness, with no filler words.' }
-      ] },
-
-    { title: 'The Treasure of Spada', subject: 'Money',
-      parallel: 'Faria knows where Cardinal Spada\u2019s fortune is buried. The jailers think him mad for speaking of it. He gives Dant\u00e8s the map before he dies.',
-      maxim: 'It is not the man who has too little, but the man who craves more, that is poor.', maximBy: 'SENECA, LETTER II',
-      paras: [
-        'They called me the mad priest because I kept offering the governor millions for my freedom. I was not mad. I simply knew the number, which is more than most men with money can say.',
-        'You are about to come home with what may be the largest sum you have ever held at once: months of pay with little to spend it on. Sailors are separated from this money quickly and in the same few ways. The car, the bar, the friend with a plan. The Count spent his fortune the way a general spends an army, toward an objective, never out of boredom.',
-        'So we do the arithmetic now, at sea, while nothing is for sale. Every account and every debt, to the dollar. Then we divide the treasure into chests before you land, and each chest gets a job.',
-        'You may spend. The Count lived magnificently. But he decided in advance what the magnificence was for.'
-      ],
-      reading: [
-        { t: 'The Psychology of Money \u2014 Morgan Housel', d: 'Short chapters. The one on \u201cenough\u201d is the lesson. The Count bought time, information and loyalty, rarely things.' },
-        { t: 'The Simple Path to Wealth \u2014 J. L. Collins', d: 'Written as letters to a daughter. Plain arithmetic for the Ship chest.' }
-      ],
-      practiceHead: 'PRACTICE THIS WEEK',
-      practice: [
-        'The Ledger: two minutes a day, every dollar in or out.',
-        'Price nothing you do not intend to buy.'
-      ],
-      hw: [
-        { t: 'The net worth statement', d: 'Every account, every debt, every recurring bill, to the dollar. One page.' },
-        { t: 'Divide the treasure into three chests', d: 'The Fortress: emergency fund, untouchable. The Ship: retirement and investment. The Feast: one homecoming spend you choose now, with a ceiling.' },
-        { t: 'Write the waiting rule', d: 'For thirty days after landing, nothing over a threshold you set without a 48-hour wait. Sign it.' }
-      ] },
-
-    { title: 'Linen Scrolls', subject: 'History and philosophy',
-      parallel: 'Faria writes a treatise on the monarchy of Italy on strips of linen torn from his shirts, in ink he made himself. It is the work of a man who will not let his mind shrink to the size of his cell.',
-      maxim: 'Some things are in our control and others not.', maximBy: 'EPICTETUS, ENCHIRIDION I',
-      paras: [
-        'I knew some hundred and fifty books by heart when they locked me away, and I reread them in my head every few years. A mind that has read widely is never entirely in prison. It keeps company.',
-        'Deployment narrows a man\u2019s world to a hull, a schedule and the rumors of the mess decks. History widens it again. It tells you that men have been gone longer, lost more, and come back better. Philosophy tells you what to do about the part you cannot change.',
-        'This week you write your own treatise. Choose the one subject you understand better than anyone aboard: an engine, a system, a game, a city. Write a thousand words on it for a stranger who is intelligent and knows nothing.',
-        'And answer one question, in one paragraph and no more: what are you returning for?'
-      ],
-      reading: [
-        { t: 'Parallel Lives \u2014 Plutarch', d: 'From my own shelf. Start with Themistocles and Alcibiades: two exiles, and what each made of it.' },
-        { t: 'Man\u2019s Search for Meaning \u2014 Viktor Frankl', d: 'A man who survived far worse than a cell by knowing what he was surviving for.' }
-      ],
-      practiceHead: 'PRACTICE THIS WEEK',
-      practice: [
-        'Commonplace book: copy one passage a day by hand.',
-        'Read your returning paragraph at Examen.'
-      ],
-      hw: [
-        { t: 'Your treatise on linen', d: 'One thousand words on the subject you know best, written for an intelligent stranger.' },
-        { t: 'Ten passages copied by hand', d: 'From any course reading, into the commonplace book.' },
-        { t: 'What are you returning for?', d: 'One paragraph. Read it to yourself once a day for the rest of the course.' }
-      ] },
-
-    { title: 'Ink From Soot', subject: 'Craft',
-      parallel: 'From fish cartilage Faria makes pens. From soot and wine, ink. From the fat of his meals, a lamp. He shows Dant\u00e8s a knife ground from a candlestick.',
-      maxim: 'Nothing, Lucilius, is ours, except time.', maximBy: 'SENECA, LETTER I',
-      paras: [
-        'Everything in my cell was made from something that was not meant for it. That is not a hardship; it is the whole of craft. A man who can make things from what is within reach is never poor and seldom bored.',
-        'You have something aboard you could build: a program, an essay, a drawing, a repair, a tool that saves your division an hour a week. You have probably started it. This week you finish it and hand it to someone. Unshipped work is only a rumor.',
-        'Make the time the way I made my lamp, from scraps. Four blocks of ninety minutes, nothing else open, nobody talking. The hours are there once you stop spending them in pieces.',
-        'Then teach something. I became a better scholar in the years I taught Edmond than in all the years I studied alone.'
-      ],
-      reading: [
-        { t: 'Shop Class as Soulcraft \u2014 Matthew B. Crawford', d: 'A philosopher who left an office to repair motorcycles. On why making things with your hands sharpens the mind.' },
-        { t: 'Deep Work \u2014 Cal Newport', d: 'The case for the ninety-minute block. My lamp burned for a few hours a night; I did not waste them.' }
-      ],
-      practiceHead: 'PRACTICE THIS WEEK',
-      practice: [
-        'The Lesson becomes a deep-work block: ninety minutes, four times this week.',
-        'Keep a list of what you finished, not what you started.'
-      ],
-      hw: [
-        { t: 'Ship one thing', d: 'Finish a project begun aboard and give it to someone who will use it.' },
-        { t: 'Four 90-minute blocks, logged', d: 'Date, what you worked on, what was finished.' },
-        { t: 'Teach a shipmate', d: 'One skill, start to finish, until they can do it without you.' }
-      ] },
-
-    { title: 'The Count\u2019s Manners', subject: 'Society',
-      parallel: 'Within weeks of arriving in Paris, every salon wants the Count. He has studied them all from a distance for years, and he remembers what each person cares about.',
-      maxim: 'Begin the morning by saying to thyself, I shall meet with the busy-body, the ungrateful, arrogant, deceitful, envious, unsocial.', maximBy: 'MARCUS AURELIUS, MEDITATIONS II.1',
-      paras: [
-        'People mistook the Count\u2019s charm for a gift. It was preparation. He knew who would be in the room, what each of them had lost that year, and which question would make them talk. Manners are attention made visible.',
-        'The people at home have had a year too. It did not pause because you were gone. The worst homecoming is the one where the sailor tells his stories for a week and never asks about theirs. So write to them now, and ask.',
-        'Look the part as well. The Count\u2019s clothes were never loud and always correct. Decide what you will wear the first week home and have it waiting when you arrive, fitted.',
-        'Remember names. Remember what people told you last time. Listen to the end of sentences. These cost nothing and are rarer than money.'
-      ],
-      reading: [
-        { t: 'The Prince \u2014 Niccol\u00f2 Machiavelli', d: 'From my own shelf. I was secretary to a Spada; I knew how Italian courts worked. Read it to understand rooms, not to rule them.' },
-        { t: 'How to Win Friends and Influence People \u2014 Dale Carnegie', d: 'Old and unfashionable, and still right about names and listening. The Count in Paris was a student of both books.' }
-      ],
-      practiceHead: 'PRACTICE THIS WEEK',
-      practice: [
-        'One letter or message a day to someone at home, about them.',
-        'At every meal aboard, ask one question and listen to the whole answer.'
-      ],
-      hw: [
-        { t: 'Five letters, sent', d: 'To people you intend to see. Ask about their year before you mention yours.' },
-        { t: 'The guest list', d: 'The ten people who matter. For each: what you know of their year, and one question to ask.' },
-        { t: 'The first-week wardrobe', d: 'Decided, ordered and fitted, waiting at home before you are.' }
-      ] },
-
-    { title: 'The Sack', subject: 'The escape',
-      parallel: 'When Faria dies, Dant\u00e8s takes his place in the burial sack. The guards throw it from the cliff into the sea. He cuts himself free and swims for the island of Tiboulen.',
-      maxim: 'There is neither happiness nor misery in the world; there is only the comparison of one state with another.', maximBy: 'EDMOND DANT\u00c8S',
-      paras: [
-        'My last lesson I gave by dying, which I do not recommend. Edmond went into the sea in my shroud, expecting a grave and finding the water. Your homecoming will surprise you the same way. It will be colder and louder than you imagined, and you will need to swim.',
-        'Notice what Dant\u00e8s did after he escaped. He did not rush to Marseille. He signed on with smugglers, worked, listened, and learned what fourteen years had changed before he let anyone see him. Give yourself the same patience. Watch before you act. The world has moved and so have the people in it. Do not punish them for it.',
-        'A warning, because I would be a poor teacher without one. The Count used everything I gave him for vengeance, and it nearly made a monster of him. A child died who should not have. Take the languages, the discipline and the treasure. Leave the vengeance in the Ch\u00e2teau.',
-        'Plan the first three days on a single page and the first month in three lines. Then write to the man you will be in a year, and seal it.'
-      ],
-      reading: [
-        { t: 'The Odyssey \u2014 Homer, Books 13\u201324', d: 'Emily Wilson translation. A sailor comes home in disguise and watches before he acts, as Dant\u00e8s did in Marseille.' },
-        { t: 'Inferno \u2014 Dante Alighieri', d: 'From my own shelf. Read the last canto slowly. The poet climbs out of the pit and sees the stars again.' }
-      ],
-      practiceHead: 'PRACTICE THIS WEEK',
-      practice: [
-        'Retake the baseline in the last days at sea.',
-        'Pack the notebook last so it comes off the ship in your hand.'
-      ],
-      hw: [
-        { t: 'The first 72 hours, on one page', d: 'Sleep, food, who you see, and what you will not do.' },
-        { t: 'The first 30 days, in three aims', d: 'No more than three, written as things you will have done.' },
-        { t: 'The letter to the Count', d: 'To yourself, sealed, to be opened one year after landing.' }
-      ] },
-
-    { title: 'Wait and Hope', subject: 'Home port',
-      parallel: 'The novel ends with a letter. Dant\u00e8s sails away and leaves two words for the people he loves.',
-      maxim: 'Until the day when God shall deign to reveal the future to man, all human wisdom is contained in these two words, \u201cWait and hope.\u201d', maximBy: 'EDMOND DANT\u00c8S, FINAL LETTER',
-      paras: [
-        'If you are reading this, you are close. The work is done or it is not, and either way the ship reaches the pier on the same day.',
-        'Set the baseline from the first week beside the new one. Read your Deposition. Then read the paragraph about what you are returning for. That paragraph is the whole course. Everything else was the tunnel.',
-        'Wait, because the first weeks ashore will ask you to decide things quickly, and you should not. Hope, because you have spent a year being useful to others and are about to be free to be useful to yourself.',
-        'I will not be at the pier. The Count will. Go home, my friend.'
-      ],
-      reading: [
-        { t: 'Your Deposition', d: 'Once, on the last night at sea.' },
-        { t: 'Your returning paragraph', d: 'Once, on the pier.' }
-      ],
-      practiceHead: 'ASHORE',
-      practice: [
-        'Keep the Office for thirty days after landing. Then decide which hours you keep for life.'
-      ],
-      hw: [
-        { t: 'Compare the baselines', d: 'Side by side. One sentence about each change.' },
-        { t: 'Read the Deposition on the last night at sea', d: 'Then add one line at the bottom.' },
-        { t: 'Keep the Office for thirty days ashore', d: 'The same seven hours, on land.' }
-      ] }
+  DEMONS = [
+    { id: 'fernand', enemy: 'FERNAND', name: 'Loneliness',
+      parallel: 'Fernand got the woman and the title he wanted, and ended alone in an empty house after his wife and son walked out. The Count barely had to touch him. Isolation did the work.',
+      signs: ['Evenings and weekends with nothing on the calendar.', 'Reaching for a game or a feed when what you want is a person.', 'Telling yourself you’ll reach out “when things settle down.”'],
+      plan: ['Text one person right now. Short is fine: “Free this week?”', 'If it’s evening, leave the room for somewhere with people: the gym, a café, a walk.', 'Put the next Salon on the calendar before bed.', 'If it stays heavy for more than a couple of weeks, talk to someone. A chaplain or a Military OneSource counselor costs nothing.'] },
+    { id: 'villefort', enemy: 'VILLEFORT', name: 'Fear',
+      parallel: 'Villefort spent his life hiding one secret, and fear of its coming out shaped every choice he made. In the end the hiding cost him far more than the truth would have.',
+      signs: ['The application, the email or the appointment pushed to “tomorrow.”', 'Researching endlessly instead of deciding.', 'Scrolling so you don’t have to think about life after October.'],
+      plan: ['Name it in one sentence: “I’m afraid that…”', 'Do the smallest first step for two minutes: open the form, write the first line.', 'Ask what you’d tell a junior sailor in your spot. Then do that.'] },
+    { id: 'danglars', enemy: 'DANGLARS', name: 'Gluttony',
+      parallel: 'Danglars lived for money and appetite. The Count’s revenge fit him exactly: bandits held him in a cave and sold him each meal for a fortune, until his hunger had eaten everything he owned.',
+      signs: ['Eating out of boredom, or late at night.', 'One more match, one more episode, one more video.', 'Delivery when there’s food at home. Buying things to feel better.'],
+      plan: ['Wait ten minutes and drink a glass of water first.', 'Close the app and put the device in another room.', 'Cook something from Daidokoro instead, even something small.'] }
   ];
 
-  PORTS = [
-    { place: 'Diego Garcia', title: 'The Island', subject: 'Solitude and the ledger',
-      parallel: 'Dant\u00e8s has the smugglers put him ashore on Monte Cristo, a rock with no town and no one on it. Alone, he finds the treasure exactly where the Abb\u00e9 said it would be.',
+  DEFAULT_RULES = [
+    'No games or YouTube until today’s Office item is done.',
+    'The phone charges outside the bedroom. Use an alarm clock.',
+    'YouTube on the TV only: never in bed, never at the table.',
+    'Log out of the game launcher Sunday night; log back in Friday evening.',
+    'App limits on the phone for YouTube and games, set at the Council.',
+    'Bored? Walk outside for ten minutes before deciding anything.'
+  ];
+
+  CHAPTERS = [
+    { id: 'dec', num: 'DEC', months: [[2026, 11]], label: 'DECEMBER 2026', title: 'The House of Morrel', subject: 'Christmas with the family',
+      parallel: 'Before he settles any score, Dantès goes back to Marseille to learn who stayed loyal. He finds the Morrels, who looked after his father when no one else would, and quietly saves their house from ruin.',
+      maxim: 'I can show you a philtre, compounded without drugs, herbs, or any witch’s incantation: “If you would be loved, love.”', maximBy: 'HECATO, IN SENECA’S LETTER IX',
+      paras: [
+        'You’re home. The year at sea is over, and the hard part, strangely, starts now: open hours with no watch bill to fill them. December’s job is simple. Go to your family, be fully there while you’re with them, and set up the year before January arrives.',
+        'Two things can’t wait for the new year. Transition counseling was due a full year before your separation date, so it’s already late: book it this month. And take a baseline, so that in October you can see how far you’ve come.'
+      ],
+      watch: 'Gluttony: holiday tables, long idle days on the couch, a console at the house. Eat with the family, not out of boredom, and keep the Screen Ledger through Christmas. Loneliness comes after, on the drive back to San Diego, so plan your first week of January before you leave.',
+      reading: [{ t: 'Essays — Michel de Montaigne', d: 'M. A. Screech translation. Start with “Of Friendship” and “Of Experience.” The first man to make a study of himself, good company on a long holiday.' }, { t: 'The Count of Monte Cristo — Alexandre Dumas', d: 'Robin Buss translation. Reread the Marseille chapters over Christmas, where Dantès goes home in disguise.' }],
+      films: [{ t: 'It’s a Wonderful Life (1946)', d: 'A man who thinks he has wasted his life finds out who he is to the people around him.' }, { t: 'Eat Drink Man Woman (1994)', d: 'Ang Lee’s family drama told through Sunday dinners. Watch it before you sit down with your own family.' }],
+      tasks: [
+        { t: 'Book the trip to see the family', d: 'Lock in the days and the travel before the holiday rush.' },
+        { t: 'Set a gift budget and a list', d: 'Decide the total before you shop.' },
+        { t: 'Ask grandma for one family story or recipe', d: 'Write it down that night. Run the At the Table deck in Anklet first.' },
+        { t: 'Book TAP initial counseling', due: 'sep-365', d: 'Call your installation’s transition office. It’s required no later than a year before separation, so you’re already behind: book it this month and attend in January.' },
+        { t: 'Set your exact separation date', d: 'On the Deadlines page. Every countdown here depends on it.' },
+        { t: 'Take the baseline', d: 'Weight, a timed run, push-ups in two minutes, savings balance, weekly screen hours. Date it.' },
+        { t: 'Fix your Council time', d: 'One half-hour every Sunday, as a repeating event in your phone.' }
+      ] },
+
+    { id: 'jan', num: 'JAN', months: [[2027, 0]], label: 'JANUARY 2027', title: 'Rome', subject: 'The yards, your eyes and your applications',
+      parallel: 'The Count spends months in Rome laying his plans before he ever shows his face in Paris. He arrives knowing names, debts and habits. Almost nothing in the second half of the novel happens by luck.',
+      maxim: 'There are more things, Lucilius, likely to frighten us than there are to crush us; we suffer more often in imagination than in reality.', maximBy: 'SENECA, LETTER XIII',
+      paras: [
+        'The ship goes into the yards and the days get long and dull. That boredom is dangerous, and it’s also a gift: the most hours you’ll have all year to work on your exit. Use the slow workdays for paperwork and the evenings for applications.',
+        'The eye surgery is in reach. The current instruction asks for six months on active duty after the surgery date, and January leaves you about nine. Move early: command approval and screening take time, and PRK can take weeks to settle, which you want behind you before SkillBridge.'
+      ],
+      watch: 'Fear. Applications invite rejection and surgery invites worry, and both are easy to put off with one more match. Choose each week’s Ordeal from this list.',
+      reading: [{ t: 'Letters from a Stoic — Seneca', d: 'Robin Campbell’s Penguin translation. Letter XIII, on fear, is this month’s maxim. One letter a night.' }, { t: 'Deep Work — Cal Newport', d: 'The case for long, undistracted blocks. Read it before the applications and the screens start competing.' }],
+      films: [{ t: 'The Count of Monte Cristo (2024)', d: 'The French adaptation with Pierre Niney. Three hours of patient planning paying off.' }, { t: 'Apollo 13 (1995)', d: 'Engineers testing their way out of a crisis with what’s on hand. Test engineering as drama.' }],
+      tasks: [
+        { t: 'Attend TAP initial and pre-separation counseling', due: 'sep-365', d: 'Then sign up for the employment-track workshops.' },
+        { t: 'Book refractive surgery screening', d: 'Get the consult form signed by your command, bring your separation date, and ask which procedure fits your eyes and how long recovery takes. The rule is six months on active duty after surgery.' },
+        { t: 'Have the surgery, and plan the recovery days', d: 'Convalescent leave, sunglasses, a day or two away from screens. A good week for audiobooks.' },
+        { t: 'Draft your master resume', d: 'Translate work-center supervisor duties and technical work into test-engineering language: procedures, testing, troubleshooting, documentation.' },
+        { t: 'Shortlist five SkillBridge programs in test engineering', d: 'Search the DoD SkillBridge site by field and location. Note start dates and whether you’d have to move.' },
+        { t: 'Talk to your chain of command about SkillBridge', d: 'Command approval is required. Ask what they need from you, and by when.' },
+        { t: 'Send three SkillBridge applications', d: 'Each with a short, tailored note.' }
+      ] },
+
+    { id: 'feb', num: 'FEB', months: [[2027, 1]], label: 'FEBRUARY 2027', title: 'Sinbad’s Grotto', subject: 'Leave overseas',
+      parallel: 'Franz d’Épinay lands on the island of Monte Cristo and is led blindfolded into a hidden grotto, where a host calling himself Sinbad the Sailor sets a feast before him. The Count travels everywhere, but always on his own terms.',
       maxim: 'It is in thy power whenever thou shalt choose to retire into thyself.', maximBy: 'MARCUS AURELIUS, MEDITATIONS IV.3',
       paras: [
-        'An atoll in the middle of the ocean, with little to buy and nowhere to go. Most of the crew will call it the dullest liberty of the deployment. Good. Edmond\u2019s most important day ashore was spent on an empty island.',
-        'Use it the way he did. Walk the island alone for an hour without music. Sit somewhere with the notebook and reread your Deposition. You wrote it at sea; see if it holds up on land.',
-        'The Ledger gets its easiest test here. Note what you spent ashore and what you were tempted by. There is not much for sale, which will tell you what you reach for out of habit.'
+        'Travel is the reward for the yards, and it can be the best week of your year. Go somewhere that asks something of you: menus in another language, a city you have to walk to understand.',
+        'Settle the money before you board. A trip has no natural ceiling, and gluttony loves an exchange rate.'
       ],
-      reading: [
-        { t: 'Your Deposition', d: 'Reread it ashore, alone. Add one line.' },
-        { t: 'Meditations \u2014 Book IV', d: 'The passage on retreating into yourself was written for islands like this one.' }
-      ],
-      practiceHead: 'ASHORE',
-      practice: ['Keep the Office. Liberty is not a holiday from it.', 'One hour alone, walking, no headphones.'],
-      hw: [
-        { t: 'One hour alone on the island', d: 'Walking, no music, no conversation. Write down one thing you noticed.' },
-        { t: 'Reread the Deposition and add a line', d: 'What you see differently from dry land.' },
-        { t: 'Log every dollar spent ashore', d: 'And one thing you wanted and did not buy.' }
+      watch: 'Loneliness and gluttony. Traveling alone is lonelier than it looks online, so plan one thing a day that puts you among people: a cooking class, a walking tour, a shared dinner. Money feels unreal abroad. Keep the Ledger every night.',
+      reading: [{ t: 'The Odyssey — Homer', d: 'Emily Wilson translation. The original long voyage, read on a trip of your own.' }, { t: 'Moonwalking with Einstein — Joshua Foer', d: 'How an ordinary memory becomes an extraordinary one. Use it to learn your twenty phrases.' }],
+      films: [{ t: 'Roman Holiday (1953)', d: 'A day of wandering a foreign city with no plan at all.' }, { t: 'The Secret Life of Walter Mitty (2013)', d: 'A man who stops imagining his adventures and goes on one. Good for the flight.' }],
+      tasks: [
+        { t: 'Choose the destination and dates', d: 'Then put the leave request in early.' },
+        { t: 'Get the leave approved' },
+        { t: 'Check your passport', d: 'Many countries want six months of validity beyond your return date.' },
+        { t: 'Report the trip to your security manager', d: 'Clearance holders must report foreign travel, so do it well before you go. Ask about any foreign-travel or antiterrorism brief your command requires.' },
+        { t: 'Enroll in STEP', d: 'The State Department’s Smart Traveler Enrollment Program, so the embassy can reach you.' },
+        { t: 'Set the trip budget', d: 'One total for flights, lodging and spending. Log it every day.' },
+        { t: 'Learn twenty phrases', d: 'Hello, please, thank you, the bill. Make an Anklet deck.' }
       ] },
-    { place: 'Phuket, Thailand', title: 'Rome at Carnival', subject: 'Languages and the world',
-      parallel: 'The Count first shows himself in Rome at Carnival: crowds, masks, a dozen tongues. He moves through all of it as if he were born there, while the young Parisians around him see only the spectacle.',
-      maxim: 'To rub and polish our brains by contact with those of others.', maximBy: 'MONTAIGNE, OF THE EDUCATION OF CHILDREN',
+
+    { id: 'marapr', num: 'MAR–APR', months: [[2027, 2], [2027, 3]], label: 'MARCH – APRIL 2027', title: 'The House at Auteuil', subject: 'Outprocessing',
+      parallel: 'Before he steps into Paris society, the Count buys a house at Auteuil and has every room prepared to his plan. He arrives with his papers in order and his new identity settled.',
+      maxim: 'Some things are in our control and others not.', maximBy: 'EPICTETUS, ENCHIRIDION I',
       paras: [
-        'This is your Rome. Thai, Hokkien Chinese, Malay and a dozen tourist languages on the same street, on an island that was a tin-trading crossroads for centuries. The Count would not spend it on Bangla Road. Neither will you.',
-        'Learn ten phrases of Thai before you go ashore: greetings, thank you, please, how much, the check. Use every one of them. Watch how people\u2019s faces change when a stranger makes the effort.',
-        'Go to Old Phuket Town and eat where the island eats. Ask someone who lives there what to order, and let them talk. That is the Count\u2019s manners lesson in its simplest form.',
-        'And find a bookshop. Buy one book for the shelf that you would never find at home, and write in its front page where and when you bought it.'
+        'Outprocessing is a long list of small, boring, important things. None of them is hard; all of them are easy to lose. Do one or two a week and keep the paper copies in a single folder.',
+        'This is where fear dresses up as bureaucracy. When a form feels heavy, it’s usually because of what it means, not what it asks. Fill in the boxes. The meaning can wait.'
       ],
-      reading: [
-        { t: 'Ten phrases of Thai', d: 'Learned before liberty, used ashore. Add them to the flashcards.' },
-        { t: 'One book bought ashore', d: 'For the shelf. Something you would not find at home.' }
-      ],
-      practiceHead: 'ASHORE',
-      practice: ['Keep the Office. Liberty is not a holiday from it.', 'Hold the waiting rule on anything over your threshold.'],
-      hw: [
-        { t: 'Ten phrases, used', d: 'Learned before you went ashore, each spoken at least once.' },
-        { t: 'One meal on a local\u2019s recommendation', d: 'Ask, listen to the whole answer, order what they say.' },
-        { t: 'One book for the shelf', d: 'Inscribed with the place and date.' }
+      watch: 'Fear, quietly. The finality hits during checkout. Keep the Office going: routine carries you through the strange weeks.',
+      reading: [{ t: 'Meditations — Marcus Aurelius', d: 'Gregory Hays translation. An emperor’s private notebook, kept through a job he didn’t choose.' }, { t: 'Man’s Search for Meaning — Viktor Frankl', d: 'A man who survived far worse than paperwork by knowing what he was surviving for.' }],
+      films: [{ t: 'The Best Years of Our Lives (1946)', d: 'Three servicemen come home and find the hardest part is the ordinary life waiting for them.' }, { t: 'The Shawshank Redemption (1994)', d: 'A patient escape, with a copy of Dumas on the prison library shelf.' }],
+      tasks: [
+        { t: 'Get copies of your full medical and dental records', d: 'Your service treatment records, on paper and digital. A VA claim needs them.' },
+        { t: 'Book your separation health assessment', due: 'sep-90', d: 'The final medical and dental exam is due no later than 90 days before separation. Booking early lets it support a VA claim.' },
+        { t: 'Meet a VA benefits advisor', d: 'Ask about the pre-discharge (BDD) claim, healthcare enrollment and the GI Bill.' },
+        { t: 'Decide between terminal leave and selling back leave', d: 'Run the numbers on your remaining days, then tell admin.' },
+        { t: 'Finalize SkillBridge approval', d: 'Start date, location, who you report to and how you check in with the command.' },
+        { t: 'Plan housing if SkillBridge means a move', d: 'Lease dates, deposit, and whether dogs are allowed. June is coming.' }
       ] },
-    { place: 'Guam', title: 'The Barber at Livorno', subject: 'The rehearsal',
-      parallel: 'At Livorno, Dant\u00e8s goes ashore and has a barber shave the beard of fourteen years. For the first time since the Ch\u00e2teau he sees his own face in a mirror, and does not recognize it.',
-      maxim: 'No man is free who is not master of himself.', maximBy: 'EPICTETUS',
+
+    { id: 'may', num: 'MAY', months: [[2027, 4]], label: 'MAY 2027', title: 'The Champs-Élysées', subject: 'SkillBridge begins',
+      parallel: 'The Count takes a house on the Champs-Élysées and walks into Paris society as a man nobody has met before. He listens far more than he speaks, and within weeks every salon wants him.',
+      maxim: 'If you would improve, be content to be thought foolish and stupid with regard to externals.', maximBy: 'EPICTETUS, ENCHIRIDION XIII',
       paras: [
-        'The last stop before home is the first place that will feel like home. American soil, full signal, familiar food. It will pull you toward acting as if the voyage were over. It is not. Treat Guam as the dress rehearsal.',
-        'Get the haircut. Look in the mirror, as Edmond did, and take an honest measure of the man there. Retake the baseline while you are ashore and can do it properly.',
-        'You will have a signal for the first time in weeks. Decide in advance how you will use it. Call the people on your guest list; do not lose an afternoon to a feed. Test the first-72-hours plan on a small scale and see which parts you actually keep.',
-        'Guam fell to Japan three days after Pearl Harbor and was retaken in 1944. Go to the War in the Pacific National Historical Park at Asan Beach. It is the history lesson on this voyage, and it concerns servicemen who did not come home.'
+        'For the first time in years, nobody issues you a uniform. You’ll be the new person who doesn’t know where anything is. Ask the obvious questions in the first month, while it’s still allowed.',
+        'Treat SkillBridge as a long interview. Show up early, write down what you learn, and by the end of the month find out what it would take to be hired.'
       ],
-      reading: [
-        { t: 'Your first-72-hours plan', d: 'Rehearse it ashore. Revise what did not survive contact.' },
-        { t: 'Your returning paragraph', d: 'Read it at Asan Beach.' }
+      watch: 'Loneliness, especially if you’ve moved. A new city has no one in it yet. Say yes to every lunch in the first month, and find one regular place: a gym, a climbing wall, a coffee shop.',
+      reading: [{ t: 'How to Win Friends and Influence People — Dale Carnegie', d: 'Old and unfashionable, and still right about names and listening. Read it the week you start.' }, { t: 'Shop Class as Soulcraft — Matthew B. Crawford', d: 'Why hands-on, testable work sharpens the mind. A good frame for a test engineer.' }],
+      films: [{ t: 'Hidden Figures (2016)', d: 'Engineers and mathematicians earning their place in a room that didn’t expect them.' }, { t: 'Jiro Dreams of Sushi (2011)', d: 'A craftsman who has done one thing for decades and still wants to do it better.' }],
+      tasks: [
+        { t: 'File the VA pre-discharge claim, if you’re filing one', due: 'sep-180..sep-90', d: 'The window opens 180 days before separation and closes at 90. File as close to the opening as you can.' },
+        { t: 'Prepare for day one', d: 'Route, parking, clothes, a notebook. Know your supervisor’s name.' },
+        { t: 'Learn ten names in two weeks', d: 'Write each down with one thing about the person.' },
+        { t: 'Ask what success looks like', d: 'In week one, ask your supervisor what a good first ninety days would be.' },
+        { t: 'Rebuild the week around civilian hours', d: 'Same nine observances, new days.' }
+      ] },
+
+    { id: 'jun', num: 'JUN', months: [[2027, 5]], label: 'JUNE 2027', title: 'A Faithful Companion', subject: 'Getting a dog',
+      parallel: 'When Dantès is half-drowned after his escape, the sailor Jacopo pulls him from the sea and stays loyal ever after. Years later the Count gives him a ship of his own. Loyalty, given and returned, runs through the whole book.',
+      maxim: 'Ponder for a long time whether you shall admit a given person to your friendship; but when you have decided to admit him, welcome him with all your heart and soul.', maximBy: 'SENECA, LETTER III',
+      paras: [
+        'No more duty days means you can finally keep something alive that depends on you. A dog gets you outside twice a day, starts conversations in every park, and gives your evenings a shape. It’s one of the best answers to loneliness there is.',
+        'It’s also more than a decade of responsibility. Take June to choose well rather than fast: the size, energy and age that fit your home and your hours.'
       ],
-      practiceHead: 'ASHORE',
-      practice: ['Keep the Office. Liberty is not a holiday from it.', 'Phone time is scheduled, not grazed.'],
-      hw: [
-        { t: 'The haircut and the mirror', d: 'Then retake the baseline ashore and write down the numbers.' },
-        { t: 'Rehearse the first 72 hours', d: 'Run the plan in miniature. Cross out one thing that did not work.' },
-        { t: 'Visit the War in the Pacific Park', d: 'Write one paragraph in the notebook afterward.' }
+      watch: 'Loneliness, answered. Watch gluttony too: a new routine can slide into takeout and late nights. Walks are free Tunnel minutes.',
+      reading: [{ t: 'Inside of a Dog — Alexandra Horowitz', d: 'A cognitive scientist on how dogs perceive the world. Read it before you choose.' }, { t: 'Endurance — Alfred Lansing', d: 'Shackleton’s men on the ice, kept alive by routine and by each other.' }],
+      films: [{ t: 'Isle of Dogs (2018)', d: 'Wes Anderson’s stop-motion story of a boy searching for his dog.' }, { t: 'Hachi: A Dog’s Tale (2009)', d: 'About loyalty. Keep tissues nearby.' }],
+      tasks: [
+        { t: 'Confirm your housing allows dogs', d: 'Size and breed limits, deposit, monthly pet rent.' },
+        { t: 'Set a monthly dog budget', d: 'Food, vet, insurance, supplies, and boarding for when you travel.' },
+        { t: 'Choose the right match', d: 'Energy and size that fit your work hours. Let a shelter or rescue help you match; an adult dog may suit a working schedule better than a puppy.' },
+        { t: 'Visit San Diego Humane Society or a local rescue', d: 'If you’ve moved, find the shelters near your new home.' },
+        { t: 'Book a vet visit for the first week' },
+        { t: 'Sign up for a training class', d: 'Good for the dog, and a weekly Salon for you.' }
+      ] },
+
+    { id: 'jul', num: 'JUL', months: [[2027, 6]], label: 'JULY 2027', title: 'Credit Without Limit', subject: 'Turning SkillBridge into an offer',
+      parallel: 'The Count walks into Danglars’s bank with a letter granting him unlimited credit and simply asks for what he wants. Danglars, who judges everyone by money, can’t find a way to refuse.',
+      maxim: 'It is not the man who has too little, but the man who craves more, that is poor.', maximBy: 'SENECA, LETTER II',
+      paras: [
+        'Halfway through SkillBridge, ask the question directly: is there a job here for me after October? Waiting to be offered one is fear dressed up as patience.',
+        'Whatever the answer, work out your civilian budget now. Your paycheck will look different without military allowances, and health insurance becomes your cost.'
+      ],
+      watch: 'Fear of asking, and gluttony around a bigger paycheck. Decide the civilian budget before the first civilian salary arrives.',
+      reading: [{ t: 'The Psychology of Money — Morgan Housel', d: 'Short chapters. The one on “enough” is the lesson.' }, { t: 'The Simple Path to Wealth — J. L. Collins', d: 'Plain arithmetic for your first civilian paycheck.' }],
+      films: [{ t: 'Moneyball (2011)', d: 'Winning by measuring what actually matters.' }, { t: 'Ford v Ferrari (2019)', d: 'An engineer and a driver testing a car until it wins. Test engineering at 200 miles an hour.' }],
+      tasks: [
+        { t: 'Ask your supervisor about a full-time role', d: 'Ask what it would take, and on what timeline.' },
+        { t: 'Update your resume with the SkillBridge work', d: 'Projects, tools and results, with numbers.' },
+        { t: 'Have five networking conversations', d: 'Coffee or calls with test engineers. Ask how they got where they are.' },
+        { t: 'Build your civilian budget', d: 'Pay after taxes, rent, insurance, the dog, savings. Compare it with what you earn now.' },
+        { t: 'Check your emergency fund', d: 'Aim for several months of civilian expenses before October.' }
+      ] },
+
+    { id: 'aug', num: 'AUG', months: [[2027, 7]], label: 'AUGUST 2027', title: 'The Dinner at Auteuil', subject: 'The last ninety days',
+      parallel: 'The Count gathers his guests at the house in Auteuil, and over a single dinner what was hidden begins to come out. The long preparation turns into results.',
+      maxim: 'Lay hold of to-day’s task, and you will not need to depend so much upon to-morrow’s.', maximBy: 'SENECA, LETTER I',
+      paras: [
+        'Ninety days out, three deadlines land at once: the final medical exam, the last day to file a pre-discharge VA claim, and Capstone, where your command confirms you’re ready. Clear them early.',
+        'Then line up everything that switches off on separation day. Health coverage is the big one: military coverage ends, so know what replaces it.'
+      ],
+      watch: 'Fear, again, as the end gets real. Keep the Council every Sunday. It’s where panic turns into a list.',
+      reading: [{ t: 'Henry V — William Shakespeare', d: 'Read the speeches before Harfleur and Agincourt aloud, the week of Capstone.' }, { t: 'The Prince — Niccolò Machiavelli', d: 'Short and sharp on how organizations really work. Read it to understand rooms, not to rule them.' }],
+      films: [{ t: 'Master and Commander (2003)', d: 'Life aboard a ship, done right. A last look before you leave the Navy.' }, { t: 'First Man (2018)', d: 'A quiet engineer doing dangerous work through a long run of tests.' }],
+      tasks: [
+        { t: 'Finish your separation health assessment', due: 'sep-90' },
+        { t: 'File the VA pre-discharge claim, if filing', due: 'sep-90', d: 'This is the last day of the window.' },
+        { t: 'Complete Capstone', due: 'sep-90', d: 'Your command verifies your transition plan, no later than 90 days out.' },
+        { t: 'Plan health coverage after separation', d: 'An employer plan, VA healthcare if you’re eligible, or a marketplace plan. No gap.' },
+        { t: 'Confirm final pay and leave', d: 'Get the numbers from admin in writing.' },
+        { t: 'Accept an offer, or set a search plan', d: 'No offer yet? Ten applications a week from here on.' }
+      ] },
+
+    { id: 'sep', num: 'SEP', months: [[2027, 8]], label: 'SEPTEMBER 2027', title: 'The Debts of Gratitude', subject: 'Thanks and loose ends',
+      parallel: 'The Count repays kindness as carefully as he repays cruelty. Before he leaves Paris he makes sure Maximilien Morrel, son of the man who stood by his father, is looked after.',
+      maxim: 'There is neither happiness nor misery in the world; there is only the comparison of one state with another.', maximBy: 'EDMOND DANTÈS',
+      paras: [
+        'Most of the people who got you here won’t be in your next life by default. Write to them now: the chief who taught you, the shipmates who covered for you. A specific thank-you lasts.',
+        'Then tie off the small things: references, addresses, accounts, the last few signatures.'
+      ],
+      watch: 'Loneliness, at the goodbyes. Make plans to see people after October, not just promises.',
+      reading: [{ t: 'Parallel Lives — Plutarch', d: 'Start with Themistocles and Alcibiades: two exiles, and what each made of it.' }, { t: 'Four Thousand Weeks — Oliver Burkeman', d: 'On the shortness of life and the futility of trying to do everything. Good for what comes next.' }],
+      films: [{ t: 'Dead Poets Society (1989)', d: 'A teacher worth writing a thank-you letter to.' }, { t: 'Won’t You Be My Neighbor? (2018)', d: 'The documentary on Fred Rogers, a man who took kindness seriously.' }],
+      tasks: [
+        { t: 'Write five thank-you letters', d: 'Specific: what they did and what it meant.' },
+        { t: 'Ask two people for references', d: 'A supervisor from the Navy and one from SkillBridge.' },
+        { t: 'Update LinkedIn and your resume', d: 'With final titles and dates.' },
+        { t: 'Change your address everywhere', d: 'Bank, insurance, DMV, voter registration, subscriptions.' },
+        { t: 'Set a date to see your shipmates', d: 'On the calendar, not a “we should.”' }
+      ] },
+
+    { id: 'oct', num: 'OCT', months: [[2027, 9]], label: 'OCTOBER 2027', title: 'Wait and Hope', subject: 'Separation',
+      parallel: 'The novel ends with a letter. Dantès sails away and leaves two words for the people he loves.',
+      maxim: 'Until the day when God shall deign to reveal the future to man, all human wisdom is contained in these two words, “Wait and hope.”', maximBy: 'EDMOND DANTÈS, FINAL LETTER',
+      paras: [
+        'Separation day is a finish line and a starting gun. Get your papers safe first, then take a breath.',
+        'Then compare the baselines. Read December’s numbers next to today’s. Whatever moved, you moved it.'
+      ],
+      watch: 'All three at once, in the quiet after the last day. The Office doesn’t end with the Navy. Keep it.',
+      reading: [{ t: 'Inferno — Dante Alighieri', d: 'Read the last canto slowly. The poet climbs out of the pit and sees the stars again.' }, { t: 'Walden — Henry David Thoreau', d: 'A man who walked out of ordinary life to see what he actually needed.' }],
+      films: [{ t: 'Perfect Days (2023)', d: 'Wim Wenders’ film about a man whose quiet routine, books and photographs are enough. The spirit of your walks.' }, { t: 'Cast Away (2000)', d: 'Coming home to a life that went on without you, and deciding what to do next.' }],
+      tasks: [
+        { t: 'Get your DD-214 and store copies safely', d: 'Several copies, and a scan in two places. You’ll need it for the VA, jobs and loans.' },
+        { t: 'Enroll in VA healthcare if you’re eligible', d: 'Do it right away, so there’s no gap in coverage.' },
+        { t: 'Decide on the GI Bill', d: 'You can apply for VA education benefits from six months before discharge.' },
+        { t: 'Compare the baselines', d: 'December next to October. One sentence on each change.' },
+        { t: 'Write a letter to the Count', d: 'To yourself, sealed, to be opened one year from now.' },
+        { t: 'Keep the Office ashore', d: 'The same Sunday Council, the same nine observances.' }
       ] }
   ];
 
   componentDidMount() {
     try {
-      const d = JSON.parse(localStorage.getItem(this.KEY) || '{}');
-      this.setState({ hw: d.hw || {}, office: d.office || {}, view: d.view != null ? d.view : null, theme: d.theme === 'light' ? 'light' : 'dark' });
+      const d = JSON.parse(localStorage.getItem(this.KEY) || 'null');
+      if (d) this.setState({ view: d.view != null ? d.view : null, theme: d.theme === 'light' ? 'light' : 'dark', weeks: d.weeks || {}, tasks: d.tasks || {}, custom: d.custom || {}, log: d.log || {}, rules: Array.isArray(d.rules) ? d.rules : null, sepDate: d.sepDate || '', budget: d.budget != null ? d.budget : 7 });
+      else { const old = JSON.parse(localStorage.getItem('montecarlo.faria.v1') || 'null'); if (old && old.theme) this.setState({ theme: old.theme === 'light' ? 'light' : 'dark' }); }
     } catch (e) {}
   }
 
-  toggleMcTheme = () => this.persist({ theme: this.state.theme === 'light' ? 'dark' : 'light' });
-
   persist(patch) {
     this.setState(patch, () => {
-      try { localStorage.setItem(this.KEY, JSON.stringify({ hw: this.state.hw, office: this.state.office, view: this.state.view, theme: this.state.theme })); } catch (e) {}
+      const s = this.state;
+      try { localStorage.setItem(this.KEY, JSON.stringify({ view: s.view, theme: s.theme, weeks: s.weeks, tasks: s.tasks, custom: s.custom, log: s.log, rules: s.rules, sepDate: s.sepDate, budget: s.budget })); } catch (e) {}
     });
   }
 
-  arrival() {
-    const d = new Date((this.props.arrivalDate || '2026-11-24') + 'T00:00:00');
-    return isNaN(d) ? new Date('2026-11-24T00:00:00') : d;
-  }
+  // ---- dates ----
   midnight(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  parse(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
   key(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  add(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  addMonths(d, n) { return new Date(d.getFullYear(), d.getMonth() + n, d.getDate()); }
+  monday(d) { const x = this.midnight(d); return this.add(x, -((x.getDay() + 6) % 7)); }
   fmt(d) { return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
-
-  currentLesson(start, today) {
-    const i = Math.floor((today - start) / this.DAY);
-    if (i < 0) return 0;
-    if (i >= 56) return 9;
-    return 1 + Math.floor(i / 7);
+  fmtY(d) { return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
+  sep() { return this.parse(this.state.sepDate) || this.parse(this.props.sepDate) || new Date(2027, 9, 31); }
+  spec(s) {
+    // 'sep-365' | 'sep-180..sep-90' | 'YYYY-MM-DD' -> { from, to }
+    const one = (x) => { if (/^sep-\d+$/.test(x)) return this.add(this.sep(), -Number(x.slice(4))); return this.parse(x); };
+    if (!s) return null;
+    const parts = s.split('..');
+    const from = one(parts[0]), to = parts[1] ? one(parts[1]) : from;
+    return from && to ? { from, to } : null;
+  }
+  chapterIndex(d) {
+    const y = d.getFullYear(), m = d.getMonth();
+    if (y < 2026 || (y === 2026 && m < 11)) return 0;
+    const i = this.CHAPTERS.findIndex((c) => c.months.some(([cy, cm]) => cy === y && cm === m));
+    return i >= 0 ? i : this.CHAPTERS.length - 1;
   }
 
-  lessonDone(i) {
-    return this.LESSONS[i].hw.every((_, j) => this.state.hw[i + '-' + j]);
+  // ---- tasks ----
+  tasksOf(i) {
+    const c = this.CHAPTERS[i];
+    return c.tasks.map((t, j) => ({ ...t, key: c.id + ':' + j, mine: false }))
+      .concat((this.state.custom[c.id] || []).map((t) => ({ t: t.t, key: c.id + ':c:' + t.id, mine: true, cid: t.id })));
+  }
+  chapterDone(i) { const ts = this.tasksOf(i); return ts.length > 0 && ts.every((t) => this.state.tasks[t.key]); }
+
+  // ---- week ----
+  weekKey(off) { return this.key(this.add(this.monday(new Date()), 7 * (off || 0))); }
+  weekData(k) { return this.state.weeks[k] || { c: {}, s: null }; }
+  keptOf(k) {
+    const w = this.weekData(k), b = Number(this.state.budget) || 0;
+    const n = this.OFFICE.filter((o) => (w.c[o.id] || 0) >= o.target).length;
+    const screenOk = w.s != null && w.s !== '' && Number(w.s) <= b;
+    return n + (screenOk ? 1 : 0);
+  }
+  bump(k, id, by) {
+    const w = this.weekData(k);
+    const c = { ...w.c, [id]: Math.max(0, (w.c[id] || 0) + by) };
+    this.persist({ weeks: { ...this.state.weeks, [k]: { ...w, c } } });
+  }
+  logDemon(id, kind) {
+    const k = this.weekKey(0), wk = { ...(this.state.log[k] || {}) };
+    const cur = { h: 0, x: 0, ...(wk[id] || {}) };
+    if (kind === 'undo') { if (cur.last) cur[cur.last] = Math.max(0, cur[cur.last] - 1); cur.last = null; }
+    else { cur[kind] = (cur[kind] || 0) + 1; cur.last = kind; }
+    wk[id] = cur;
+    this.persist({ log: { ...this.state.log, [k]: wk } });
   }
 
-  go = (e) => {
-    const v = e.currentTarget.dataset.view;
-    this.persist({ view: v });
-    if (this.scrollRef.current) this.scrollRef.current.scrollTop = 0;
+  // ---- handlers ----
+  go = (e) => { const v = e.currentTarget.dataset.view; this.persist({ view: v, taskDraft: '' }); if (this.scrollRef.current) this.scrollRef.current.scrollTop = 0; };
+  toggleMcTheme = () => this.persist({ theme: this.state.theme === 'light' ? 'dark' : 'light' });
+  prevWeek = () => this.setState({ wk: this.state.wk - 1 });
+  nextWeek = () => this.setState({ wk: Math.min(0, this.state.wk + 1) });
+  thisWeek = () => this.setState({ wk: 0 });
+  setScreens = (e) => {
+    const k = this.weekKey(this.state.wk), w = this.weekData(k), v = e.target.value;
+    this.persist({ weeks: { ...this.state.weeks, [k]: { ...w, s: v === '' ? null : Math.max(0, Number(v)) } } });
   };
-
-  toggleHw = (e) => {
-    const k = e.currentTarget.dataset.hw;
-    this.persist({ hw: { ...this.state.hw, [k]: !this.state.hw[k] } });
+  setSep = (e) => this.persist({ sepDate: e.target.value });
+  setTaskDraft = (e) => this.setState({ taskDraft: e.target.value });
+  taskKey = (e) => { if (e.key === 'Enter') this.addTask(); };
+  addTask = () => {
+    const t = (this.state.taskDraft || '').trim(); if (!t) return;
+    const v = this.state.view || this.CHAPTERS[this.chapterIndex(new Date())].id;
+    const list = (this.state.custom[v] || []).concat([{ id: Date.now().toString(36), t }]);
+    this.persist({ custom: { ...this.state.custom, [v]: list }, taskDraft: '' });
   };
-
-  toggleOffice = (e) => {
-    const id = e.currentTarget.dataset.office, tk = this.key(new Date());
-    const day = { ...(this.state.office[tk] || {}) };
-    day[id] = !day[id];
-    this.persist({ office: { ...this.state.office, [tk]: day } });
+  setRuleDraft = (e) => this.setState({ ruleDraft: e.target.value });
+  ruleKey = (e) => { if (e.key === 'Enter') this.addRule(); };
+  addRule = () => {
+    const t = (this.state.ruleDraft || '').trim(); if (!t) return;
+    this.persist({ rules: (this.state.rules || this.DEFAULT_RULES).concat([t]), ruleDraft: '' });
   };
 
   box(on) {
-    return 'flex:none;width:20px;height:20px;margin-top:3px;display:grid;place-items:center;border:1.5px solid ' + (on ? 'var(--mc-accent,#9c4a32)' : 'var(--mc-ink,#2f2a26)')
-      + ';border-radius:2px;background:' + (on ? 'var(--mc-accent,#9c4a32)' : 'transparent') + ';color:var(--mc-on-accent,#fff);font-size:13px;line-height:1;font-family:system-ui,sans-serif';
+    return 'flex:none;width:20px;height:20px;margin-top:3px;padding:0;display:grid;place-items:center;border:1.5px solid ' + (on ? 'var(--mc-accent,#9c4a32)' : 'var(--mc-ink,#2f2a26)')
+      + ';border-radius:2px;background:' + (on ? 'var(--mc-accent,#9c4a32)' : 'transparent') + ';color:var(--mc-on-accent,#fff);font-size:13px;line-height:1;font-family:system-ui,sans-serif;cursor:pointer';
+  }
+  nameStyle(on, size) {
+    return 'display:block;font-size:' + (size || 19) + 'px;font-weight:500;line-height:1.3;color:' + (on ? 'var(--mc-muted,#8a7f70)' : 'var(--mc-ink,#2f2a26)') + ';text-decoration:' + (on ? 'line-through' : 'none') + ';text-decoration-color:var(--mc-faint,#b9ad9b)';
   }
 
   renderVals() {
     const s = this.state, now = new Date(), today = this.midnight(now);
-    const arr = this.arrival(), start = new Date(arr.getTime() - 56 * this.DAY), depart = new Date(arr.getFullYear() - 1, arr.getMonth(), arr.getDate());
-    const cur = this.currentLesson(start, today);
-    const view = s.view == null ? 'L' + cur : s.view;
-    const daysLeft = Math.max(0, Math.ceil((arr - today) / this.DAY));
-    const pct = Math.min(1, Math.max(0, (now - depart) / (arr - depart)));
+    const sep = this.sep(), start = this.parse(this.START);
+    const curIdx = this.chapterIndex(today);
+    const view = s.view == null ? this.CHAPTERS[curIdx].id : s.view;
+    const daysLeft = Math.max(0, Math.ceil((sep - today) / this.DAY));
+    const pct = Math.min(1, Math.max(0, (today - start) / (sep - start)));
 
-    const done = [1, 2, 3, 4, 5, 6, 7, 8].filter((i) => this.lessonDone(i)).length;
-    const rIdx = done >= 8 ? 4 : Math.floor(done / 2);
-    const nextAt = [2, 4, 6, 8][rIdx];
+    const doneCount = this.CHAPTERS.filter((_, i) => this.chapterDone(i)).length;
+    const rIdx = doneCount >= 10 ? 4 : Math.min(3, Math.floor(doneCount / 2.5));
+    const nextAt = [3, 5, 8, 10][rIdx];
     const rankNext = rIdx >= 4 ? this.RANKS[4].note
-      : this.RANKS[rIdx].note + ' ' + (nextAt - done) + ' more lesson' + (nextAt - done === 1 ? '' : 's') + ' to ' + this.RANKS[rIdx + 1].name + '.';
+      : this.RANKS[rIdx].note + ' ' + (nextAt - doneCount) + ' more chapter' + (nextAt - doneCount === 1 ? '' : 's') + ' to ' + this.RANKS[rIdx + 1].name + '.';
 
     const navBase = 'display:flex;align-items:center;gap:4px;width:100%;padding:8px 10px;border:none;border-radius:3px;cursor:pointer;text-align:left;font-family:inherit;font-size:15.5px;';
     const navStyle = (on) => navBase + (on ? 'background:#ece4d4;color:#1d2a31' : 'background:transparent;color:#ece4d4');
+    const markStyle = (on, big) => 'flex:none;width:14px;text-align:center;font-size:' + (big ? '12px' : '8px') + ';color:' + (on ? '#9c4a32' : '#d9a08a');
 
-    const nav = this.LESSONS.map((l, i) => {
-      const on = view === 'L' + i, fin = this.lessonDone(i), isNow = i === cur;
-      return {
-        id: 'L' + i, num: i === 0 ? 'PRO' : i === 9 ? 'EPI' : this.NUMS[i], title: l.title,
-        style: navStyle(on),
-        mark: fin ? '\u2713' : isNow ? '\u25cf' : '',
-        markStyle: 'flex:none;width:14px;text-align:center;font-size:' + (fin ? '12px' : '8px') + ';color:' + (fin ? (on ? '#9c4a32' : '#d9a08a') : (on ? '#9c4a32' : '#d9a08a'))
-      };
+    const nav = this.CHAPTERS.map((c, i) => {
+      const on = view === c.id, fin = this.chapterDone(i);
+      return { id: c.id, num: c.num, title: c.title, style: navStyle(on), mark: fin ? '✓' : i === curIdx ? '●' : '', markStyle: markStyle(on, fin) };
     });
 
-    const tk = this.key(today), todayMap = s.office[tk] || {};
-    const officeDone = this.OFFICE.filter((o) => todayMap[o.id]).length;
+    // ---- office ----
+    const wk = this.weekKey(s.wk), wd = this.weekData(wk), wMon = this.parse(wk);
+    const kept = this.keptOf(wk), total = this.OFFICE.length + 1;
     const officeItems = this.OFFICE.map((o) => {
-      const on = !!todayMap[o.id];
-      return { ...o, box: this.box(on), tick: on ? '\u2713' : '',
-        nameStyle: 'font-size:19px;font-weight:500;color:' + (on ? 'var(--mc-muted,#8a7f70)' : 'var(--mc-ink,#2f2a26)') + ';text-decoration:' + (on ? 'line-through' : 'none') + ';text-decoration-color:var(--mc-faint,#b9ad9b)' };
+      const n = wd.c[o.id] || 0, on = n >= o.target;
+      return { ...o, count: n + ' / ' + o.target, box: this.box(on).replace(';cursor:pointer', ''), tick: on ? '✓' : '', nameStyle: this.nameStyle(on).replace('display:block;', ''),
+        plus: () => this.bump(wk, o.id, 1), minus: () => this.bump(wk, o.id, -1),
+        plusLabel: 'Add one to ' + o.name, minusLabel: 'Take one from ' + o.name };
     });
+    const budget = Number(s.budget) || 0, hrs = wd.s;
+    const screenOn = hrs != null && hrs !== '' && Number(hrs) <= budget;
+    const ratio = hrs == null || hrs === '' ? 0 : Math.min(1, Number(hrs) / Math.max(budget, 0.5));
+    const over = hrs != null && hrs !== '' && Number(hrs) > budget;
 
-    const frac = (d) => { const m = s.office[this.key(d)] || {}; return this.OFFICE.filter((o) => m[o.id]).length / this.OFFICE.length; };
+    const weeksTotal = Math.max(1, Math.round((this.monday(sep) - this.monday(start)) / (7 * this.DAY)) + 1);
+    const weekNo = Math.max(1, Math.round((wMon - this.monday(start)) / (7 * this.DAY)) + 1);
     const grid = [];
-    for (let i = 0; i < 56; i++) {
-      const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
-      const f = frac(d), isToday = this.key(d) === tk, future = d > today;
+    const thisMon = this.monday(today);
+    for (let i = 0; i < weeksTotal; i++) {
+      const m = this.add(this.monday(start), 7 * i), k = this.key(m), f = this.keptOf(k) / total;
+      const isNow = m.getTime() === thisMon.getTime(), future = m > thisMon;
       const bg = f === 0 ? 'transparent' : 'color-mix(in oklab, var(--mc-accent,#9c4a32) ' + Math.round(25 + f * 75) + '%, var(--mc-bg,#f5f1e9))';
-      grid.push({
-        label: this.fmt(d) + (f ? ' \u00b7 ' + Math.round(f * 7) + ' of 7' : ''),
-        style: 'display:block;aspect-ratio:1;border-radius:50%;background:' + bg + ';border:1px solid ' + (isToday ? 'var(--mc-ink,#2f2a26)' : future ? 'var(--mc-line,#d8cfbf)' : 'var(--mc-faint,#b9ad9b)')
-          + (isToday ? ';box-shadow:0 0 0 2px var(--mc-bg,#f5f1e9),0 0 0 3px var(--mc-ink,#2f2a26)' : '')
-      });
+      grid.push({ label: 'Week of ' + this.fmt(m) + (f ? ' · ' + this.keptOf(k) + ' of ' + total : ''),
+        style: 'display:block;aspect-ratio:1;border-radius:50%;background:' + bg + ';border:1px solid ' + (isNow ? 'var(--mc-ink,#2f2a26)' : future ? 'var(--mc-line,#d8cfbf)' : 'var(--mc-faint,#b9ad9b)')
+          + (isNow ? ';box-shadow:0 0 0 2px var(--mc-bg,#f5f1e9),0 0 0 3px var(--mc-ink,#2f2a26)' : '') });
     }
-    let streak = 0, d = new Date(today);
-    if (frac(d) < 1) d.setDate(d.getDate() - 1);
-    while (frac(d) === 1) { streak++; d.setDate(d.getDate() - 1); }
+    let streak = 0, m = thisMon;
+    if (this.keptOf(this.key(m)) < 7) m = this.add(m, -7);
+    while (m >= this.monday(start) && this.keptOf(this.key(m)) >= 7) { streak++; m = this.add(m, -7); }
 
-    const portNav = this.PORTS.map((p, i) => {
-      const on = view === 'P' + i, fin = p.hw.every((_, j) => s.hw['P' + i + '-' + j]);
-      return { id: 'P' + i, num: ['DG', 'PK', 'GU'][i], title: p.place, style: navStyle(on), mark: fin ? '\u2713' : '',
-        markStyle: 'flex:none;width:14px;text-align:center;font-size:12px;color:' + (on ? '#9c4a32' : '#d9a08a') };
+    // ---- deadlines ----
+    const DL = [
+      { t: 'TAP: initial and pre-separation counseling', d: 'Required to begin no later than 365 days before separation. If this date has passed, book it now.', date: this.add(sep, -365), late: 'LATE · ACT NOW' },
+      { t: 'Navy refractive surgery: last eligible date', d: 'The current instruction requires at least six months on active duty after the surgery date. Confirm with the clinic, and leave room for recovery before SkillBridge.', date: this.addMonths(sep, -6) },
+      { t: 'GI Bill: applications open', d: 'You can apply for VA education benefits from six months before discharge.', date: this.addMonths(sep, -6) },
+      { t: 'SkillBridge: earliest start', d: 'SkillBridge runs during your last 180 days of service, with command approval.', date: this.add(sep, -180) },
+      { t: 'VA pre-discharge (BDD) claim: window opens', d: 'File between 180 and 90 days before separation, as close to 180 as you can. Ask your counselor how terminal leave affects the count.', date: this.add(sep, -180) },
+      { t: 'VA pre-discharge (BDD) claim: window closes', d: 'After this you can still file, but as a standard claim.', date: this.add(sep, -90) },
+      { t: 'Separation health assessment', d: 'The final medical and dental exam, no later than 90 days before separation.', date: this.add(sep, -90) },
+      { t: 'TAP Capstone', d: 'Your command verifies your transition plan, no later than 90 days before separation.', date: this.add(sep, -90) },
+      { t: 'Separation', d: 'Officially out. Wait and hope.', date: sep }
+    ].sort((a, b) => a.date - b.date);
+    const deadlines = DL.map((x) => {
+      const days = Math.round((x.date - today) / this.DAY);
+      const status = days < 0 ? (x.late || 'PASSED') : days === 0 ? 'TODAY' : days === 1 ? 'TOMORROW' : days <= 60 ? 'IN ' + days + ' DAYS' : 'IN ' + Math.round(days / 30.4) + ' MONTHS';
+      const hot = (days < 0 && x.late) || (days >= 0 && days <= 30);
+      return { t: x.t, d: x.d, date: this.fmtY(x.date), status,
+        statusStyle: 'margin-top:4px;font-family:\'IBM Plex Mono\',monospace;font-size:10px;letter-spacing:.8px;color:' + (hot ? 'var(--mc-accent,#9c4a32)' : days < 0 ? 'var(--mc-faint,#b9ad9b)' : 'var(--mc-muted,#8a7f70)') };
     });
-    const wk = this.LESSONS[Math.min(Math.max(cur, 1), 8)];
-    const idx = view.charAt(0) === 'L' ? Number(view.slice(1)) : -1;
-    let L = null;
+    const soonDL = DL.some((x) => { const d = Math.round((x.date - today) / this.DAY); return d >= 0 && d <= 30; });
+
+    // ---- coming up (office) ----
+    const soon = [];
+    this.CHAPTERS.forEach((c, i) => this.tasksOf(i).forEach((t) => {
+      if (s.tasks[t.key] || !t.due) return;
+      const r = this.spec(t.due); if (!r) return;
+      const lead = Math.round((r.from - today) / this.DAY), end = Math.round((r.to - today) / this.DAY);
+      if (lead > 21) return;
+      const overdue = end < 0;
+      soon.push({ t: t.t, when: overdue ? 'OVERDUE' : lead <= 0 && r.from !== r.to ? 'OPEN NOW' : this.fmt(r.from).toUpperCase(), sortKey: r.from.getTime(), view: c.id, where: c.num,
+        whenStyle: 'flex:none;width:86px;font-family:\'IBM Plex Mono\',monospace;font-size:10.5px;letter-spacing:.8px;color:' + (overdue ? 'var(--mc-accent,#9c4a32)' : 'var(--mc-muted,#8a7f70)') });
+    }));
+    soon.sort((a, b) => a.sortKey - b.sortKey);
+
+    // ---- the three ----
+    const lk = this.weekKey(0), lw = s.log[lk] || {};
+    let heldWeek = 0, lostWeek = 0;
+    const demons = this.DEMONS.map((d) => {
+      const c = { h: 0, x: 0, ...(lw[d.id] || {}) };
+      heldWeek += c.h; lostWeek += c.x;
+      const all = Object.values(s.log).reduce((n, w) => n + ((w[d.id] && w[d.id].h) || 0), 0);
+      return { ...d, tally: 'THIS WEEK · HELD ' + c.h + ' · LOST ' + c.x + ' · HELD ALL TIME ' + all,
+        held: () => this.logDemon(d.id, 'h'), struck: () => this.logDemon(d.id, 'x'), undo: () => this.logDemon(d.id, 'undo'), canUndo: !!c.last };
+    });
+    const ruleList = s.rules || this.DEFAULT_RULES;
+    const rules = ruleList.map((t, i) => ({ t, removeLabel: 'Remove rule: ' + t, remove: () => this.persist({ rules: ruleList.filter((_, j) => j !== i) }) }));
+
+    // ---- chapter ----
+    const idx = this.CHAPTERS.findIndex((c) => c.id === view);
+    let C = null;
     if (idx >= 0) {
-      const l = this.LESSONS[idx];
-      const ws = new Date(start.getTime() + (idx - 1) * 7 * this.DAY), we = new Date(ws.getTime() + 6 * this.DAY);
-      const kick = idx === 0 ? 'PROLOGUE \u00b7 BEFORE ' + this.fmt(start).toUpperCase()
-        : idx === 9 ? 'EPILOGUE \u00b7 ' + this.fmt(arr).toUpperCase()
-        : 'LESSON ' + this.NUMS[idx] + ' \u00b7 ' + (this.fmt(ws) + ' \u2013 ' + this.fmt(we)).toUpperCase();
-      const hw = l.hw.map((h, j) => {
-        const k = idx + '-' + j, on = !!s.hw[k];
-        return { ...h, key: k, box: this.box(on), tick: on ? '\u2713' : '',
-          titleStyle: 'display:block;font-size:19px;font-weight:500;line-height:1.3;color:' + (on ? 'var(--mc-muted,#8a7f70)' : 'var(--mc-ink,#2f2a26)') + ';text-decoration:' + (on ? 'line-through' : 'none') + ';text-decoration-color:var(--mc-faint,#b9ad9b)' };
+      const c = this.CHAPTERS[idx], ts = this.tasksOf(idx);
+      const tasks = ts.map((t) => {
+        const on = !!s.tasks[t.key], r = this.spec(t.due);
+        let due = '', dueHot = false;
+        if (r) {
+          const endPast = r.to < today;
+          due = r.from.getTime() !== r.to.getTime() ? 'WINDOW ' + (this.fmt(r.from) + ' – ' + this.fmt(r.to)).toUpperCase() : (endPast && !on ? 'OVERDUE · ' : 'DUE ') + this.fmtY(r.to).toUpperCase();
+          dueHot = !on && (endPast || Math.round((r.from - today) / this.DAY) <= 21);
+        }
+        return { t: t.t, d: t.d || '', on, tick: on ? '✓' : '', box: this.box(on), titleStyle: this.nameStyle(on).replace('display:block;', ''),
+          aria: (on ? 'Mark not done: ' : 'Mark done: ') + t.t, due,
+          dueStyle: 'font-family:\'IBM Plex Mono\',monospace;font-size:10px;letter-spacing:.8px;color:' + (dueHot ? 'var(--mc-accent,#9c4a32)' : 'var(--mc-muted,#8a7f70)'),
+          toggle: () => this.persist({ tasks: { ...s.tasks, [t.key]: !on } }),
+          mine: t.mine, removeLabel: 'Remove order: ' + t.t,
+          remove: () => { const list = (s.custom[c.id] || []).filter((x) => x.id !== t.cid); const tk = { ...s.tasks }; delete tk[t.key]; this.persist({ custom: { ...s.custom, [c.id]: list }, tasks: tk }); } };
       });
-      L = { ...l, kicker: kick, isNow: idx === cur, hw, hwHead: 'HOMEWORK \u00b7 DUE THE SEVENTH DAY',
-        hwCount: hw.filter((h) => s.hw[h.key]).length + ' OF ' + hw.length,
-        hasPrev: idx > 0, prevId: 'L' + (idx - 1), prevTitle: idx > 0 ? this.LESSONS[idx - 1].title : '',
-        hasNext: idx < 9, nextId: 'L' + (idx + 1), nextTitle: idx < 9 ? this.LESSONS[idx + 1].title : '' };
+      C = { ...c, kicker: 'CHAPTER ' + this.ROMAN[idx] + ' · ' + c.label, isNow: idx === curIdx, tasks,
+        count: tasks.filter((t) => t.on).length + ' OF ' + tasks.length,
+        hasPrev: idx > 0, prevId: idx > 0 ? this.CHAPTERS[idx - 1].id : '', prevTitle: idx > 0 ? this.CHAPTERS[idx - 1].title : '',
+        hasNext: idx < this.CHAPTERS.length - 1, nextId: idx < this.CHAPTERS.length - 1 ? this.CHAPTERS[idx + 1].id : '', nextTitle: idx < this.CHAPTERS.length - 1 ? this.CHAPTERS[idx + 1].title : '' };
     }
-    const pIdx = view.charAt(0) === 'P' ? Number(view.slice(1)) : -1;
-    if (pIdx >= 0 && this.PORTS[pIdx]) {
-      const p = this.PORTS[pIdx];
-      const hw = p.hw.map((h, j) => {
-        const k = 'P' + pIdx + '-' + j, on = !!s.hw[k];
-        return { ...h, key: k, box: this.box(on), tick: on ? '\u2713' : '',
-          titleStyle: 'display:block;font-size:19px;font-weight:500;line-height:1.3;color:' + (on ? 'var(--mc-muted,#8a7f70)' : 'var(--mc-ink,#2f2a26)') + ';text-decoration:' + (on ? 'line-through' : 'none') + ';text-decoration-color:var(--mc-faint,#b9ad9b)' };
-      });
-      L = { ...p, kicker: 'PORT CALL ' + (pIdx + 1) + ' OF 3 \u00b7 ' + p.place.toUpperCase(), isNow: false, hw,
-        hwHead: 'SHORE ASSIGNMENT \u00b7 DUE AT SEA AND ANCHOR',
-        hwCount: hw.filter((h) => s.hw[h.key]).length + ' OF ' + hw.length,
-        hasPrev: pIdx > 0, prevId: 'P' + (pIdx - 1), prevTitle: pIdx > 0 ? this.PORTS[pIdx - 1].place : '',
-        hasNext: pIdx < 2, nextId: 'P' + (pIdx + 1), nextTitle: pIdx < 2 ? this.PORTS[pIdx + 1].place : '' };
-    }
+    const mc = this.CHAPTERS[curIdx];
+    const weekEnd = this.add(wMon, 6);
 
     return {
-      mcTheme: this.state.theme === 'light' ? 'light' : 'dark', toggleMcTheme: this.toggleMcTheme,
-      mcThemeLabel: this.state.theme === 'light' ? '☾ DARK' : '☀ LIGHT', mcThemeAria: this.state.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode',
-      scrollRef: this.scrollRef, go: this.go, toggleHw: this.toggleHw, toggleOffice: this.toggleOffice,
-      daysLeft, daysLeftLabel: daysLeft === 0 ? 'Home port' : daysLeft === 1 ? 'day to home port' : 'days to home port',
+      mcTheme: s.theme === 'light' ? 'light' : 'dark', toggleMcTheme: this.toggleMcTheme,
+      mcRootStyle: (s.theme === 'light' ? this.LIGHT : this.DARK) + this.ROOT,
+      mcThemeLabel: s.theme === 'light' ? '☾ DARK' : '☀ LIGHT', mcThemeAria: s.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode',
+      scrollRef: this.scrollRef, go: this.go,
+      daysLeft, daysLeftLabel: daysLeft === 0 ? 'Ashore' : daysLeft === 1 ? 'day to the shore' : 'days to the shore',
       voyageBar: 'height:100%;width:' + (pct * 100).toFixed(1) + '%;background:#d9a08a',
-      voyagePctLabel: Math.round(pct * 100) + '% OF THE YEAR',
-      arrivalLabel: arr.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase(),
+      voyagePctLabel: Math.round(pct * 100) + '% OF THE WAY',
+      arrivalLabel: sep.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase(),
       rankName: this.RANKS[rIdx].name, rankNext,
-      rankPips: [1, 2, 3, 4, 5, 6, 7, 8].map((i) => ({ style: 'flex:1;height:5px;border-radius:1px;background:' + (this.lessonDone(i) ? '#d9a08a' : 'rgba(236,228,212,.16)') })),
-      nav, portNav, officeNav: navStyle(view === 'office'), officeCount: officeDone + '/7',
-      isOffice: view === 'office', isLesson: !!L, L: L || { paras: [], reading: [], practice: [], hw: [] },
-      todayKicker: now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }).toUpperCase() + ' \u00b7 ' + officeDone + ' OF 7 KEPT',
-      officeItems, grid, streakLabel: streak === 0 ? 'NO STREAK YET' : streak + ' DAY' + (streak === 1 ? '' : 'S') + ' KEPT IN FULL',
-      weekMaxim: wk.maxim, weekMaximBy: wk.maximBy
+      rankPips: this.CHAPTERS.map((_, i) => ({ style: 'flex:1;height:5px;border-radius:1px;background:' + (this.chapterDone(i) ? '#d9a08a' : 'rgba(236,228,212,.16)') })),
+      nav, officeNav: navStyle(view === 'office'), threeNav: navStyle(view === 'three'), datesNav: navStyle(view === 'dates'),
+      officeCount: this.keptOf(this.weekKey(0)) + '/' + total, threeCount: heldWeek + lostWeek ? heldWeek + '/' + (heldWeek + lostWeek) : '',
+      datesMark: soonDL ? '●' : '', datesMarkStyle: markStyle(view === 'dates', false),
+
+      isOffice: view === 'office', isThree: view === 'three', isDates: view === 'dates', isChapter: !!C,
+      C: C || { paras: [], tasks: [], reading: [], films: [] },
+
+      weekKicker: 'WEEK ' + weekNo + ' OF ' + weeksTotal + ' · ' + kept + ' OF ' + total + ' KEPT',
+      weekRange: this.fmt(wMon) + ' – ' + this.fmt(weekEnd), notThisWeek: s.wk !== 0,
+      prevWeek: this.prevWeek, nextWeek: this.nextWeek, thisWeek: this.thisWeek,
+      officeItems,
+      screenHours: hrs == null ? '' : hrs, setScreens: this.setScreens,
+      screenBox: this.box(screenOn).replace(';cursor:pointer', ''), screenTick: screenOn ? '✓' : '', screenNameStyle: this.nameStyle(screenOn).replace('display:block;', ''),
+      screenBudgetLabel: 'BUDGET ' + budget + ' HRS',
+      screenBar: 'display:block;height:100%;width:' + (ratio * 100).toFixed(0) + '%;background:' + (over ? '#c0563a' : 'var(--mc-accent,#9c4a32)'),
+      hasSoon: soon.length > 0, soon: soon.slice(0, 6),
+      monthMaxim: mc.maxim, monthMaximBy: mc.maximBy,
+      grid, streakLabel: streak === 0 ? 'NO STREAK YET · 7 OF 9 KEEPS A WEEK' : streak + ' WEEK' + (streak === 1 ? '' : 'S') + ' KEPT IN A ROW',
+
+      threeKicker: 'THIS WEEK · HELD ' + heldWeek + ' · LOST ' + lostWeek,
+      demons, rules, ruleDraft: s.ruleDraft, setRuleDraft: this.setRuleDraft, ruleKey: this.ruleKey, addRule: this.addRule,
+
+      sepDate: this.key(sep), setSep: this.setSep, sepNote: s.sepDate || this.props.sepDate ? '' : 'A placeholder until you set your exact day.',
+      deadlines,
+
+      taskDraft: s.taskDraft, setTaskDraft: this.setTaskDraft, taskKey: this.taskKey, addTask: this.addTask
     };
   }
 }

@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanpo 散歩</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{
+  --paper:#f1eee7; --paper2:#e8e3d8; --card:#faf8f3; --ink:#22262a; --ink2:#525a61; --ink3:#7d858b; --line:#d6d0c3; --line2:#c4bdae;
+  --sea:#2f6f73; --sea-ink:#f4fbfb; --rust:#b4432b; --ok:#4f7a3a;
+  --serif:'Shippori Mincho',Georgia,serif; --sans:'Zen Kaku Gothic New',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --paper:#171a1c; --paper2:#202427; --card:#1f2326; --ink:#e7e4dc; --ink2:#bdb8ad; --ink3:#8e938f; --line:#33393d; --line2:#424a4f;
+  --sea:#7cc0c3; --sea-ink:#0f1a1b; --rust:#e48f73; --ok:#a5c58b;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+.app{display:flex;height:100%;min-height:0}
+.panel{flex:none;width:400px;display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--paper);min-height:0}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:18px 20px 10px}
+.brand b{font-family:var(--serif);font-size:28px;font-weight:700;letter-spacing:2px;color:var(--sea)}
+.brand span{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--ink3)}
+.brand button{border:1px solid var(--line2);background:transparent;border-radius:999px;padding:3px 10px;font-family:var(--mono);font-size:10px;letter-spacing:1px}
+.tabs{display:flex;gap:2px;padding:0 12px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{border:0;background:transparent;padding:9px 10px;font-size:13.5px;color:var(--ink2);border-bottom:2px solid transparent;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--sea);font-weight:500}
+.scroll{flex:1;min-height:0;overflow-y:auto;padding:16px 20px 40px}
+.map{flex:1;min-width:0;position:relative}
+#map{position:absolute;inset:0;background:var(--paper2)}
+.mapnote{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:500;background:var(--ink);color:var(--paper);padding:7px 14px;border-radius:999px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center}
+.mapnote button{border:0;background:rgba(255,255,255,.18);color:inherit;border-radius:999px;padding:2px 10px;font-size:12px}
+.nomap{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;color:var(--ink2)}
+h2{font-family:var(--serif);font-weight:600;font-size:22px;margin:0 0 4px;line-height:1.25}
+h3{font-family:var(--serif);font-weight:600;font-size:17px;margin:20px 0 6px}
+.lbl{font-family:var(--mono);font-size:10px;letter-spacing:1.6px;color:var(--ink3);text-transform:uppercase}
+.muted{color:var(--ink2)} .faint{color:var(--ink3)}
+.btn{border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:6px 13px;font-size:13px}
+.btn:hover{border-color:var(--ink3)}
+.btn.pri{background:var(--sea);border-color:var(--sea);color:var(--sea-ink);font-weight:500}
+.btn.sm{padding:3px 10px;font-size:12px}
+.btn.warn{color:var(--rust);border-color:var(--rust)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.in{width:100%;background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:7px 10px;min-width:0}
+textarea.in{resize:vertical}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:10px}
+.walk{display:block;width:100%;text-align:left;color:inherit}
+.walk:hover{border-color:var(--ink3)}
+.walk b{font-family:var(--serif);font-size:18px;font-weight:600}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;border:1px solid var(--line2);font-size:11.5px;color:var(--ink2);margin-right:4px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:7px;border:1.5px solid rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+ol.stops{list-style:none;margin:8px 0 0;padding:0;counter-reset:s}
+ol.stops li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+ol.stops li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--sea);color:var(--sea-ink);font-family:var(--mono);font-size:11px;display:grid;place-items:center;margin-top:1px}
+.stopname{flex:1;min-width:0}
+.stopname button{border:0;background:none;padding:0;text-align:left;font-weight:500;color:var(--ink)}
+.stopname small{display:block;color:var(--ink2);font-size:12.5px;line-height:1.4}
+.x{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line2);background:transparent;line-height:1;font-size:13px;color:var(--ink2)}
+.q{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.q input{margin-top:4px;width:16px;height:16px;accent-color:var(--sea);flex:none}
+.q span{flex:1}
+.q.done span{color:var(--ink3);text-decoration:line-through}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.chip{border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:3px 10px;font-size:12px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.way li{margin:0 0 12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:999px;font-size:13px;z-index:900}
+.leaflet-container{font-family:var(--sans)}
+.pin{width:16px;height:16px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.pin.on{width:22px;height:22px;border-width:3px}
+.num{background:var(--sea);color:var(--sea-ink);font-family:var(--mono);font-size:11px;font-weight:500;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.leaflet-popup-content{margin:10px 12px;font-size:13px;line-height:1.45}
+.leaflet-popup-content b{font-size:14px}
+#card{display:none}
+@media print{
+  body{background:#fff;color:#000}
+  .app,.toast{display:none !important}
+  #card{display:block;font-family:Georgia,serif;padding:0 8mm}
+  #card h1{font-size:22pt;margin:0 0 2mm} #card .k{font-family:monospace;font-size:8pt;letter-spacing:2px;color:#555}
+  #card ol{padding-left:6mm} #card li{margin:2mm 0} #card .box{display:inline-block;width:3mm;height:3mm;border:1px solid #000;margin-right:2mm}
+  #card .lines{border-bottom:1px solid #999;height:8mm}
+}
+@media (max-width:800px){
+  .app{flex-direction:column-reverse}
+  .panel{width:auto;height:56%;border-right:0;border-top:1px solid var(--line)}
+  .map{height:44%;flex:none}
+}
+</style>
+<script src="sanpo-data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+</head>
+<body>
+<div class="app">
+  <section class="panel" aria-label="Walks">
+    <div class="brand"><div><b>散歩</b> <span>SANPO · WALKS</span></div><button id="theme" type="button">DARK</button></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="scroll" id="side"></div>
+  </section>
+  <section class="map" aria-label="Map"><div id="map"></div><div id="mapnote"></div></section>
+</div>
+<div id="card" aria-hidden="true"></div>
+<script>
+(function () {
+'use strict';
+const TYPES = window.SANPO_TYPES, KEY = 'sanpo.v1';
+const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const clone = (o) => JSON.parse(JSON.stringify(o));
+
+// ---------- state ----------
+const seed = () => ({ v: 1, theme: 'light', places: clone(window.SANPO_PLACES), routes: clone(window.SANPO_ROUTES).map((r) => ({ ...r, quests: r.quests.map((t) => ({ id: uid(), t, done: false })), hotels: r.hotels || [] })), loose: [], journal: [], kit: {} });
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { S = null; }
+if (!S || !S.v) S = seed();
+const UI = { tab: 'walks', route: null, editing: false, adding: false, filter: 'all', newPlace: null, toast: '' };
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+const place = (id) => S.places.find((p) => p.id === id);
+const route = (id) => S.routes.find((r) => r.id === id);
+
+// ---------- distance ----------
+function hav(a, b) { const R = 3958.8, t = Math.PI / 180, dLa = (b.lat - a.lat) * t, dLo = (b.lng - a.lng) * t; const h = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * t) * Math.cos(b.lat * t) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
+function miles(r) {
+  let d = 0; const ps = r.stops.map(place).filter(Boolean);
+  for (let i = 1; i < ps.length; i++) { if (ps[i - 1].type === 'transit' && ps[i].type === 'transit') continue; d += hav(ps[i - 1], ps[i]); }
+  return d * 1.3; // streets are longer than straight lines
+}
+const fmtMi = (m) => (m < 10 ? m.toFixed(1) : Math.round(m)) + ' mi';
+const hours = (m) => { const h = m / 2.8; return h < 1 ? Math.round(h * 60) + ' min' : (Math.round(h * 2) / 2) + ' h'; };
+
+// ---------- map ----------
+let map = null, layer = null, line = null;
+function initMap() {
+  if (!window.L) { document.getElementById('map').innerHTML = '<div class="nomap">The map couldn’t load here (it needs the internet).<br>Everything else still works.</div>'; return; }
+  map = L.map('map', { zoomControl: true, attributionControl: true }).setView([32.745, -117.17], 13);
+  tiles();
+  layer = L.layerGroup().addTo(map);
+  map.on('click', (e) => {
+    if (!UI.adding) return;
+    UI.newPlace = { name: '', type: UI.editing ? 'view' : 'cafe', note: '', lat: +e.latlng.lat.toFixed(5), lng: +e.latlng.lng.toFixed(5) };
+    UI.adding = false; render();
+  });
+}
+let tileLayer = null;
+function tiles() {
+  if (!map) return;
+  if (tileLayer) map.removeLayer(tileLayer);
+  const style = S.theme === 'dark' ? 'dark_all' : 'rastertiles/voyager';
+  tileLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/' + style + '/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd', attribution: '&copy; OpenStreetMap contributors &copy; CARTO' }).addTo(map);
+}
+function drawMap(fit) {
+  if (!map) return;
+  layer.clearLayers();
+  const r = UI.route && route(UI.route);
+  const order = r ? r.stops : [];
+  const show = S.places.filter((p) => UI.filter === 'all' || p.type === UI.filter || order.includes(p.id));
+  for (const p of show) {
+    const idx = order.indexOf(p.id);
+    const icon = idx >= 0
+      ? L.divIcon({ className: '', html: '<div class="num">' + (idx + 1) + '</div>', iconSize: [22, 22], iconAnchor: [11, 11] })
+      : L.divIcon({ className: '', html: '<div class="pin" style="background:' + (TYPES[p.type] || TYPES.view).color + ';opacity:' + (r ? .55 : 1) + '"></div>', iconSize: [16, 16], iconAnchor: [8, 8] });
+    const m = L.marker([p.lat, p.lng], { icon, draggable: true, title: p.name, keyboard: true }).addTo(layer);
+    m.bindPopup('<b>' + esc(p.name) + '</b><br><span style="color:#777">' + esc((TYPES[p.type] || {}).label || '') + '</span>' + (p.note ? '<br>' + esc(p.note) : ''));
+    m.on('click', () => {
+      if (UI.editing && r) { r.stops.push(p.id); save(); render(); toast('Added ' + p.name + ' as stop ' + r.stops.length + '.'); }
+    });
+    m.on('dragend', (e) => { const ll = e.target.getLatLng(); p.lat = +ll.lat.toFixed(5); p.lng = +ll.lng.toFixed(5); save(); render(); toast('Moved ' + p.name + '.'); });
+  }
+  if (r) {
+    const pts = r.stops.map(place).filter(Boolean).map((p) => [p.lat, p.lng]);
+    if (pts.length > 1) line = L.polyline(pts, { color: getComputedStyle(document.documentElement).getPropertyValue('--sea').trim() || '#2f6f73', weight: 3, dashArray: '6 7', opacity: .9 }).addTo(layer);
+    if (fit && pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.25), { maxZoom: 15 });
+  } else if (fit) map.setView([32.745, -117.17], 13);
+}
+
+// ---------- render ----------
+const side = document.getElementById('side');
+function render(fit) {
+  document.documentElement.setAttribute('data-theme', S.theme === 'dark' ? 'dark' : 'light');
+  document.getElementById('theme').textContent = S.theme === 'dark' ? 'LIGHT' : 'DARK';
+  const tabs = [['walks', 'Walks'], ['places', 'Places'], ['quests', 'Sidequests'], ['way', 'The Way'], ['journal', 'Journal']];
+  document.getElementById('tabs').innerHTML = tabs.map(([id, l]) => '<button class="tab" role="tab" data-act="tab" data-v="' + id + '" aria-selected="' + (UI.tab === id) + '">' + l + '</button>').join('');
+  side.innerHTML = UI.newPlace ? newPlaceView() : UI.tab === 'places' ? placesView() : UI.tab === 'quests' ? questsView() : UI.tab === 'way' ? wayView() : UI.tab === 'journal' ? journalView() : (UI.route ? routeView() : walksView());
+  const note = document.getElementById('mapnote');
+  note.innerHTML = UI.adding ? '<div class="mapnote">Click the map to drop a new place <button data-act="canceladd">Cancel</button></div>'
+    : UI.editing ? '<div class="mapnote">Click a pin to add it as the next stop <button data-act="doneedit">Done</button></div>' : '';
+  drawMap(fit);
+  if (UI.toast) { let t = document.querySelector('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } t.textContent = UI.toast; }
+  else { const t = document.querySelector('.toast'); if (t) t.remove(); }
+}
+function toast(m) { UI.toast = m; render(); clearTimeout(toast.t); toast.t = setTimeout(() => { UI.toast = ''; const t = document.querySelector('.toast'); if (t) t.remove(); }, 2600); }
+
+function walksView() {
+  const walked = (id) => S.journal.filter((j) => j.route === id).length;
+  return '<h2>Walks from Hillcrest</h2><p class="muted" style="margin:0 0 14px">Long, slow, phone-free walks to places where you can sit and read. Open one to see it on the map, edit its stops, and print a card to carry instead of your phone.</p>' +
+    S.routes.map((r) => { const m = miles(r); return '<button class="card walk" data-act="open" data-id="' + r.id + '"><b>' + esc(r.name) + '</b><div style="margin:4px 0 6px"><span class="pill">' + esc(r.kind || 'Walk') + '</span><span class="pill">≈ ' + fmtMi(m) + '</span><span class="pill">' + r.stops.length + ' stops</span>' + (walked(r.id) ? '<span class="pill" style="color:var(--ok);border-color:var(--ok)">walked ' + walked(r.id) + '×</span>' : '') + '</div><div class="muted" style="font-size:13.5px;line-height:1.45">' + esc(r.blurb || '') + '</div></button>'; }).join('') +
+    '<div class="row" style="margin-top:6px"><button class="btn pri" data-act="newroute">+ New walk</button><button class="btn" data-act="export">Back up</button><label class="btn" style="position:relative">Restore<input type="file" accept="application/json" data-act="import" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label></div>';
+}
+
+function routeView() {
+  const r = route(UI.route); if (!r) { UI.route = null; return walksView(); }
+  const m = miles(r);
+  const hotels = (r.hotels || []).map(place).filter(Boolean);
+  const qs = r.quests || [];
+  return '<button class="btn sm" data-act="back">← All walks</button>' +
+    '<div style="margin-top:12px">' + (UI.editing ? '<input class="in" data-act="rname" value="' + esc(r.name) + '" aria-label="Walk name" style="font-family:var(--serif);font-size:20px">' : '<h2>' + esc(r.name) + '</h2>') + '</div>' +
+    '<div style="margin:6px 0 8px"><span class="pill">' + esc(r.kind || 'Walk') + '</span><span class="pill">≈ ' + fmtMi(m) + ' on foot</span><span class="pill">≈ ' + hours(m) + ' walking</span></div>' +
+    (UI.editing ? '<textarea class="in" rows="3" data-act="rblurb" aria-label="Description">' + esc(r.blurb || '') + '</textarea><select class="in" data-act="rkind" style="margin-top:6px" aria-label="Length">' + ['Half day', 'Day', 'Weekend'].map((k) => '<option' + (k === r.kind ? ' selected' : '') + '>' + k + '</option>').join('') + '</select>' : '<p class="muted" style="margin:0">' + esc(r.blurb || '') + '</p>') +
+    '<div class="row" style="margin-top:12px">' + (UI.editing ? '<button class="btn pri" data-act="doneedit">Done editing</button><button class="btn" data-act="addplace">+ New place on map</button>' : '<button class="btn pri" data-act="edit">Edit stops</button><button class="btn" data-act="print">Print walk card</button><button class="btn" data-act="walked">Mark walked</button>') + '</div>' +
+    '<h3>Stops</h3>' + (r.stops.length ? '<ol class="stops">' + r.stops.map((id, i) => { const p = place(id); if (!p) return ''; return '<li><span class="stopname"><button data-act="fly" data-id="' + p.id + '"><span class="dot" style="background:' + (TYPES[p.type] || TYPES.view).color + '"></span>' + esc(p.name) + '</button><small>' + esc(p.note || '') + '</small></span>' + (UI.editing ? '<button class="x" data-act="up" data-i="' + i + '" aria-label="Move up">↑</button><button class="x" data-act="down" data-i="' + i + '" aria-label="Move down">↓</button><button class="x" data-act="rmstop" data-i="' + i + '" aria-label="Remove stop">×</button>' : '') + '</li>'; }).join('') + '</ol>' : '<p class="faint">No stops yet. Click Edit stops, then click pins on the map.</p>') +
+    '<p class="faint" style="font-size:12px;margin:6px 0 0">Distances follow straight lines between stops plus a margin for streets, so treat them as estimates. The ferry and trolley legs aren’t counted.</p>' +
+    (hotels.length || UI.editing ? '<h3>Overnight</h3>' + hotels.map((h) => '<div class="q" style="border:0;padding:4px 0"><span><span class="dot" style="background:' + TYPES.hotel.color + '"></span><b style="font-weight:500">' + esc(h.name) + '</b><br><small class="muted">' + esc(h.note || '') + '</small></span>' + (UI.editing ? '<button class="x" data-act="rmhotel" data-id="' + h.id + '" aria-label="Remove hotel">×</button>' : '') + '</div>').join('') +
+      (UI.editing ? '<select class="in" data-act="addhotel" aria-label="Add a hotel"><option value="">+ Add an overnight option…</option>' + S.places.filter((p) => p.type === 'hotel' && !(r.hotels || []).includes(p.id)).map((p) => '<option value="' + p.id + '">' + esc(p.name) + '</option>').join('') + '</select>' : '') : '') +
+    '<h3>Sidequests</h3>' + qs.map((q) => '<label class="q' + (q.done ? ' done' : '') + '"><input type="checkbox" data-act="quest" data-id="' + q.id + '"' + (q.done ? ' checked' : '') + '><span>' + esc(q.t) + '</span><button class="x" data-act="rmquest" data-id="' + q.id + '" aria-label="Remove sidequest">×</button></label>').join('') +
+    '<div class="row" style="margin-top:8px;flex-wrap:nowrap"><input class="in" id="qnew" placeholder="Add a sidequest" aria-label="New sidequest"><button class="btn" data-act="addquest">Add</button></div>' +
+    (UI.editing ? '<div style="margin-top:22px"><button class="btn warn" data-act="delroute">' + (UI.confirm === 'route' ? 'Tap again to delete this walk' : 'Delete this walk') + '</button></div>' : '');
+}
+
+function placesView() {
+  const list = S.places.filter((p) => UI.filter === 'all' || p.type === UI.filter).sort((a, b) => a.name.localeCompare(b.name));
+  return '<h2>Places</h2><p class="muted" style="margin:0 0 6px">Libraries, parks and cafés to read in, viewpoints to photograph, and hotels for the long ones. Pins are approximate: drag any marker to fix it.</p>' +
+    '<div class="chips">' + [['all', 'All']].concat(Object.keys(TYPES).map((k) => [k, TYPES[k].label])).map(([k, l]) => '<button class="chip" data-act="filter" data-v="' + k + '" aria-pressed="' + (UI.filter === k) + '">' + (k !== 'all' ? '<span class="dot" style="background:' + TYPES[k].color + ';width:8px;height:8px;margin-right:5px"></span>' : '') + l + '</button>').join('') + '</div>' +
+    '<button class="btn pri" data-act="addplace" style="margin-bottom:12px">+ Add a place on the map</button>' +
+    list.map((p) => '<div class="card" style="padding:10px 13px"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><button data-act="fly" data-id="' + p.id + '" style="border:0;background:none;padding:0;text-align:left;font-weight:500;color:var(--ink)"><span class="dot" style="background:' + (TYPES[p.type] || TYPES.view).color + '"></span>' + esc(p.name) + '</button><button class="x" data-act="delplace" data-id="' + p.id + '" aria-label="Delete ' + esc(p.name) + '">' + (UI.confirm === 'place:' + p.id ? '!' : '×') + '</button></div><div class="muted" style="font-size:13px;margin-top:3px">' + esc(p.note || '') + '</div></div>').join('');
+}
+
+function newPlaceView() {
+  const n = UI.newPlace;
+  return '<h2>New place</h2><p class="faint" style="margin:0 0 12px">At ' + n.lat + ', ' + n.lng + '</p>' +
+    '<label><span class="lbl">Name</span><input class="in" id="npname" value="' + esc(n.name) + '"></label>' +
+    '<label style="display:block;margin-top:10px"><span class="lbl">Kind</span><select class="in" id="nptype">' + Object.keys(TYPES).map((k) => '<option value="' + k + '"' + (k === n.type ? ' selected' : '') + '>' + TYPES[k].label + '</option>').join('') + '</select></label>' +
+    '<label style="display:block;margin-top:10px"><span class="lbl">Note</span><textarea class="in" id="npnote" rows="3">' + esc(n.note) + '</textarea></label>' +
+    '<div class="row" style="margin-top:12px"><button class="btn pri" data-act="saveplace">Save' + (UI.route && UI.editing ? ' and add as next stop' : '') + '</button><button class="btn" data-act="cancelplace">Cancel</button></div>';
+}
+
+function questsView() {
+  const rows = [];
+  S.routes.forEach((r) => (r.quests || []).forEach((q) => rows.push({ q, where: r.name, rid: r.id })));
+  const done = rows.filter((x) => x.q.done).length + S.loose.filter((q) => q.done).length;
+  const total = rows.length + S.loose.length;
+  return '<h2>Sidequests</h2><p class="muted" style="margin:0 0 12px">Small promises to be curious. ' + done + ' of ' + total + ' done.</p>' +
+    '<h3 style="margin-top:6px">Anywhere, anytime</h3>' + S.loose.map((q) => '<label class="q' + (q.done ? ' done' : '') + '"><input type="checkbox" data-act="lquest" data-id="' + q.id + '"' + (q.done ? ' checked' : '') + '><span>' + esc(q.t) + '</span><button class="x" data-act="rmlquest" data-id="' + q.id + '" aria-label="Remove sidequest">×</button></label>').join('') +
+    '<div class="row" style="margin-top:8px;flex-wrap:nowrap"><input class="in" id="lqnew" placeholder="e.g. Shoot a whole walk in black and white" aria-label="New sidequest"><button class="btn" data-act="addlquest">Add</button></div>' +
+    S.routes.filter((r) => (r.quests || []).length).map((r) => '<h3><button data-act="open" data-id="' + r.id + '" style="border:0;background:none;padding:0;font:inherit;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line2)">' + esc(r.name) + '</button></h3>' + r.quests.map((q) => '<label class="q' + (q.done ? ' done' : '') + '"><input type="checkbox" data-act="quest" data-rid="' + r.id + '" data-id="' + q.id + '"' + (q.done ? ' checked' : '') + '><span>' + esc(q.t) + '</span></label>').join('')).join('');
+}
+
+function wayView() {
+  return '<h2>The Way of the Walk</h2><p class="muted" style="margin:0 0 14px">Rules for walking the way Craig Mod does: long, alone, unplugged, with a camera and a book.</p>' +
+    '<ol class="way" style="padding-left:20px;margin:0">' + window.SANPO_WAY.map(([t, d]) => '<li><b style="font-weight:500">' + esc(t) + '</b><br><span class="muted">' + esc(d) + '</span></li>').join('') + '</ol>' +
+    '<h3>The kit</h3>' + window.SANPO_KIT.map((k, i) => '<label class="q' + (S.kit[i] ? ' done' : '') + '"><input type="checkbox" data-act="kit" data-i="' + i + '"' + (S.kit[i] ? ' checked' : '') + '><span>' + esc(k) + '</span></label>').join('') +
+    '<button class="btn sm" data-act="kitreset" style="margin-top:8px">Reset for the next walk</button>';
+}
+
+function journalView() {
+  return '<h2>Journal</h2><p class="muted" style="margin:0 0 12px">Three lines after every walk. ' + S.journal.length + ' walk' + (S.journal.length === 1 ? '' : 's') + ' so far.</p>' +
+    '<div class="card"><label><span class="lbl">Walk</span><select class="in" id="jroute">' + S.routes.map((r) => '<option value="' + r.id + '"' + (r.id === UI.route ? ' selected' : '') + '>' + esc(r.name) + '</option>').join('') + '<option value="">Somewhere else</option></select></label>' +
+    '<label style="display:block;margin-top:8px"><span class="lbl">Date</span><input class="in" type="date" id="jdate" value="' + today() + '"></label>' +
+    '<label style="display:block;margin-top:8px"><span class="lbl">Three lines: what you saw, what you read, what you’ll remember</span><textarea class="in" id="jnote" rows="4"></textarea></label>' +
+    '<button class="btn pri" data-act="addjournal" style="margin-top:10px">Add to journal</button></div>' +
+    S.journal.slice().reverse().map((j) => { const r = route(j.route); return '<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="lbl">' + esc(j.date) + ' · ' + esc(r ? r.name : 'Somewhere else') + '</span><button class="x" data-act="rmjournal" data-id="' + j.id + '" aria-label="Delete entry">×</button></div><div style="white-space:pre-line;margin-top:6px">' + esc(j.note || '') + '</div></div>'; }).join('');
+}
+
+function printCard(r) {
+  const ps = r.stops.map(place).filter(Boolean);
+  document.getElementById('card').innerHTML = '<div class="k">SANPO · ' + esc((r.kind || 'WALK').toUpperCase()) + ' · ≈ ' + fmtMi(miles(r)) + '</div><h1>' + esc(r.name) + '</h1><p>' + esc(r.blurb || '') + '</p>' +
+    '<h3>Stops</h3><ol>' + ps.map((p) => '<li><b>' + esc(p.name) + '</b> — ' + esc(p.note || '') + '</li>').join('') + '</ol>' +
+    ((r.hotels || []).length ? '<h3>Overnight</h3><p>' + r.hotels.map(place).filter(Boolean).map((h) => esc(h.name)).join(' · ') + '</p>' : '') +
+    '<h3>Sidequests</h3>' + (r.quests || []).map((q) => '<div><span class="box"></span>' + esc(q.t) + '</div>').join('') +
+    '<h3>Three lines</h3><div class="lines"></div><div class="lines"></div><div class="lines"></div>';
+  window.print();
+}
+
+// ---------- events ----------
+document.getElementById('theme').addEventListener('click', () => { S.theme = S.theme === 'dark' ? 'light' : 'dark'; save(); tiles(); render(); });
+document.addEventListener('click', (ev) => {
+  const el = ev.target.closest('[data-act]'); if (!el || el.tagName === 'SELECT' || (el.tagName === 'INPUT' && el.type !== 'button')) return;
+  const a = el.dataset.act, d = el.dataset, r = UI.route && route(UI.route);
+  switch (a) {
+    case 'tab': UI.tab = d.v; UI.newPlace = null; UI.adding = false; if (d.v !== 'walks') UI.editing = false; render(); break;
+    case 'open': UI.tab = 'walks'; UI.route = d.id; UI.editing = false; render(true); break;
+    case 'back': UI.route = null; UI.editing = false; render(true); break;
+    case 'edit': UI.editing = true; render(); break;
+    case 'doneedit': UI.editing = false; UI.adding = false; render(); break;
+    case 'addplace': UI.adding = true; render(); break;
+    case 'canceladd': UI.adding = false; render(); break;
+    case 'cancelplace': UI.newPlace = null; render(); break;
+    case 'saveplace': {
+      const n = UI.newPlace, name = document.getElementById('npname').value.trim();
+      if (!name) { toast('Name it first.'); break; }
+      const p = { id: 'p' + uid(), name, type: document.getElementById('nptype').value, note: document.getElementById('npnote').value.trim(), lat: n.lat, lng: n.lng };
+      S.places.push(p);
+      if (r && UI.editing) r.stops.push(p.id);
+      UI.newPlace = null; save(); render(); toast('Saved ' + name + '.'); break;
+    }
+    case 'fly': { const p = place(d.id); if (p && map) map.setView([p.lat, p.lng], Math.max(map.getZoom(), 16)); break; }
+    case 'up': case 'down': { const i = +d.i, j = a === 'up' ? i - 1 : i + 1; if (j < 0 || j >= r.stops.length) break; [r.stops[i], r.stops[j]] = [r.stops[j], r.stops[i]]; save(); render(); break; }
+    case 'rmstop': r.stops.splice(+d.i, 1); save(); render(); break;
+    case 'rmhotel': r.hotels = (r.hotels || []).filter((x) => x !== d.id); save(); render(); break;
+    case 'addquest': { const t = document.getElementById('qnew').value.trim(); if (!t) break; r.quests = r.quests || []; r.quests.push({ id: uid(), t, done: false }); save(); render(); break; }
+    case 'rmquest': r.quests = r.quests.filter((q) => q.id !== d.id); save(); render(); break;
+    case 'addlquest': { const t = document.getElementById('lqnew').value.trim(); if (!t) break; S.loose.push({ id: uid(), t, done: false }); save(); render(); break; }
+    case 'rmlquest': S.loose = S.loose.filter((q) => q.id !== d.id); save(); render(); break;
+    case 'newroute': { const nr = { id: 'r' + uid(), name: 'A new walk', kind: 'Day', blurb: '', stops: ['hillcrest'], quests: [], hotels: [] }; S.routes.push(nr); UI.route = nr.id; UI.editing = true; save(); render(); break; }
+    case 'delroute': if (UI.confirm !== 'route') { UI.confirm = 'route'; render(); setTimeout(() => { UI.confirm = null; render(); }, 4000); break; } S.routes = S.routes.filter((x) => x.id !== UI.route); UI.route = null; UI.editing = false; UI.confirm = null; save(); render(true); toast('Walk deleted.'); break;
+    case 'delplace': {
+      const k = 'place:' + d.id;
+      if (UI.confirm !== k) { UI.confirm = k; render(); toast('Tap again to delete. It also leaves any walks it’s on.'); setTimeout(() => { if (UI.confirm === k) { UI.confirm = null; render(); } }, 4000); break; }
+      S.places = S.places.filter((p) => p.id !== d.id); S.routes.forEach((x) => { x.stops = x.stops.filter((s) => s !== d.id); x.hotels = (x.hotels || []).filter((s) => s !== d.id); });
+      UI.confirm = null; save(); render(); break;
+    }
+    case 'filter': UI.filter = d.v; render(); break;
+    case 'print': printCard(r); break;
+    case 'walked': UI.tab = 'journal'; render(); break;
+    case 'addjournal': { const note = document.getElementById('jnote').value.trim(); S.journal.push({ id: uid(), route: document.getElementById('jroute').value, date: document.getElementById('jdate').value || today(), note }); save(); render(); toast('Walk logged.'); break; }
+    case 'rmjournal': S.journal = S.journal.filter((j) => j.id !== d.id); save(); render(); break;
+    case 'kitreset': S.kit = {}; save(); render(); break;
+    case 'export': { const b = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' }), u = URL.createObjectURL(b), x = document.createElement('a'); x.href = u; x.download = 'sanpo-backup-' + today() + '.json'; document.body.appendChild(x); x.click(); x.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); break; }
+  }
+});
+document.addEventListener('change', (ev) => {
+  const el = ev.target, d = el.dataset, a = d.act; if (!a) return;
+  const r = UI.route && route(UI.route);
+  switch (a) {
+    case 'quest': { const rr = d.rid ? route(d.rid) : r; const q = rr && rr.quests.find((x) => x.id === d.id); if (q) { q.done = el.checked; save(); render(); } break; }
+    case 'lquest': { const q = S.loose.find((x) => x.id === d.id); if (q) { q.done = el.checked; save(); render(); } break; }
+    case 'kit': S.kit[d.i] = el.checked; save(); render(); break;
+    case 'rname': r.name = el.value.trim() || r.name; save(); break;
+    case 'rblurb': r.blurb = el.value; save(); break;
+    case 'rkind': r.kind = el.value; save(); render(); break;
+    case 'addhotel': if (el.value) { r.hotels = (r.hotels || []).concat([el.value]); save(); render(); } break;
+    case 'import': { const f = el.files && el.files[0]; if (!f) break; f.text().then((t) => { try { const o = JSON.parse(t); if (!o || !o.v || !Array.isArray(o.places)) throw 0; S = o; save(); tiles(); render(true); toast('Restored.'); } catch (e) { toast('That isn’t a Sanpo backup.'); } }); break; }
+  }
+});
+document.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && ev.target.id === 'qnew') document.querySelector('[data-act=addquest]').click(); if (ev.key === 'Enter' && ev.target.id === 'lqnew') document.querySelector('[data-act=addlquest]').click(); });
+
+initMap();
+render(true);
+})();
+</script>
+</body>
+</html>
