@@ -75,6 +75,7 @@ ol.stops li::before{content:counter(s);flex:none;width:24px;height:24px;border-r
 .way li{margin:0 0 12px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:999px;font-size:13px;z-index:900}
 .leaflet-container{font-family:var(--sans)}
+:root[data-theme="dark"] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.9) saturate(.6)}
 .pin{width:16px;height:16px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
 .pin.on{width:22px;height:22px;border-width:3px}
 .num{background:var(--sea);color:var(--sea-ink);font-family:var(--mono);font-size:11px;font-weight:500;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
@@ -154,8 +155,19 @@ let tileLayer = null;
 function tiles() {
   if (!map) return;
   if (tileLayer) map.removeLayer(tileLayer);
-  const style = S.theme === 'dark' ? 'dark_all' : 'rastertiles/voyager';
-  tileLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/' + style + '/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd', attribution: '&copy; OpenStreetMap contributors &copy; CARTO' }).addTo(map);
+  // OpenStreetMap tiles need no key; dark mode is a CSS filter on the tile pane.
+  // If OSM refuses tiles, fall back to Esri's public street map (also keyless).
+  const SRC = [
+    ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'],
+    ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors']
+  ];
+  const use = (i) => {
+    if (tileLayer) map.removeLayer(tileLayer);
+    let errs = 0;
+    tileLayer = L.tileLayer(SRC[i][0], { maxZoom: 19, attribution: SRC[i][1] }).addTo(map);
+    tileLayer.on('tileerror', () => { if (++errs === 4 && i + 1 < SRC.length) use(i + 1); });
+  };
+  use(0);
 }
 function drawMap(fit) {
   if (!map) return;
