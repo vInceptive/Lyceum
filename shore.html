@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shore.scr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+  html,body{margin:0;height:100%;background:#120e16;overflow:hidden}
+  canvas{display:block;width:100%;height:100%}
+  body.saver{cursor:none}
+  .hint{position:fixed;right:14px;bottom:12px;font:11px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:2px;color:rgba(242,226,214,.35);user-select:none;transition:opacity 1s}
+  body.saver .hint{opacity:0}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="An animated sunset over the sea: a small car drives out toward the horizon, leaving a wake, while a bird glides overhead."></canvas>
+<div class="hint" id="hint">CLICK FOR THE NEXT LINE</div>
+<script>
+(function () {
+'use strict';
+const SAVER = /[?&]saver=1/.test(location.search);
+if (SAVER) document.body.classList.add('saver');
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W = 0, H = 0, DPR = 1;
+function size() { DPR = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0); seedStars(); }
+
+// ---------- palette (from the logo) ----------
+const SUN_IN = [255, 236, 200], SUN_OUT = [244, 150, 82], ROSE = [236, 160, 140], CREAM = [242, 226, 214];
+const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const rgb = (c, a) => 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + (a == null ? 1 : a) + ')';
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const ease = (t) => t * t * (3 - 2 * t);
+
+// ---------- real San Diego time ----------
+// approximate sunrise / sunset (local hours) for each month in San Diego
+const RISE = [6.85, 6.65, 7.1, 6.55, 6.0, 5.7, 5.8, 6.15, 6.5, 6.85, 6.3, 6.7];
+const SET = [17.1, 17.6, 19.0, 19.3, 19.7, 20.0, 19.95, 19.55, 18.95, 18.3, 16.85, 16.75];
+function laNow() {
+  try {
+    const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hour12: false, year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(new Date());
+    const o = {}; p.forEach((x) => (o[x.type] = +x.value));
+    return { y: o.year, m: o.month, d: o.day, h: (o.hour % 24) + o.minute / 60 };
+  } catch (e) { const d = new Date(); return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate(), h: d.getHours() + d.getMinutes() / 60 }; }
+}
+// sun elevation -1..1 (0 = on the horizon), from where the day is between sunrise and sunset
+const AT = (location.search.match(/[?&]at=([\d.]+)/) || [])[1];
+function sunPhase(now) {
+  if (AT) now = Object.assign({}, now, { h: +AT });
+  const r = RISE[now.m - 1], s = SET[now.m - 1], h = now.h;
+  if (h >= r && h <= s) return Math.sin(Math.PI * (h - r) / (s - r)); // day: 0 → 1 → 0
+  const nightLen = 24 - (s - r), into = h > s ? h - s : h + 24 - s;
+  return -Math.sin(Math.PI * into / nightLen); // night: 0 → -1 → 0
+}
+
+// ---------- sky ----------
+const SKY = {
+  night: [[14, 11, 22], [30, 22, 36], [44, 31, 46]],
+  dusk:  [[34, 24, 44], [96, 52, 72], [214, 120, 92]],
+  day:   [[40, 32, 54], [112, 74, 96], [226, 168, 132]]
+};
+function skyStops(e) {
+  if (e >= 0.25) return SKY.day;
+  if (e >= 0) { const t = e / 0.25; return SKY.dusk.map((c, i) => mix(c, SKY.day[i], ease(t))); }
+  const t = clamp(-e / 0.3, 0, 1); return SKY.dusk.map((c, i) => mix(c, SKY.night[i], ease(t)));
+}
+
+// ---------- stars ----------
+let stars = [];
+function seedStars() {
+  const n = Math.round(W * H / 5200); stars = [];
+  let s = 7; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < n; i++) stars.push({ x: rnd() * W, y: rnd() * H * 0.56, r: rnd() < 0.08 ? 1.4 : 0.5 + rnd() * 0.7, p: rnd() * 6.28, sp: 0.6 + rnd() * 1.8 });
+}
+let shoot = null;
+
+// ---------- the car and its wake ----------
+const car = { t: +((location.search.match(/[?&]lap=([\d.]+)/) || [])[1] || 0) };
+const CAR_LAP = 42; // seconds per run toward the horizon
+
+// ---------- birds ----------
+const birds = [{ x: 0.12, y: 0.22, s: 1, ph: 0, v: 0.011 }, { x: -0.25, y: 0.16, s: 0.6, ph: 1.7, v: 0.008 }, { x: -0.6, y: 0.27, s: 0.75, ph: 3.1, v: 0.009 }];
+
+// ---------- words ----------
+function sepDate() {
+  let iso = '2027-10-31';
+  try { const s = JSON.parse(localStorage.getItem('montecristo.port.v1') || 'null'); if (s && /^\d{4}-\d{2}-\d{2}$/.test(s.sepDate || '')) iso = s.sepDate; } catch (e) {}
+  return iso;
+}
+function daysLeft(now) {
+  const [y, m, d] = sepDate().split('-').map(Number);
+  return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(now.y, now.m - 1, now.d)) / 864e5);
+}
+const LINES = [
+  ['All human wisdom is contained in these two words: wait and hope.', 'Alexandre Dumas, The Count of Monte Cristo'],
+  ['Very little is needed to make a happy life.', 'Marcus Aurelius, Meditations'],
+  ['The greatest thing in the world is to know how to belong to oneself.', 'Michel de Montaigne'],
+  ['I went to the woods because I wished to live deliberately.', 'Henry David Thoreau, Walden'],
+  ['No man is free who is not master of himself.', 'Epictetus'],
+  ['Begin at once to live, and count each separate day as a separate life.', 'Seneca'],
+  ['Of all the paths you take in life, make sure a few of them are dirt.', 'John Muir'],
+  ['It is solved by walking.', 'Solvitur ambulando']
+];
+const XMAS = ['I will honour Christmas in my heart, and try to keep it all the year.', 'Charles Dickens, A Christmas Carol'];
+let lineIdx = 0, lineT = 0;
+const LINE_SECS = 18;
+(function () { const n = laNow(); if ((n.m === 12 && (n.d === 24 || n.d === 25))) LINES.unshift(XMAS); else lineIdx = (n.d + n.m) % LINES.length; })();
+
+// ---------- draw ----------
+function wrap(text, maxW) {
+  const words = text.split(' '), out = []; let cur = '';
+  for (const w of words) { const t = cur ? cur + ' ' + w : w; if (g.measureText(t).width > maxW && cur) { out.push(cur); cur = w; } else cur = t; }
+  if (cur) out.push(cur); return out;
+}
+let last = performance.now(), T = 0, now = laNow(), nowAt = 0;
+function frame(ms) {
+  const dt = Math.min(0.05, (ms - last) / 1000); last = ms; T += dt * (RM ? 0.25 : 1);
+  if (ms - nowAt > 30000) { now = laNow(); nowAt = ms; }
+  const e = sunPhase(now);
+  const HZ = H * 0.6; // horizon
+  const U = Math.min(W, H * 1.6) / 1000; // scale unit
+
+  // sky
+  const st = skyStops(e), sky = g.createLinearGradient(0, 0, 0, HZ);
+  sky.addColorStop(0, rgb(st[0])); sky.addColorStop(0.62, rgb(st[1])); sky.addColorStop(1, rgb(st[2]));
+  g.fillStyle = sky; g.fillRect(0, 0, W, HZ + 1);
+
+  // stars (fade in as the sun goes down)
+  const starA = clamp(-e / 0.2, 0, 1) * 0.9 + clamp(0.08 - e, 0, 0.08) * 1.5;
+  if (starA > 0.01) {
+    for (const s of stars) { const tw = 0.55 + 0.45 * Math.sin(T * s.sp + s.p); g.fillStyle = rgb(CREAM, starA * tw * (1 - s.y / (HZ * 1.05))); g.fillRect(s.x, s.y, s.r, s.r); }
+    if (!shoot && Math.random() < dt * 0.04 && !RM) shoot = { x: Math.random() * W * 0.7 + W * 0.2, y: Math.random() * HZ * 0.35, t: 0 };
+    if (shoot) {
+      shoot.t += dt; const k = shoot.t / 0.9, x = shoot.x - k * 260 * U, y = shoot.y + k * 110 * U;
+      const gr = g.createLinearGradient(x, y, x + 90 * U, y - 38 * U); gr.addColorStop(0, rgb(CREAM, starA * (1 - k))); gr.addColorStop(1, rgb(CREAM, 0));
+      g.strokeStyle = gr; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 90 * U, y - 38 * U); g.stroke();
+      if (k >= 1) shoot = null;
+    }
+  }
+
+  // sun (or moon at night): sits on the horizon at dusk, rises with elevation
+  const night = e < -0.08;
+  const R = (night ? 46 : 80) * U;
+  const SX = W * 0.34, SY = HZ - (night ? HZ * 0.55 : Math.max(e, -0.2) * HZ * 0.62) + (night ? 0 : R * 0.12);
+  const core = night ? [236, 228, 216] : mix(SUN_IN, [255, 246, 228], clamp(e, 0, 1));
+  const rim = night ? [196, 182, 176] : SUN_OUT;
+  // glow
+  const glowR = R * (night ? 3.2 : 3.6 + 0.12 * Math.sin(T * 0.7));
+  const gl = g.createRadialGradient(SX, SY, R * 0.4, SX, SY, glowR);
+  gl.addColorStop(0, rgb(night ? [236, 220, 210] : [255, 200, 140], night ? 0.18 : 0.42)); gl.addColorStop(1, rgb([255, 190, 140], 0));
+  g.fillStyle = gl; g.fillRect(SX - glowR, SY - glowR, glowR * 2, glowR * 2);
+  g.save(); g.beginPath(); g.rect(0, 0, W, HZ); g.clip();
+  if (night) {
+    const m = moonCanvas(R);
+    g.drawImage(m, SX - R - 2, SY - R - 2, (R + 2) * 2, (R + 2) * 2);
+  } else {
+    const sg = g.createRadialGradient(SX - R * 0.1, SY - R * 0.12, R * 0.05, SX, SY, R);
+    sg.addColorStop(0, rgb(core)); sg.addColorStop(1, rgb(rim));
+    g.fillStyle = sg; g.beginPath(); g.arc(SX, SY, R, 0, 6.2832); g.fill();
+  }
+  g.restore();
+
+  // sea
+  const sea = g.createLinearGradient(0, HZ, 0, H);
+  sea.addColorStop(0, rgb(mix(st[2], [20, 14, 24], 0.55))); sea.addColorStop(0.35, rgb(mix(st[1], [16, 12, 20], 0.7))); sea.addColorStop(1, rgb([12, 9, 15]));
+  g.fillStyle = sea; g.fillRect(0, HZ, W, H - HZ);
+
+  // horizon line, brightest under the sun
+  const hl = g.createLinearGradient(0, 0, W, 0);
+  const hc = night ? [220, 200, 190] : [246, 176, 106];
+  hl.addColorStop(0, rgb(hc, 0)); hl.addColorStop(clamp(SX / W - 0.25, 0, 1), rgb(hc, 0.15)); hl.addColorStop(SX / W, rgb(hc, night ? 0.45 : 0.95)); hl.addColorStop(clamp(SX / W + 0.32, 0, 1), rgb(hc, 0.12)); hl.addColorStop(1, rgb(hc, 0));
+  g.fillStyle = hl; g.fillRect(0, HZ - 0.75, W, 1.5);
+
+  // reflection bands: the logo's stripes, shimmering
+  const sunOnHz = clamp(1 - Math.abs(SY - HZ) / (HZ * 0.6), 0.15, 1);
+  for (let i = 0; i < 16; i++) {
+    const k = i / 16, y = HZ + 6 * U + Math.pow(k, 1.5) * (H - HZ) * 0.72;
+    const thick = (9 - k * 6.5) * U;
+    const half = R * (1.15 - k * 0.7) * (0.85 + 0.18 * Math.sin(T * (1.3 + i * 0.21) + i * 1.7));
+    const off = Math.sin(T * 0.9 + i * 0.8) * 7 * U * (0.4 + k);
+    const a = (night ? 0.32 : 0.85) * sunOnHz * (1 - k * 0.85);
+    const col = mix(night ? [230, 214, 204] : [255, 214, 150], rim, k);
+    const bg = g.createLinearGradient(SX - half + off, 0, SX + half + off, 0);
+    bg.addColorStop(0, rgb(col, 0)); bg.addColorStop(0.18, rgb(col, a)); bg.addColorStop(0.82, rgb(col, a)); bg.addColorStop(1, rgb(col, 0));
+    g.fillStyle = bg; g.beginPath(); g.roundRect ? g.roundRect(SX - half + off, y, half * 2, thick, thick / 2) : g.rect(SX - half + off, y, half * 2, thick); g.fill();
+  }
+  // glints scattered across the water
+  for (let i = 0; i < 70; i++) {
+    const gx = ((i * 137.5) % 100) / 100 * W, gy = HZ + (((i * 71.3) % 100) / 100) ** 1.6 * (H - HZ);
+    const a = Math.max(0, Math.sin(T * (0.8 + (i % 7) * 0.23) + i)) ** 6 * 0.5 * (1 - Math.abs(gx - SX) / W);
+    if (a > 0.02) { g.fillStyle = rgb(night ? CREAM : [255, 206, 150], a); g.fillRect(gx, gy, (6 + (i % 5) * 3) * U * (0.5 + (gy - HZ) / (H - HZ)), 1.2); }
+  }
+
+  // the car: heads out from the near water toward the sun, getting smaller, leaving a wake
+  car.t = (car.t + dt / CAR_LAP) % 1;
+  const p = ease(car.t), fade = clamp(car.t / 0.06, 0, 1) * clamp((1 - car.t) / 0.1, 0, 1);
+  const x0 = W * 0.86, y0 = H * 1.02, x1 = SX + R * 1.35, y1 = HZ + 4 * U;
+  const cx = x0 + (x1 - x0) * p + Math.sin(car.t * 9) * 6 * U * (1 - p), cy = y0 + (y1 - y0) * p;
+  const persp = 1.15 - p * 0.85; // shrinks toward the horizon
+  // wake: two lines trailing back along the path, opening slightly, like the logo
+  const dir = Math.atan2(y0 - y1, x0 - x1); // pointing back toward where it came from
+  for (const [spread, off, wgt] of [[-0.09, -4, 1], [0.11, 5, 0.75]]) {
+    const L = 150 * U * persp, a = dir + spread;
+    const sx = cx + Math.cos(dir + Math.PI / 2) * off * U * persp, sy = cy + Math.sin(dir + Math.PI / 2) * off * U * persp;
+    const ex = sx + Math.cos(a) * L, ey = sy + Math.sin(a) * L;
+    const wg = g.createLinearGradient(sx, sy, ex, ey); wg.addColorStop(0, rgb(ROSE, 0.7 * fade * wgt)); wg.addColorStop(1, rgb(ROSE, 0));
+    g.strokeStyle = wg; g.lineWidth = (5 * U * persp + 0.6) * wgt; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(sx, sy); g.lineTo(ex, ey); g.stroke();
+  }
+  g.save(); g.translate(cx, cy); g.rotate(Math.atan2(y1 - y0, x1 - x0) + Math.PI);
+  const cw = 34 * U * persp, ch = 15 * U * persp;
+  const cg = g.createLinearGradient(-cw / 2, 0, cw / 2, 0); cg.addColorStop(0, rgb([244, 178, 160], fade)); cg.addColorStop(1, rgb([232, 140, 124], fade));
+  g.fillStyle = cg; g.beginPath(); g.roundRect ? g.roundRect(-cw / 2, -ch / 2, cw, ch, ch / 2) : g.rect(-cw / 2, -ch / 2, cw, ch); g.fill();
+  g.restore();
+
+  // birds: the V, gliding with a lazy flap
+  for (const b of birds) {
+    b.x += b.v * dt * (RM ? 0.3 : 1); if (b.x > 1.15) { b.x = -0.2; b.y = 0.1 + Math.random() * 0.22; }
+    const bx = b.x * W, by = b.y * H + Math.sin(T * 0.5 + b.ph) * 10 * U, sz = 30 * U * b.s;
+    const flap = Math.sin(T * 2.1 + b.ph); const dip = (0.32 + 0.22 * flap) * sz;
+    g.strokeStyle = rgb(ROSE, 0.95); g.lineWidth = Math.max(1.2, 4.2 * U * b.s); g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath(); g.moveTo(bx - sz, by - dip * 0.35); g.lineTo(bx, by + dip * 0.4); g.lineTo(bx + sz, by - dip * 0.35); g.stroke();
+  }
+
+  // words
+  lineT += dt; if (lineT > LINE_SECS) { lineT = 0; lineIdx = (lineIdx + 1) % LINES.length; }
+  const la = clamp(lineT / 2.2, 0, 1) * clamp((LINE_SECS - lineT) / 2.2, 0, 1);
+  const [q, who] = LINES[lineIdx];
+  const qx = W * 0.5, maxW = Math.min(W * 0.78, 760);
+  g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.font = '500 ' + Math.round(clamp(26 * U, 16, 34)) + "px 'Shippori Mincho', Georgia, serif";
+  const lines = wrap(q, maxW), lh = clamp(26 * U, 16, 34) * 1.35, top = H * 0.78;
+  g.shadowColor = 'rgba(10,7,12,.8)'; g.shadowBlur = 14; g.fillStyle = rgb(CREAM, 0.88 * la); lines.forEach((l, i) => g.fillText(l, qx, top + i * lh));
+  g.font = Math.round(clamp(12 * U, 10, 13)) + "px 'IBM Plex Mono', ui-monospace, monospace";
+  g.fillStyle = rgb(ROSE, 0.7 * la); g.shadowBlur = 0; let cap = who.toUpperCase().split('').join(String.fromCharCode(8202)); if (g.measureText(cap).width > W * 0.9) cap = who.toUpperCase(); g.fillText(cap, qx, top + lines.length * lh + 6);
+
+  // the countdown and the name, top left like the logo's wordmark
+  const dl = daysLeft(now);
+  g.textAlign = 'left';
+  g.font = '500 ' + Math.round(clamp(30 * U, 18, 40)) + "px 'Shippori Mincho', Georgia, serif";
+  g.fillStyle = rgb(CREAM, 0.92); g.fillText('Vincent Quach', 34 * U + 10, 56 * U + 22);
+  const nw = g.measureText('Vincent Quach ').width; g.fillStyle = rgb([244, 150, 82], 0.9); g.fillText('\u90ed\u89c0\u5fd7', 34 * U + 10 + nw, 56 * U + 22);
+  g.font = Math.round(clamp(12 * U, 10, 13)) + "px 'IBM Plex Mono', ui-monospace, monospace";
+  g.fillStyle = rgb(ROSE, 0.85);
+  const xmas = now.m === 12 && (now.d === 24 || now.d === 25);
+  const sub = dl > 1 ? dl + ' DAYS TO THE SHORE' : dl === 1 ? 'ONE DAY TO THE SHORE' : dl === 0 ? 'ASHORE TODAY' : 'ASHORE ' + -dl + ' DAYS';
+  g.fillText((xmas ? 'MERRY CHRISTMAS \u00b7 ' : '') + sub + ' \u00b7 SAN DIEGO ' + fmtTime(now.h), 34 * U + 12, 56 * U + 46);
+
+  if (!document.hidden) requestAnimationFrame(frame);
+}
+let moonC = null, moonR = 0;
+function moonCanvas(R) {
+  if (moonC && moonR === R) return moonC;
+  moonR = R; moonC = document.createElement('canvas'); const S = Math.ceil((R + 2) * 2 * DPR); moonC.width = moonC.height = S;
+  const m = moonC.getContext('2d'); m.scale(DPR, DPR); const c = R + 2;
+  const mg = m.createRadialGradient(c - R * 0.3, c - R * 0.1, R * 0.1, c, c, R); mg.addColorStop(0, 'rgb(240,232,220)'); mg.addColorStop(1, 'rgb(200,186,178)');
+  m.fillStyle = mg; m.beginPath(); m.arc(c, c, R, 0, 6.2832); m.fill();
+  m.globalCompositeOperation = 'destination-out'; m.beginPath(); m.arc(c + R * 0.42, c - R * 0.18, R * 0.92, 0, 6.2832); m.fill();
+  return moonC;
+}
+function fmtTime(h) { const hh = Math.floor(h), mm = Math.round((h - hh) * 60) % 60, ap = hh >= 12 ? 'PM' : 'AM'; return ((hh % 12) || 12) + ':' + String(mm).padStart(2, '0') + ' ' + ap; }
+
+// ---------- input ----------
+addEventListener('resize', size);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { last = performance.now(); requestAnimationFrame(frame); } });
+if (SAVER) {
+  // any real input wakes the desktop (after a short grace so the opening jiggle doesn't count)
+  const born = performance.now(); let mx = null, my = null;
+  const wake = () => { if (performance.now() - born < 900) return; try { parent.postMessage({ type: 'shore:wake' }, '*'); } catch (e) {} };
+  addEventListener('mousemove', (ev) => { if (mx == null) { mx = ev.clientX; my = ev.clientY; return; } if (Math.abs(ev.clientX - mx) + Math.abs(ev.clientY - my) > 8) wake(); });
+  ['mousedown', 'keydown', 'touchstart', 'wheel'].forEach((t) => addEventListener(t, wake, { passive: true }));
+} else {
+  cv.addEventListener('click', () => { lineIdx = (lineIdx + 1) % LINES.length; lineT = 0.01; });
+  setTimeout(() => { document.getElementById('hint').style.opacity = 0; }, 6000);
+}
+size();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => {});
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
